@@ -1,0 +1,16 @@
+import * as THREE from 'three';
+import { t } from '../../data/i18n.js';
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+/** Closing cinematic: the maw comes round, looks past the ship, and the exterior shows what it is looking at. */
+export async function playFinale(s) {
+  const { player: p, space: sp, cabin: c, audio, dialogue, hud } = s, m = sp.moon, eye = V(0.0, 1.6, -0.75), eye2 = V(-0.40, 1.46, -2.15), aim = () => m.group.position.clone().normalize().multiplyScalar(5).add(eye), aim2 = () => m.group.position.clone().normalize().multiplyScalar(5).add(eye2); hud.show(false); hud.cinema(true); s.seat('window'); s.h.lookTarget = null; audio.stopLoop('alarm', 2); audio.loop('heart', 0.5, 1); audio.loop('dread', 0.8, 4);
+  await p.focusOn(eye, aim(), { time: 1.8, fov: 60 }); audio.play('moon_groan', { gain: 1, rate: 0.6 }); const y0 = sp.yaw; p.focusOn(eye2, aim2(), { time: 10.5, fov: 64 });
+  await s.tween(11, (e, k) => { sp.yaw = y0 + (Math.PI - 0.12 - y0) * e; m.open = THREE.MathUtils.smoothstep(k, 0.3, 1) * 0.92; p.shake(0.22 + 0.3 * k); c.lMoon.intensity = 1.2 * k; });
+  audio.play('moon_call', { gain: 1 }); p.shake(0.75); s.h.lookTarget = null; const breathe = s.tween(6, (e) => { m.open = 0.92 + 0.08 * e; m.u.uPupil.value = e; }); await s.wait(3.4); await dialogue.say('home', { pan: -0.5 }); await breathe; s.h.lookTarget = p.camera.position; await s.wait(1.2);
+  // Exterior: ship, Moon, and finally Earth sliding into the foreground.
+  hud.fade(1, 0.5); await s.wait(0.7); s.exterior = true; s.layers[1].hidden = true; sp.ship.visible = true; sp.ship.scale.setScalar(1.6); const home = sp.moonHome.clone(), back = home.clone().negate(), side = V(0, 1, 0).cross(back).normalize(); sp.ship.position.set(0, 0, 0); sp.ship.lookAt(home.clone().multiplyScalar(10)); sp.earth.visible = false; const cam = sp.camera; const base = () => (s.engine.aspect < 1 ? 66 : 42);
+  const shot = (k) => { cam.position.copy(back).multiplyScalar(4.2 + k * 3.4).addScaledVector(side, 1.7 + k * 1.2).add(V(0, 0.75 + k * 0.5, 0)); cam.lookAt(home.clone().multiplyScalar(14)); cam.fov = base(); cam.aspect = s.engine.aspect; cam.near = 0.05; cam.updateProjectionMatrix(); }; shot(0); hud.fade(0, 1.2); audio.play('boom', { gain: 0.8 });
+  await s.tween(9, (_, k) => { shot(k); m.open = 1; }); hud.fade(1, 0.4); await s.wait(0.6);
+  sp.earth.visible = true; const e0 = back.clone().multiplyScalar(66); sp.earth.position.copy(e0).addScaledVector(side, -7).add(V(0, -1.5, 0)); const wide = (k) => { cam.position.copy(back).multiplyScalar(88 + k * 7).addScaledVector(side, 6 - k * 3).add(V(0, 2.5, 0)); cam.lookAt(home.clone().multiplyScalar(-20)); cam.fov = base() * 0.92; cam.aspect = s.engine.aspect; cam.updateProjectionMatrix(); }; wide(0); hud.fade(0, 1.2); audio.play('moon_call', { gain: 0.7, rate: 0.7 }); const w = s.tween(9.5, (_, k) => wide(k)); await s.wait(7.5); hud.fade(1, 1.8); await w; audio.stopAll(1.5);
+  audio.loop('static', 0.07, 0.6); await s.wait(0.8); await dialogue.say('g3', { who: 'ground' }); await s.wait(0.8); audio.stopLoop('static', 0.15); hud.cinema(false); await s.wait(0.9); audio.play('title', { gain: 0.9 }); await s.game.titleCard(); await s.game.textCard(t('end.later'));
+}

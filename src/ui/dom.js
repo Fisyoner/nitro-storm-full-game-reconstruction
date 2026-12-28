@@ -1,0 +1,2 @@
+/** Tiny element builder: el('button.row', {onclick}, 'text', child) */
+export function el(sel, props = {}, ...kids) { const [tag, ...cls] = sel.split('.'); const e = document.createElement(tag || 'div'); if (cls.length) e.className = cls.join(' '); for (const [k, v] of Object.entries(props)) { if (k.startsWith('on')) e[k] = v; else if (k === 'style') e.style.cssText = v; else if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v); } e.append(...kids.flat().filter((x) => x !== null && x !== undefined && x !== false)); return e; }

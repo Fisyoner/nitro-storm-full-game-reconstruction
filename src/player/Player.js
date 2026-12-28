@@ -1,0 +1,22 @@
+import * as THREE from 'three';
+/** First-person controller: circle vs boxes on the floor plan, smoothed motion, head bob, focus moves for stations. */
+export class Player {
+  constructor(input, engine, settings) { this.input = input; this.engine = engine; this.settings = settings; this.camera = new THREE.PerspectiveCamera(70, 1, 0.03, 60); this.camera.rotation.order = 'YXZ'; this.pos = new THREE.Vector3(); this.vel = new THREE.Vector2(); this.yaw = 0; this.pitch = 0; this.eye = 1.64; this.r = 0.24; this.enabled = false; this.boxes = []; this.bounds = [-1, 1, -1, 1]; this.bob = 0; this.trauma = 0; this.baseFov = 70; this.focus = null; this.stepAcc = 0; }
+  place(x, z, yaw, pitch = 0) { this.pos.set(x, 0, z); this.yaw = yaw; this.pitch = pitch; this.vel.set(0, 0); }
+  lookAtAngles(p) { const d = p.clone().sub(this.camera.position); return { yaw: Math.atan2(-d.x, -d.z), pitch: Math.atan2(d.y, Math.hypot(d.x, d.z)) }; }
+  /** Glide the view to a fixed pose; resolves on arrival. release() hands control back. */
+  focusOn(eye, target, { time = 0.8, fov = this.baseFov } = {}) { const d = target.clone().sub(eye); const q0 = this.camera.quaternion.clone(), q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.atan2(d.y, Math.hypot(d.x, d.z)), Math.atan2(-d.x, -d.z), 0, 'YXZ')); return new Promise((res) => { this.focus = { p0: this.camera.position.clone(), q0, p1: eye.clone(), q1, f0: this.curFov ?? this.baseFov, f1: fov, t: 0, time, res }; }); }
+  release(time = 0.6) { if (!this.focus) return Promise.resolve(); const p1 = new THREE.Vector3(this.pos.x, this.eye, this.pos.z), q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(this.pitch, this.yaw, 0, 'YXZ')); return new Promise((res) => { this.focus = { p0: this.camera.position.clone(), q0: this.camera.quaternion.clone(), p1, q1, f0: this.curFov, f1: this.baseFov, t: 0, time, res: () => { this.focus = null; res(); } }; }); }
+  shake(a) { if (this.settings.shake) this.trauma = Math.min(1, Math.max(this.trauma, a)); }
+  update(dt, t) {
+    const cam = this.camera; let speed = 0;
+    if (this.enabled && !this.focus) {
+      const look = this.input.takeLook(), zoom = (this.curFov ?? this.baseFov) / this.baseFov; this.yaw -= look.x * zoom; this.pitch = THREE.MathUtils.clamp(this.pitch - look.y * zoom, -1.35, 1.35); const m = this.input.move(), s = this.input.run ? 2.5 : 1.55, sy = Math.sin(this.yaw), cy = Math.cos(this.yaw); const tx = (m.x * cy - m.y * sy) * s, tz = (-m.x * sy - m.y * cy) * s, k = 1 - Math.exp(-dt * 9); this.vel.x += (tx - this.vel.x) * k; this.vel.y += (tz - this.vel.y) * k; this.#slide(this.vel.x * dt, this.vel.y * dt); speed = this.vel.length();
+    } else this.vel.set(0, 0);
+    this.bob += speed * dt * 5.2; this.stepAcc += speed * dt; if (this.stepAcc > 0.72) { this.stepAcc = 0; this.onStep?.(speed); }
+    const f = this.focus; if (f) { f.t = Math.min(1, f.t + dt / f.time); const e = f.t * f.t * (3 - 2 * f.t); cam.position.lerpVectors(f.p0, f.p1, e); cam.quaternion.slerpQuaternions(f.q0, f.q1, e); this.curFov = f.f0 + (f.f1 - f.f0) * e; if (f.t >= 1 && f.res) { const r = f.res; f.res = null; r(); } } else { const a = Math.min(1, speed / 1.5); cam.position.set(this.pos.x + Math.cos(this.bob * 0.5) * 0.012 * a, this.eye + Math.sin(this.bob) * 0.018 * a + Math.sin(t * 0.9) * 0.004, this.pos.z); cam.rotation.set(this.pitch, this.yaw, 0); this.curFov = this.baseFov; }
+    this.trauma = Math.max(0, this.trauma - dt * 0.55); const q = this.trauma ** 2; if (q > 0) { cam.rotateX((Math.sin(t * 41) + Math.sin(t * 27.3)) * 0.012 * q); cam.rotateY((Math.sin(t * 37.7) + Math.sin(t * 23.1)) * 0.012 * q); cam.rotateZ(Math.sin(t * 31) * 0.016 * q); }
+    const F = this.engine.fov(this.curFov); if (Math.abs(cam.fov - F) > 0.01 || cam.aspect !== this.engine.aspect) { cam.fov = F; cam.aspect = this.engine.aspect; cam.updateProjectionMatrix(); }
+  }
+  #slide(dx, dz) { const p = this.pos, r = this.r, b = this.bounds; p.x += dx; p.z += dz; for (let k = 0; k < 2; k++) for (const [x0, x1, z0, z1] of this.boxes) { const cx = Math.max(x0, Math.min(x1, p.x)), cz = Math.max(z0, Math.min(z1, p.z)), ex = p.x - cx, ez = p.z - cz, d = Math.hypot(ex, ez); if (d >= r) continue; if (d > 1e-5) { p.x = cx + (ex / d) * r; p.z = cz + (ez / d) * r; } else { const o = [[p.x - x0 + r, -1, 0], [x1 - p.x + r, 1, 0], [p.z - z0 + r, 0, -1], [z1 - p.z + r, 0, 1]].sort((a, c) => a[0] - c[0])[0]; p.x += o[1] * o[0]; p.z += o[2] * o[0]; } } p.x = Math.max(b[0], Math.min(b[1], p.x)); p.z = Math.max(b[2], Math.min(b[3], p.z)); }
+}
