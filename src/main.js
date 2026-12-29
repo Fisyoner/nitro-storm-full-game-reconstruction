@@ -56,7 +56,7 @@ class Game {
   /** Give or take player control. */
   control(v) { this.playing = v; this.player.enabled = v; this.hud.show(v); this.touchUi.show(v); this.input.captureEnabled = v; this.input.takeLook(); }
   /** Station mode (telescope): look input stays live, walking UI hides. */
-  station(v) { this.inStation = v; this.player.enabled = !v; this.touchUi.show(true, v); if (!v) this.hud.show(true); }
+  station(v) { this.inStation = v; this.player.seated = v; this.player.enabled = !v; this.touchUi.show(true, v); if (!v) this.hud.show(true); }
   pause() { if (this.engine.paused || this.state !== 'play') return; this.engine.paused = true; this.input.captureEnabled = false; this.input.unlock(); this.touchUi.show(false); this.audio.ctx?.suspend(); this.menu.stack = []; this.menu.show('pause'); }
   resume() { this.menu.hide(); this.engine.paused = false; this.audio.ctx?.resume(); if (this.playing && !this.modal.current) { this.touchUi.show(true, this.inStation); this.input.captureEnabled = true; this.input.lock(); } }
   onLang() { const s = this.scene; if (s?.step && this.state === 'play') { const o = s.objective(); this.journal.objective = o; this.hud.objective(o); s.lblStep = null; s.lbl = null; } }

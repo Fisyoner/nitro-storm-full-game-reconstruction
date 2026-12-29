@@ -1,4 +1,5 @@
 export default {
+  'sc.az': 'AZ', 'sc.el': 'YÜK',
   'pn.aligned': 'Hizalandı',
   'pn.misorder': 'Tutmuyor. Baştan başla.',
   'pn.ordered': 'Gönderildikleri sıra bu',

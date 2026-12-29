@@ -10,7 +10,7 @@ const PI = Math.PI, H = PI / 2, R = 7.6, WALL = 3.2;
 export default class Ch6 extends WorldScene {
   static id = '6'; static steps = ['arrive', 'dome', 'orrery', 'scope', 'talk', 'moon', 'leave'];
   static mats = ['darkwood', 'woodfloor', 'plaster', 'brass', 'steel', 'black', 'white', 'rock', 'conc'];
-  static props = ['refractor', 'orrery', 'wooden_bookshelf_worn', 'standing_chalkboard_01', 'round_wooden_table_01', 'mantel_clock_01', 'desk_lamp_arm_01', 'ladder_sectioned_01', 'Lantern_01', 'drawer_cabinet', 'WoodenTable_01', 'SchoolChair_01', 'standing_picture_frame_01', 'wall_clock', 'wooden_crate_01'];
+  static props = ['refractor', 'orrery', 'wooden_bookshelf_worn', 'standing_chalkboard_01', 'round_wooden_table_01', 'mantel_clock_01', 'desk_lamp_arm_01', 'ladder_sectioned_01', 'Lantern_01', 'drawer_cabinet', 'WoodenTable_01', 'SchoolChair_01', 'standing_picture_frame_01', 'wooden_crate_01'];
   static people = ['noah', 'maya'];
   static sounds = ['choir', 'wind', 'night', 'motor', 'crank', 'thunk', 'giant', 'stinger', 'dark_hit', 'moon_call', 'heart', 'tick', 'dread'];
   look = { step: 'step', pace: 1.15, far: 220, blob: true, reverb: 0.4, bounds: [-7, 7, -7, 7], fog: [0x4a2f5c, 0.008], hemi: [0xe2c4ee, 0xb08a68, 1.7], env: 0.7, amb: { wind: 0.16, choir: 0.12 }, sun: { color: 0xf3c9ff, power: 2.6, dir: [-0.2, 0.7, -0.62], range: 10 }, sky: { top: 0x160d38, hor: 0xb0603f, glow: 0xffa060, glowDir: V(-0.6, 0.05, -1), cloud: 0x4a2a5a, cover: 0.34, stars: 1.6, veil: 0.05, aurora: 0.5, sun: V(-0.7, 0.3, 0.5) }, moon: { az: 0.55, el: 0.62, size: 0.26, open: 1, sun: V(-0.8, 0.3, 0.55), warm: 0xffe6d8 } };

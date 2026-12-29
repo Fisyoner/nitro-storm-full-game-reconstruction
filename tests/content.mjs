@@ -1,0 +1,17 @@
+// Static checks: every text key, voice, sound, model and material the code names must exist, in both languages.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { PACKS } from '../src/data/chapters/index.js';
+import en from '../src/data/en.js'; import tr from '../src/data/tr.js';
+const root = new URL('..', import.meta.url).pathname, walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(`${d}/${f.name}`) : f.name.endsWith('.js') ? [`${d}/${f.name}`] : [])); const bad = [];
+const E = { ...en }, T = { ...tr }; for (const p of PACKS) { for (const [k, v] of Object.entries(p.text)) { E[k] = v[0]; T[k] = v[1]; } for (const [k, v] of Object.entries(p.lines)) { E[k] = E[`line.${k}`] = v[1]; T[k] = T[`line.${k}`] = v[2]; if (!existsSync(`${root}public/assets/audio/voice/${k}.mp3`)) bad.push(`no voice for ${k}`); if (!v[1] || !v[2]) bad.push(`half-translated line ${k}`); } }
+for (const k of Object.keys(E)) if (!T[k]) bad.push(`no Turkish for ${k}`); const used = new Set(), src = walk(`${root}src`); let n = 0;
+for (const f of src) {
+  const s = readFileSync(f, 'utf8'), need = (k) => { n++; used.add(k); if (!E[k]) bad.push(`${f.replace(root, '')}: missing text ${k}`); }; for (const m of s.matchAll(/\bt\('([a-z][\w.]+)'/g)) need(m[1]); if (!/scenes\/chapters/.test(f)) continue; const id = /static id = '(\d)'/.exec(s)[1];
+  for (const m of s.matchAll(/'((?:pn|hud|toast|act|fail|c\d|ch\d|who)\.[\w.]+)'/g)) need(m[1]); for (const m of s.matchAll(/'(c\d_\w+)'/g)) { const k = m[1], ctx = s.slice(Math.max(0, m.index - 24), m.index); if (/doc\($/.test(ctx)) { need(`doc.${k}`); need(`doc.${k}.b`); } else if (/inspect\($/.test(ctx)) { need(`o.${k}`); need(`insp.${k}`); } else if (/give\($/.test(ctx)) need(`it.${k}`); else if (/(say\(|, |\[|\? |: )$/.test(ctx) && !/read\($|has\($/.test(ctx)) need(k); }
+  for (const st of /static steps = \[([^\]]+)\]/.exec(s)[1].matchAll(/'(\w+)'/g)) need(`obj.c${id}_${st[1]}`); const list = (n) => [...(new RegExp(`static ${n} = \\[([^\\]]*)\\]`).exec(s)?.[1] || '').matchAll(/'(\w+)'/g)].map((x) => x[1]), props = list('props'), sounds = list('sounds');
+  for (const p of props) { if (!existsSync(`${root}public/assets/models/${p}.glb`)) bad.push(`${id}: no model ${p}`); if (s.split(`'${p}'`).length < 3) bad.push(`${id}: ${p} is loaded but never placed`); } for (const x of sounds) if (!existsSync(`${root}public/assets/audio/${x}.mp3`)) bad.push(`${id}: no sound ${x}`);
+  for (const m of s.matchAll(/(?:prop|unique)\('(\w+)'/g)) if (!props.includes(m[1])) bad.push(`${id}: ${m[1]} is placed but not in props`); for (const m of s.matchAll(/audio\.(?:play|loop)\('(\w+)'/g)) if (!sounds.includes(m[1]) && !existsSync(`${root}public/assets/audio/${m[1]}.mp3`)) bad.push(`${id}: no sound ${m[1]}`);
+}
+for (const l of JSON.parse(readFileSync(`${root}public/assets/data/cabin_layout.json`))) if (!existsSync(`${root}public/assets/models/${l.model}.glb`)) bad.push(`cabin: no model ${l.model}`);
+const lines = PACKS.flatMap((p) => Object.keys(p.lines)); const all = src.map((f) => (f.includes('/data/') ? '' : readFileSync(f, 'utf8'))).join(''); const dyn = /^c5_[frg]\d|^c5_o\d|^c1_l\d/; for (const k of lines) if (!all.includes(`'${k}'`) && !dyn.test(k)) bad.push(`line ${k} is never spoken`);
+console.log(`${n} text uses, ${lines.length} voiced lines checked`); if (bad.length) { console.log(bad.join('\n')); process.exit(1); }

@@ -8,7 +8,7 @@ const PI = Math.PI, H = PI / 2, BX = 40, SX = 80, NAMES = ['JIRI', 'ALEX', 'MAYA
 export default class Ch5 extends WorldScene {
   static id = '5'; static steps = ['enter', 'ask', 'after', 'beds', 'loop', 'self', 'wake'];
   static mats = ['woodfloor', 'darkwood', 'contR', 'contB', 'contG', 'contY', 'corr', 'steel', 'black', 'white', 'cloth', 'snow', 'conc'];
-  static props = ['old_bed_frame', 'round_wooden_table_01', 'barrel_stove', 'SchoolChair_01', 'plastic_monobloc_chair_01', 'hanging_industrial_lamp', 'wooden_bookshelf_worn', 'electric_stove', 'russian_food_cans_01', 'wooden_crate_01', 'cardboard_box_01', 'rubber_boots', 'standing_picture_frame_01', 'WoodenTable_01', 'metal_trash_can', 'Lantern_01', 'caged_hanging_light', 'mantel_clock_01', 'old_gas_mask', 'wooden_military_crate'];
+  static props = ['old_bed_frame', 'round_wooden_table_01', 'barrel_stove', 'SchoolChair_01', 'hanging_industrial_lamp', 'wooden_bookshelf_worn', 'electric_stove', 'russian_food_cans_01', 'wooden_crate_01', 'rubber_boots', 'WoodenTable_01', 'metal_trash_can', 'Lantern_01', 'caged_hanging_light', 'mantel_clock_01', 'old_gas_mask', 'wooden_military_crate'];
   static people = ['maya', 'noah', 'alex', 'lena', 'jiri', 'turned'];
   static sounds = ['night', 'fire', 'dread', 'wind', 'tick', 'heart', 'stinger', 'dark_hit', 'moon_groan', 'thunk', 'whisper', 'title'];
   look = { step: 'step', pace: 1.15, far: 90, blob: true, bounds: [-5.4, SX + 4, -9.4, 12], fog: [0x120c08, 0.03], hemi: [0xffd6a6, 0x4a3524, 0.55], env: 0.3, amb: { night: 0.35, wind: 0.12 }, sky: { top: 0x0a0c14, hor: 0x2b2a33, glow: 0x8fa0b8, glowDir: V(0, 0.2, 1), cover: 0.3, stars: 0.6, veil: 0.1, sun: V(0.6, 0.4, -0.7) }, moon: { az: PI, el: 0.4, size: 0.4, open: 1, sun: V(0.6, 0.4, -0.75) } };

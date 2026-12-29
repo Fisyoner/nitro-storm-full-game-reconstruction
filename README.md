@@ -2,7 +2,7 @@
 
 First-person cosmic horror by BMG Studios. Runs in the browser on desktop and Android, built with Three.js.
 
-**Playable now:** the intro, *The Moon's Awakening* (about 10 minutes). Chapters 1 to 8 are not built yet. See [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
+The intro and all eight chapters are playable from start to finish, with two endings. Status and known issues: [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
 ## Run it
 
@@ -11,10 +11,10 @@ npm install
 npm run dev        # development server, also reachable from a phone on the same network
 npm run build      # production build in dist/
 npm run preview    # serve the production build
-npm test           # plays the whole intro in a headless browser (run the build first)
+npm test           # checks all text and assets, then plays the whole game in a headless browser (run the build first)
 ```
 
-`dist/` is a static site and can be hosted anywhere. `npm test` needs Playwright with Chromium.
+`dist/` is a static site and can be hosted anywhere, in any folder. It has to be served over http; opening `index.html` as a file does not work. `npm test` needs Playwright with Chromium.
 
 ## Controls
 
@@ -36,10 +36,12 @@ src/core/          engine, quality tiers, input, audio, assets, save
 src/player/        first-person controller and collision
 src/gameplay/      interaction, dialogue, journal, object inspector
 src/characters/    astronaut animation and head tracking
+src/world/         scene kit, sky, planets, sea, weather, crowd, cavern
+src/scenes/chapters/ one file per chapter
 src/scenes/intro/  cabin, space, Moon, tentacles, stations, story, finale
 src/ui/            HUD, menus, modals, touch controls
 src/data/          English and Turkish text, list of voiced lines
-tools/             Blender and Python scripts that built the assets
+tools/             Blender, Python and voice scripts that built the assets
 tests/             end-to-end tests
 ```
 

@@ -11,7 +11,7 @@ const PI = Math.PI, H = PI / 2, X = 300, MAST = V(0, 0, -9);
 export default class Ch8 extends WorldScene {
   static id = '8'; static steps = ['rim', 'cable', 'mast', 'send', 'inside', 'ship', 'keeper', 'heart'];
   static mats = ['rock', 'steel', 'black', 'white', 'redp', 'yellow', 'regolith', 'contR', 'rust', 'conc'];
-  static props = ['truck', 'portable_generator', 'metal_tool_chest', 'portable_searchlight', 'utility_box_01', 'namaqualand_boulder_02', 'rock_07', 'wooden_military_crate', 'metal_jerrycan', 'sat', 'ship', 'ocean_buoy', 'altar', 'moon_rock_01', 'moon_rock_03', 'moon_rock_05', 'covered_car', 'seat', 'portable_cassette_player'];
+  static props = ['truck', 'portable_generator', 'metal_tool_chest', 'portable_searchlight', 'namaqualand_boulder_02', 'rock_07', 'wooden_military_crate', 'metal_jerrycan', 'sat', 'ship', 'ocean_buoy', 'altar', 'moon_rock_01', 'moon_rock_03', 'moon_rock_05', 'covered_car', 'seat'];
   static people = ['alex', 'jiri', 'maya', 'noah', 'lena'];
   static sounds = ['wind', 'genset', 'dread', 'cavern', 'choir', 'giant', 'heart', 'moon_groan', 'moon_call', 'dark_hit', 'stinger', 'crank', 'thunk', 'power_up', 'title', 'static', 'whisper', 'fire'];
   look = { step: 'step', pace: 1.35, far: 600, blob: true, reverb: 0.5, bounds: [-16, 16, -17, 14], fog: [0x3a1216, 0.012], hemi: [0xd6dcec, 0x5a2a2a, 1.0], env: 0.4, amb: { wind: 0.3 }, sun: { color: 0xf2f4ff, power: 4.2, dir: [0.12, 0.8, -0.55], range: 18 }, sky: { top: 0x07070d, hor: 0x5e1a1c, glow: 0xb83a28, glowDir: V(0.1, 0.02, -1), cloud: 0x2a1014, cover: 0.3, stars: 0.8, veil: 0.02, sun: V(0.3, 0.3, 0.9) }, moon: { az: 0.02, el: 0.75, size: 0.74, open: 1, sun: V(-0.45, 0.25, 0.9), warm: 0xf0f2ff } };

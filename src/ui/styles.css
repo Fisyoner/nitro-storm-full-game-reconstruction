@@ -70,3 +70,4 @@ input[type=range]{appearance:none;-webkit-appearance:none;background:none;width:
 @media (max-height:480px){.lcd{font-size:26px;padding:8px 0}.keys{grid-template-columns:repeat(6,1fr)}.key{min-height:44px}.load{min-height:44px;font-size:18px;padding:4px 12px}.loads.one{grid-template-columns:1fr 1fr}.talk .opt{min-height:44px;font-size:18px;padding:6px 14px}.meter{bottom:26vh}}
 
 .card.low{background:none;place-items:end center;padding-bottom:max(9vh,42px)}.card.low p{text-shadow:0 1px 10px #000}
+.card p{max-width:min(86vw,760px);text-wrap:balance}

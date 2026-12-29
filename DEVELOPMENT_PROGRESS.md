@@ -2,56 +2,62 @@
 
 ## Done
 
-**Intro: The Moon's Awakening.** Playable from start to end.
+The whole game is playable from New game to the credits.
 
-- Wake up aboard PERIGEE-4, explore the cabin freely, talk to Halvorsen (they answer differently at each step)
-- Find the fuse, read the checklist, restore Bus B in the right order
-- Tune the comms receiver to the Selene-7 carrier
-- Aim and zoom the telescope to find the satellite, then watch the Moon take it
-- The Moon turns, the call to Ground is cut off, the ship loses power, closing cinematic
-- 16 voiced story lines; the hints Halvorsen gives when asked again are subtitles only
-- Six objects to inspect, two documents, a journal
+| | What the player does |
+|---|---|
+| Intro: The Moon's Awakening | Restore power on PERIGEE-4, tune the receiver, find the satellite, watch the Moon take it |
+| 1 One Year Later | Wake in the container settlement, meet the five others, fuel and start the generator, close the shutters |
+| 2 The Hospital | Close blinds on the Turned, restore power, find the keycard and code, take the kit, walk out quietly |
+| 3 The Pull | Cross the causeway, holding on each time the Moon lifts everything loose; keep Lena talking |
+| 4 The Signal | Power the listening station, steer the dish, tune and decode the message |
+| 5 The Double | Two Alexes: question both against the camp's papers, then get out of a corridor that repeats |
+| 6 The Observers | Open the dome, set the orrery, look at each planet through the telescope |
+| 7 The Silent Giants | Plant three beacons on the salt, standing still while the giants look |
+| 8 The Moon Is Hungry | Raise the transmitter, be taken up, reach the heart, choose. Two endings |
 
-**Systems**
-
-- Keyboard and mouse, touch stick and buttons, landscape and portrait
-- Checkpoint at every objective, Continue from the title screen
-- Settings: language, graphics, sensitivity, volume, voice, subtitles, inverted look, camera shake
+- Checkpoint at every objective, chapter list on the title screen, credits
+- Documents, inspectable objects and a journal in every chapter
+- 174 voiced lines in the chapters, 16 in the intro
+- English and Turkish text; keyboard and mouse, touch; portrait and landscape
 - Three graphics tiers with automatic resolution scaling
-- English and Turkish text
+
+## Bugs found and fixed in the final pass
+
+- Ch 2: a wheelchair blocked the only door to Ward A, so the chapter could not be finished
+- Ch 2: closing a blind next to a Turned got the player caught almost every time
+- Ch 3: the swell drowned the causeway
+- Ch 6: the telescope could not be steered by mouse or touch
+- Ch 7: Lena never appeared, and the beacon rings did not move on to the next one
+- Ending captions touched the screen edges
+- Two Turkish labels were missing; unused models were being downloaded
 
 ## Tested
 
 `npm test`, in headless Chromium with software rendering:
 
-- `play`: the whole intro with keyboard walking and real menus, from New game to the end card
-- `resume`: every checkpoint can be continued
-- `touch`: stick, look, buttons, breakers, telescope, in a phone-sized Turkish session
-- `ui`: menus, settings, every inspectable object, journal, pause
+- `content.mjs`: every text key in both languages, voice file, sound and model the code names exists
+- `intro.e2e.mjs`: whole intro, every checkpoint, touch controls, menus
+- `chapters.e2e.mjs 1..8`: each chapter from its first step to its last, walking around the real collision (`ENDING=answer` for the other ending)
+- `chapters.e2e.mjs resume1..resume8`: all chapter checkpoints, in Turkish, on a phone-sized touch screen
 
-Scene cost standing in the cabin, looking aft: about 200,000 triangles and 25 draw calls on Low, 300,000 and 39 on High, shadow updates excluded.
+The chapters are driven with keyboard input. On touch, the intro is played with real taps; for the chapters only loading, layout and a sample of the panels were checked.
 
 ## Not tested
 
-- Real phones. Frame rate on a mid-range Android device has not been measured.
+- Real phones. Frame rate on a mid-range Android device has not been measured. The heaviest view on Low is Chapter 7, about 900,000 triangles and 66 draw calls
 - Safari and Firefox
 - How the voices and sound mix feel by ear
 
 ## Known issues
 
-- Voice is English only; the Turkish version keeps it, with Turkish subtitles
-- Halvorsen moves between the seat and the window while the player is at the telescope; there is no walk animation
-- The breaker panel and receiver open as 2D panels over the 3D station
+- Voices are English only; Turkish has subtitles
+- Survivors do not walk around; they change place between scenes
+- Chapter voices are synthetic and flatter than the intro's
+- Puzzle controls open as 2D panels over the 3D equipment
 
 ## Next
 
-1. Chapter 1, One Year Later: collapsing Earth, first survivors (Jiri, Alex, Maya, Noah, Lena)
-2. The Hospital
-3. The Pull
-4. The Signal
-5. The Double
-6. The Observers
-7. The Silent Giants
-8. The Moon Is Hungry
-
-Each chapter becomes its own folder in `src/scenes/`. It needs the same interface as `IntroScene`: `load`, `start(step)` and `update`. `src/main.js` currently starts the intro directly, so a chapter selector is the first thing Chapter 1 needs.
+1. Play on real Android phones and tune Chapters 3 and 7 for frame rate
+2. Listen through the whole mix
+3. Check licence terms in CREDITS.md before selling the game
