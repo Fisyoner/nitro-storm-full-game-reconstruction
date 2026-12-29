@@ -7,7 +7,7 @@ import { Inspector } from '../gameplay/Inspector.js';
 import { disposeTree } from '../core/Assets.js';
 import { t, hasText } from '../data/i18n.js';
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-const _h = V();
+const _h = V(), _disc = V();
 let blob; const blobMat = () => { if (blob) return blob; const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return (blob = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); };
 /**
  * Base of every playable chapter. A chapter declares its steps and builds a place; the base owns loading, light, sky, people,
@@ -29,11 +29,11 @@ export class WorldScene {
   async load() {
     const C = this.constructor, L = this.look; this.kit = new Kit(this.scene, this.assets, this.engine); this.cast = new Cast(this.assets); this.interaction = new Interaction(this.player.camera); this.player.camera.far = L.far || 220; this.player.camera.near = 0.05; this.player.pace = L.pace || 1; this.player.eye = 1.64; this.player.baseFov = 70; this.player.bounds = L.bounds; this.player.boxes = [];
     this.sky = new Sky(this.engine, this.assets, L.sky); const jobs = [this.kit.load(C.mats, C.props), this.cast.load(C.people), this.audio.preload(C.sounds)]; if (L.moon) jobs.push(this.sky.addMoon(L.moon)); await Promise.all(jobs); this.#light(L); await this.build(this.kit); this.kit.finish(); this.static = this.kit.colliders; this.inspector = new Inspector(this.scene.environment); this.inspector.scene.environment = this.scene.environment;
-    this.layers = [{ scene: this.sky.scene, camera: this.sky.camera }, { scene: this.scene, camera: this.player.camera }, this.inspector.layer]; this.wire();
+    this.layers = [{ scene: this.sky.scene, camera: this.sky.camera }, { scene: this.scene, camera: this.player.camera }, this.inspector.layer]; this.wire(); this.engine.cinema?.setMood(this.id); const lit = []; this.engine.light = () => { lit.length = 0; for (const s of this.kit.pool || []) if (s.p.intensity > 0) lit.push({ pos: s.p.position, color: s.p.color, k: s.p.intensity }); return { sun: this.sun, lamps: lit, disc: this.sky.moon?.group.visible ? this.sky.moonDir(_disc) : null }; };
   }
   #light(L) {
-    const S = this.scene; if (L.fog) S.fog = new THREE.FogExp2(L.fog[0], L.fog[1]); S.add(this.hemi = new THREE.HemisphereLight(L.hemi[0], L.hemi[1], L.hemi[2])); const s = L.sun; if (s) { const l = this.sun = new THREE.DirectionalLight(s.color, s.power); this.sunDir = V(...s.dir).normalize(); l.castShadow = true; l.shadow.mapSize.setScalar(this.engine.tier.shadow); const r = s.range || 17, c = l.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.near = 1; c.far = 90; l.shadow.bias = -0.0006; l.shadow.normalBias = 0.05; S.add(l, l.target); }
-    const pm = new THREE.PMREMGenerator(this.engine.renderer), m = this.sky.moon?.group; if (m) m.visible = false; this.envRT = pm.fromScene(this.sky.scene, 0, 0.1, 100); if (m) m.visible = true; S.environment = this.envRT.texture; S.environmentIntensity = L.env ?? 0.5; pm.dispose(); this.audio.reverb?.(L.reverb);
+    const S = this.scene; if (L.fog) S.fog = new THREE.FogExp2(L.fog[0], L.fog[1]); S.add(this.hemi = new THREE.HemisphereLight(L.hemi[0], L.hemi[1], L.hemi[2] * (this.engine.tier.fill || 1))); const s = L.sun; if (s) { const l = this.sun = new THREE.DirectionalLight(s.color, s.power * (this.engine.tier.key || 1)); this.sunDir = V(...s.dir).normalize(); l.castShadow = true; l.shadow.mapSize.setScalar(this.engine.tier.shadow); const r = s.range || 17, c = l.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.near = 1; c.far = 90; l.shadow.bias = -0.0006; l.shadow.normalBias = 0.05; S.add(l, l.target); }
+    const pm = new THREE.PMREMGenerator(this.engine.renderer), m = this.sky.moon?.group; if (m) m.visible = false; this.envRT = pm.fromScene(this.sky.scene, 0, 0.1, 100); if (m) m.visible = true; S.environment = this.envRT.texture; S.environmentIntensity = (L.env ?? 0.5) * Math.sqrt(this.engine.tier.fill || 1); pm.dispose(); this.audio.reverb?.(L.reverb);
   }
   // ---------- people ----------
   /** A survivor in the scene. talk: key list, or function. Everyone looks at the player when they come near. */
@@ -89,9 +89,9 @@ export class WorldScene {
   update(dt, time) {
     if (this.dead) return; this.time += dt; const cam = this.cam; for (const n of this.npcs.values()) { if (!n.c.root.visible) continue; this.#life(n, dt); n.c.headPos(n.pos); const d = n.pos.distanceTo(cam.position); if (n.watch) n.c.lookTarget = n.look && (n.talking || d < n.watch) ? n.aim.copy(cam.position) : n.lookAt || null; if (d < 45) n.c.update(dt); n.pos.y -= 0.1; }
     this.#boxes(); this.player.update(dt, time); this.tick?.(dt, time); this.kit.update(dt, time, cam.position); this.sky.update(dt, time, cam); this.weather?.update(dt, time, cam.position); if (this.sun) { const s = this.sun, g = 1.2; s.target.position.set(Math.round(cam.position.x / g) * g, 0, Math.round(cam.position.z / g) * g); s.position.copy(this.sunDir).multiplyScalar(42).add(s.target.position); }
-    const tn = this.engine.tierName; if (tn === 'high' || this.engine.frame % (tn === 'medium' ? 2 : 6) === 0) this.engine.renderer.shadowMap.needsUpdate = true;
+    const tn = this.engine.tierName; if (this.engine.tier.film || this.engine.frame % (tn === 'medium' ? 2 : 6) === 0) this.engine.renderer.shadowMap.needsUpdate = true;
     this.inspector.update(dt, this.engine.aspect); this.interaction.enabled = this.game.playing && !this.busy && !this.modal.current && !this.holding; const ch = this.interaction.update(), it = this.interaction.current, lb = it ? (typeof it.label === 'function' ? it.label() : it.label) : null; if (ch || lb !== this.lbl) this.hud.setPrompt(this.lbl = lb); if (it && this.interaction.enabled && this.input.was('KeyE')) { this.input.pressed.delete('KeyE'); this.interaction.use(); }
     const m = this.game.playing && !this.busy ? (this.markNow?.() ?? this.marks[this.step]) : null; this.hud.updateMarker(m || null, cam, this.engine.w, this.engine.h);
   }
-  dispose() { this.dead = true; blob = null; this.dialogue.cancel(); this.audio.stopAll(0.5); for (const n of this.npcs.values()) n.c.dispose(); this.hud.setPrompt(null); this.hud.meter(null); this.hud.updateMarker(null); this.inspector && disposeTree(this.inspector.scene); disposeTree(this.scene); disposeTree(this.sky.scene); this.envRT?.dispose(); this.sun?.shadow.map?.dispose(); this.engine.setLayers([]); }
+  dispose() { this.dead = true; blob = null; this.dialogue.cancel(); this.audio.stopAll(0.5); for (const n of this.npcs.values()) n.c.dispose(); this.hud.setPrompt(null); this.hud.meter(null); this.hud.updateMarker(null); this.inspector && disposeTree(this.inspector.scene); disposeTree(this.scene); disposeTree(this.sky.scene); this.envRT?.dispose(); this.sun?.shadow.map?.dispose(); this.engine.light = null; this.engine.setLayers([]); }
 }

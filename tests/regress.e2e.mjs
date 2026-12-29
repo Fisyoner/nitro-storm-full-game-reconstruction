@@ -7,4 +7,6 @@ await Promise.all([(async () => {
   const d = await open('2', 'kit', { items: ['c2_kit', 'c2_plasma'], flags: { c2: [0, 1, 2, 3] } }); await d.step(16); ok((await d.state()).step === 'escape', 'continuing with both medical items goes on to the escape'); await d.close();
 })(), (async () => {
   const d = await open('1', 'panel'); await d.act('panel'); await d.step(1); await d.page.evaluate(() => { __game.pause(); }); await d.step(0.2); await d.page.evaluate(() => __back()); const r = await d.page.evaluate(() => [__game.engine.paused, !!__game.modal.current]); ok(!r[0] && r[1], 'back leaves the pause menu first and keeps the open panel'); await d.close();
-})()]); process.exit(bad ? 1 : 0);
+})()]);
+{ const d = await boot({ port: 4790, quality: 'cinematic' }); await d.open(); await d.page.evaluate(() => { __game.engine.renderer.forceContextLoss(); }); await d.page.waitForTimeout(500); const q = await d.page.evaluate(() => [JSON.parse(localStorage.getItem('tmih.settings.v1')).quality, !!document.querySelector('.menu.error')]); ok(q[0] === 'medium' && q[1], 'a phone that gives up on Cinematic comes back on Medium'); await d.close(); }
+process.exit(bad ? 1 : 0);

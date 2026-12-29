@@ -21,7 +21,7 @@ The whole game is playable from New game to the credits.
 - 174 voiced lines in the chapters, 16 in the intro
 - English and Turkish text; keyboard and mouse, touch; portrait and landscape
 - Android APK, offline, landscape, back button supported
-- Three graphics tiers with automatic resolution scaling
+- Five graphics settings (Low, Medium, High, Ultra, Cinematic) and Auto, with automatic resolution scaling. Auto never picks Ultra or Cinematic
 
 ## Bugs found and fixed in the final pass
 
@@ -32,6 +32,14 @@ The whole game is playable from New game to the credits.
 - Ch 7: Lena never appeared, and the beacon rings did not move on to the next one
 - Ending captions touched the screen edges
 - Two Turkish labels were missing; unused models were being downloaded
+
+## New in 1.0.3
+
+- High, Ultra and Cinematic use a film pipeline (`src/core/Cinema.js`): contact shadows in corners, a colour grade for each chapter, controlled bloom
+- Ultra adds light in the air cut by the real shadows, glow round lamps, floor reflections (strongest in the hospital and on the causeway), shadows from the nearest lamps, sharper sun shadows, a more detailed Moon, more stars and dust
+- Cinematic adds more samples, stronger grade and bloom, vignette and light film grain
+- Low and Medium are drawn as before
+- If the graphics context is lost on High or above, the game comes back on Medium
 
 ## Fixed in 1.0.2
 
@@ -62,6 +70,8 @@ The whole game is playable from New game to the credits.
 - `monkey.mjs`: messy play at every checkpoint (random order, early release, back, pause, journal); the game must always give control back
 - `RELOAD=1 node tests/chapters.e2e.mjs 1..8`: the page is closed and continued at every step
 - `panels.e2e.mjs`: every puzzle panel and document at three phone sizes in Turkish: nothing off screen, covered or cut
+- `graphics.e2e.mjs`: one view of every chapter at all five settings: no shader errors, not black, burnt out, washed out or much darker than Medium
+- `Q=cinematic node tests/chapters.e2e.mjs 1..8`: the full playthroughs on Cinematic
 - `regress.e2e.mjs`: bugs found once stay fixed
 - `apk.e2e.mjs`: the game runs from the files inside the APK, with back button, pause, sound and saving
 
@@ -69,6 +79,7 @@ The whole game is playable from New game to the credits.
 
 - The APK on a real phone or emulator: the Android shell itself has been built, signed and checked, never launched
 - Real phones in general. Frame rate on a mid-range Android device has not been measured. The heaviest view on Low is Chapter 7, about 900,000 triangles and 66 draw calls
+- Ultra and Cinematic on a real graphics chip, phone or PC: only software rendering was available, so speed and heat are unknown
 - Safari and Firefox
 - How the voices and sound mix feel by ear
 

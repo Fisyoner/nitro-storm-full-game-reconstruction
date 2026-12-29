@@ -27,12 +27,12 @@ export class IntroScene {
     this.player.boxes = [...BOXES]; this.player.bounds = [-1.1, 1.1, -1.75, 3.15]; this.player.onStep = (s) => this.audio.play(`step${(Math.random() * 4) | 0}`, { gain: s > 2 ? 0.34 : 0.2, rate: 0.92 + Math.random() * 0.16 }); this.#interactables(); this.h.lookTarget = AHEAD; this.applyState('wake'); this.cabin.applyLight();
   }
   objective(step = this.step) { return t(`obj.${step === 'wake' ? 'talk' : step}`); }
-  dispose() { this.dialogue.cancel(); this.audio.stopAll(1); disposeTree(this.space.scene); disposeTree(this.cabin.scene); disposeTree(this.inspector.scene); this.engine.setLayers([]); }
+  dispose() { this.dialogue.cancel(); this.audio.stopAll(1); disposeTree(this.space.scene); disposeTree(this.cabin.scene); disposeTree(this.inspector.scene); this.engine.light = null; this.engine.setLayers([]); }
   get cam() { return this.player.camera; }
   wait(s) { return this.dialogue.wait(s); }
   tween(d, fn) { return new Promise((r) => { let e = 0; const f = (dt, time, p) => { if (p) return; e += dt; const k = Math.min(1, e / d); fn(k * k * (3 - 2 * k), k, dt, time); if (k >= 1) { this.engine.updaters.delete(f); r(); } }; this.engine.updaters.add(f); }); }
   /** Title backdrop: the Moon alone, drifting. */
-  showTitle() { this.title = true; this.layers[1].hidden = true; this.engine.setLayers(this.layers); }
+  showTitle() { this.title = true; this.layers[1].hidden = true; this.engine.setLayers(this.layers); this.engine.cinema?.setMood('intro'); this.engine.light = () => ({ sun: this.cabin.sun, lamps: [], disc: null }); }
   // ---------- world state derived purely from the current step, so any checkpoint can be resumed ----------
   applyState(step) {
     const i = STEPS.indexOf(step), c = this.cabin, s = c.screens; this.step = step; s.power.main = true; s.power.aft = i >= 3; s.state.fuse = i >= 3; s.state.bus = i >= 3 ? [1, 1, 1, 1] : [0, 0, 0, 0]; s.state.lock = i >= 4; s.state.sat = i >= 5 ? 0 : 1; s.state.mode = i >= 7 ? 'corrupt' : i >= 5 ? 'wrong' : 'normal'; c.aftLevel = i >= 3 ? 1 : 0.35; c.lightLevel = i >= 7 ? 0.1 : 1; c.emergency = i >= 7 ? 1 : 0; this.space.yaw = [0, 0, 0, 0, 0, 0, 1.0, 1.75][i]; this.scope.gone = i >= 5; this.space.sat.visible = i < 5; this.space.moon.open = 0; this.space.moon.u.uPupil.value = 0; this.seat(i < 5 ? 'seat' : 'window'); s.state.moonYaw = this.space.yaw; c.applyLight(); s.drawAll(); c.shadowDirty();
