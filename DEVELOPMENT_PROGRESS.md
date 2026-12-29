@@ -33,6 +33,11 @@ The whole game is playable from New game to the credits.
 - Ending captions touched the screen edges
 - Two Turkish labels were missing; unused models were being downloaded
 
+## Fixed in 1.0.1
+
+- Selene-7 receiver (and the Chapter 4 receiver) was close to impossible on a phone: three sliders had to be right at once, and the bar stayed empty until they were. Each slider now has its own meter and locks by itself
+- Telescope and Chapter 4 dish: wider tolerance for thumbs
+
 ## Tested
 
 `npm test`, in headless Chromium with software rendering:
@@ -43,6 +48,7 @@ The whole game is playable from New game to the credits.
 - `chapters.e2e.mjs resume1..resume8`: all chapter checkpoints, in Turkish, on a phone-sized touch screen
 
 - `TOUCH=1 node tests/chapters.e2e.mjs 1..8`: the same playthroughs on a phone-sized screen, walking and interacting only with the on-screen stick and buttons (the view is turned by the test, and some puzzle panels are filled in by script)
+- `signal.e2e.mjs`: receiver, telescope and dish worked only by finger drags on a phone-sized screen
 - `apk.e2e.mjs`: the game runs from the files inside the APK, with back button, pause, sound and saving
 
 ## Not tested

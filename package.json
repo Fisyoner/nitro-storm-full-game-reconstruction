@@ -1,6 +1,6 @@
 {
   "name": "the-moon-is-hungry",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "THE MOON IS HUNGRY - first-person cosmic horror by BMG Studios",
   "type": "module",
@@ -8,7 +8,7 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "test": "node tests/content.mjs && node tests/intro.e2e.mjs && node tests/chapters.e2e.mjs"
+    "test": "node tests/content.mjs && node tests/intro.e2e.mjs && node tests/signal.e2e.mjs && node tests/chapters.e2e.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^6.0.1",
