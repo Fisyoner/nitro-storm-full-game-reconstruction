@@ -8,8 +8,8 @@ export class Input {
       if (!e.repeat) { this.keys.add(e.code); this.pressed.add(e.code); }
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code) && this.captureEnabled) e.preventDefault();
     });
-    addEventListener('keyup', (e) => this.keys.delete(e.code)); addEventListener('blur', () => { this.keys.clear(); this.stick.x = this.stick.y = 0; });
-    canvas.addEventListener('mousedown', (e) => { if (!this.captureEnabled || this.touch) return; if (!this.locked) this.lock(); else if (e.button === 0) this.pressed.add('KeyE'); });
+    addEventListener('keyup', (e) => this.keys.delete(e.code)); addEventListener('blur', () => { this.keys.clear(); this.useHeld = false; this.stick.x = this.stick.y = 0; });
+    canvas.addEventListener('mousedown', (e) => { if (!this.captureEnabled || this.touch) return; if (!this.locked) this.lock(); else if (e.button === 0) { this.pressed.add('KeyE'); this.useHeld = true; } }); addEventListener('mouseup', () => { if (!this.touch) this.useHeld = false; });
     addEventListener('mousemove', (e) => { if (this.locked) this.#addLook(e.movementX, e.movementY, 0.0021); else if (this.captureEnabled && e.buttons === 1 && e.target === canvas && !this.touch) this.#addLook(e.movementX, e.movementY, 0.004); });
     addEventListener('wheel', (e) => { this.wheel += Math.sign(e.deltaY); }, { passive: true });
     canvas.addEventListener('touchstart', (e) => { for (const t of e.changedTouches) if (this.dragId === null) { this.dragId = t.identifier; this.last = [t.clientX, t.clientY]; } e.preventDefault(); }, { passive: false });
@@ -25,6 +25,8 @@ export class Input {
     let x = a(['KeyD', 'ArrowRight'], ['KeyA', 'ArrowLeft']) + this.stick.x, y = a(['KeyW', 'ArrowUp'], ['KeyS', 'ArrowDown']) + this.stick.y; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } return { x, y };
   }
   get run() { return this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') || Math.hypot(this.stick.x, this.stick.y) > 0.97; }
+  /** The interact control is being held (key, mouse button or touch button). */
+  get holding() { return this.keys.has('KeyE') || !!this.useHeld; }
   was(...c) { return c.some((k) => this.pressed.has(k)); }
   trigger(c) { this.pressed.add(c); }
   takeLook() { const l = { ...this.look }; this.look.x = this.look.y = 0; return l; }

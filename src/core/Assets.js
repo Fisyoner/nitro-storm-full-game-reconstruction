@@ -15,8 +15,10 @@ export class Assets {
     }));
     return this.textures.get(k);
   }
+  /** Free everything cached. Called between chapters so a phone never holds two locations at once. */
+  clear() { for (const p of this.models.values()) p.then((g) => disposeTree(g.scene)).catch(() => {}); for (const p of this.textures.values()) p.then((x) => x.dispose()).catch(() => {}); this.models.clear(); this.textures.clear(); }
   json(p) { return fetch(`${BASE}${p}`).then((r) => { if (!r.ok) throw new Error(p); return r.json(); }); }
 }
 export function disposeTree(root) {
-  root.traverse((o) => { o.geometry?.dispose?.(); for (const m of [].concat(o.material || [])) { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); } });
+  root.traverse((o) => { o.geometry?.dispose?.(); if (o.isInstancedMesh) o.dispose(); if (o.isSkinnedMesh) o.skeleton?.dispose(); for (const m of [].concat(o.material || [])) { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); for (const u of Object.values(m.uniforms || {})) if (u.value?.isTexture) u.value.dispose(); m.dispose(); } });
 }

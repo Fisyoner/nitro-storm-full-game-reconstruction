@@ -1,0 +1,13 @@
+import * as THREE from 'three';
+/** Particles in a box that travels with the camera: snow, ash, dust, spray. velocity can point up, which is how you know the Moon is pulling. */
+export class Weather {
+  constructor(engine, { count = 900, color = 0xffffff, size = 0.035, vel = [0.6, -1.1, 0.2], box = [18, 9, 18], sway = 0.5, opacity = 0.8 } = {}) {
+    const n = Math.round(count * { low: 0.4, medium: 0.75, high: 1.2 }[engine.tierName]), p = new Float32Array(n * 3), s = new Float32Array(n * 2); for (let i = 0; i < n; i++) { p.set([Math.random(), Math.random(), Math.random()], i * 3); s.set([Math.random(), 0.5 + Math.random()], i * 2); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('a', new THREE.BufferAttribute(s, 2)); this.vel = new THREE.Vector3(...vel); this.base = this.vel.clone(); this.engine = engine; this.off = new THREE.Vector3();
+    this.u = { eye: { value: new THREE.Vector3() }, off: { value: this.off }, box: { value: new THREE.Vector3(...box) }, t: { value: 0 }, sz: { value: size }, h: { value: 400 }, sway: { value: sway }, c: { value: new THREE.Color(color) }, op: { value: opacity }, roofs: { value: Array.from({ length: 4 }, () => new THREE.Vector4(1, 0, 1, 0)) } };
+    this.points = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, vertexShader: 'attribute vec2 a; uniform vec3 eye,off,box; uniform float t,sz,h,sway; uniform vec4 roofs[4]; varying float v; void main(){ vec3 p=position*box+off*a.y; p.x+=sin(t*.9+a.x*40.)*sway*.5; p.z+=cos(t*.7+a.x*70.)*sway*.5; p=mod(p-eye+box*.5,box)-box*.5+eye; vec4 q=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*q; float d=-q.z; gl_PointSize=min(sz*(.6+a.x*.8)*h*projectionMatrix[1][1]/d, h*.05); float o=1.; for(int i=0;i<4;i++){ vec4 b=roofs[i]; if(p.x>b.x&&p.x<b.y&&p.z>b.z&&p.z<b.w&&p.y<3.2) o=0.; } v=o*smoothstep(.25,1.,d)*smoothstep(box.x*.5,box.x*.3,d); }', fragmentShader: 'uniform vec3 c; uniform float op; varying float v; void main(){ float d=length(gl_PointCoord-.5); gl_FragColor=vec4(c,op*v*smoothstep(.5,.12,d)); if(gl_FragColor.a<.01) discard;\n#include <colorspace_fragment>\n}' })); this.points.frustumCulled = false; this.points.renderOrder = 8;
+  }
+  /** Up to four covered rectangles [x0,x1,z0,z1] where nothing falls. */
+  shelter(...b) { b.forEach((r, i) => this.u.roofs.value[i].set(...r)); return this; }
+  update(dt, t, eye) { this.off.addScaledVector(this.vel, dt); this.u.t.value = t; this.u.eye.value.copy(eye); this.u.h.value = this.engine.h * this.engine.renderer.getPixelRatio() * 0.5; }
+}

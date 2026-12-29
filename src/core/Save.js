@@ -17,9 +17,11 @@ export class Save {
   }
   completeChapter(id, next) {
     const completed = [...new Set([...(this.progress?.completed || []), id])];
-    this.progress = { chapter: next, step: null, data: {}, completed, savedAt: Date.now() };
+    this.progress = { chapter: next, step: null, data: { docs: this.progress?.data?.docs || [], flags: this.progress?.data?.flags || {} }, completed, savedAt: Date.now() };
     write(PROGRESS, this.progress);
   }
+  /** Jump to an unlocked chapter from the chapter list. */
+  openChapter(id) { this.progress = { chapter: id, step: null, data: { docs: this.progress?.data?.docs || [], flags: this.progress?.data?.flags || {} }, completed: this.progress?.completed || [], savedAt: Date.now() }; write(PROGRESS, this.progress); }
   isCompleted(id) { return !!this.progress?.completed?.includes(id); }
   newGame() { const completed = this.progress?.completed || []; this.progress = { chapter: 'intro', step: null, data: {}, completed }; write(PROGRESS, this.progress); }
 }

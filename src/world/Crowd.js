@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+/** Thousands of standing people: three baked poses, instanced, swaying and turning in the vertex shader. */
+export class Crowd {
+  constructor(gltf, spots, { face = 0, haze = 0xe8c79a } = {}) {
+    this.u = { t: { value: 0 }, turn: { value: 0 }, at: { value: new THREE.Vector2() } }; this.group = new THREE.Group(); const geos = []; gltf.scene.updateMatrixWorld(true); gltf.scene.traverse((o) => o.isMesh && geos.push(o)); const o = new THREE.Object3D(), per = geos.map((_, i) => spots.filter((_, j) => j % geos.length === i)); void haze;
+    geos.forEach((src, i) => {
+      const L = per[i]; if (!L.length) return; const g = src.geometry.clone(); for (const k of ['position', 'normal', 'uv']) { const a = g.attributes[k]; if (!a || a.array instanceof Float32Array) continue; const n = a.itemSize, f = new Float32Array(a.count * n); for (let q = 0; q < a.count; q++) for (let c = 0; c < n; c++) f[q * n + c] = a.getComponent(q, c); g.setAttribute(k, new THREE.BufferAttribute(f, n)); } g.applyMatrix4(src.matrixWorld); const m = src.material.clone(); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { cT: this.u.t, cTurn: this.u.turn, cAt: this.u.at }); s.vertexShader = `uniform float cT,cTurn;uniform vec2 cAt;\n${s.vertexShader}`.replace('#include <beginnormal_vertex>', `vec3 iw=instanceMatrix[3].xyz;float ph=iw.x*1.7+iw.z*2.3;float ya=atan(instanceMatrix[2].x,instanceMatrix[2].z);vec2 d=cAt-iw.xz;float wa=atan(d.x,d.y)-ya;wa=atan(sin(wa),cos(wa));float tn=smoothstep(0.,1.,cTurn*1.8-fract(ph*.37)*.8);float an=wa*tn;mat2 cR=mat2(cos(an),-sin(an),sin(an),cos(an));vec3 objectNormal=vec3(normal);objectNormal.xz=cR*objectNormal.xz;`).replace('#include <begin_vertex>', 'vec3 transformed=position;transformed.xz=cR*transformed.xz;transformed.xz+=vec2(sin(cT*.7+ph),cos(cT*.53+ph))*.022*position.y*position.y;'); }; m.customProgramCacheKey = () => 'crowd'; const im = new THREE.InstancedMesh(g, m, L.length), c = new THREE.Color();
+      L.forEach(([x, z, s = 1], j) => { o.position.set(x, 0, z); o.rotation.y = face + Math.sin(x * 12.9 + z * 78.2) * 0.13; o.scale.setScalar(s * (0.93 + 0.12 * Math.abs(Math.sin(x * 5.1 + z)))); o.updateMatrix(); im.setMatrixAt(j, o.matrix); const v = 0.65 + 0.5 * Math.abs(Math.sin(x * 3.3 + z * 1.7)); c.setRGB(v, v * (0.92 + 0.08 * Math.sin(x)), v * (0.86 + 0.14 * Math.cos(z))); im.setColorAt(j, c); }); im.computeBoundingSphere(); im.castShadow = false; im.receiveShadow = false; this.group.add(im);
+    });
+  }
+  update(t) { this.u.t.value = t; }
+}

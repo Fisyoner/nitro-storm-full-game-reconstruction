@@ -8,6 +8,7 @@ import { playFinale } from './Finale.js';
 import { Astronaut } from '../../characters/Astronaut.js';
 import { Interaction } from '../../gameplay/Interaction.js';
 import { Inspector } from '../../gameplay/Inspector.js';
+import { disposeTree } from '../../core/Assets.js';
 import { t } from '../../data/i18n.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const STEPS = ['wake', 'fuse', 'breakers', 'comms', 'scope', 'window', 'call', 'finale'];
@@ -25,6 +26,8 @@ export class IntroScene {
     this.interaction = new Interaction(this.player.camera); this.layers = [{ scene: this.space.scene, camera: this.space.camera }, { scene: this.cabin.scene, camera: this.player.camera }, this.inspector.layer]; this.scope = new ScopeView({ engine: this.engine, input: this.input, audio: this.audio, space: this.space, screens: this.cabin.screens, root: this.game.uiRoot, dialogue: this.dialogue, settings: this.save.settings });
     this.player.boxes = [...BOXES]; this.player.bounds = [-1.1, 1.1, -1.75, 3.15]; this.player.onStep = (s) => this.audio.play(`step${(Math.random() * 4) | 0}`, { gain: s > 2 ? 0.34 : 0.2, rate: 0.92 + Math.random() * 0.16 }); this.#interactables(); this.h.lookTarget = AHEAD; this.applyState('wake'); this.cabin.applyLight();
   }
+  objective(step = this.step) { return t(`obj.${step === 'wake' ? 'talk' : step}`); }
+  dispose() { this.dialogue.cancel(); this.audio.stopAll(1); disposeTree(this.space.scene); disposeTree(this.cabin.scene); disposeTree(this.inspector.scene); this.engine.setLayers([]); }
   get cam() { return this.player.camera; }
   wait(s) { return this.dialogue.wait(s); }
   tween(d, fn) { return new Promise((r) => { let e = 0; const f = (dt, time, p) => { if (p) return; e += dt; const k = Math.min(1, e / d); fn(k * k * (3 - 2 * k), k, dt, time); if (k >= 1) { this.engine.updaters.delete(f); r(); } }; this.engine.updaters.add(f); }); }
@@ -93,7 +96,7 @@ export class IntroScene {
     await this.tween(1.8, (e, k) => { c.lightLevel = Math.sin(k * 60) * Math.sin(k * 23) > 0 ? 1 - k * 0.6 : 0.15; c.applyLight(); }); this.audio.stopLoop('static', 0.1); this.audio.play('power_down', { gain: 0.9 }); c.lightLevel = 0; s.power.main = false; c.applyLight(); s.drawAll(); await this.wait(2.2); this.audio.loop('alarm', 0.10, 0.6); s.power.main = true; await this.tween(1.2, (e) => { c.emergency = e; c.lightLevel = 0.1 * e; c.applyLight(); }); void drift;
     p.pos.set(0.7, 0, 1.34); p.yaw = 0.2; p.pitch = 0; await p.release(0.9); this.hud.cinema(false); this.game.control(true); this.busy = false; this.enter('finale'); await this.dialogue.say('facing', { pan: -0.4 });
   }
-  async #finale() { this.busy = true; this.dialogue.cancel(); this.game.control(false); await playFinale(this); this.save.completeChapter('intro', '1'); this.game.chapterEnd(); }
+  async #finale() { this.busy = true; this.dialogue.cancel(); this.game.control(false); await playFinale(this); await this.game.nextChapter('intro'); }
   // ---------- per frame ----------
   update(dt, time) {
     this.time = time; const sp = this.space; if (this.title) { const a = this.engine.aspect; sp.update(dt, time); this.scope.drift(dt); sp.camera.position.set(0, 0, 0); const m = sp.moonHome, yaw = Math.atan2(-m.x, -m.z); sp.camera.rotation.set(Math.asin(m.y) + (a < 1 ? -0.16 : 0.02), yaw + (a < 1 ? 0 : 0.30) + Math.sin(time * 0.05) * 0.015, 0, 'YXZ'); sp.camera.fov = a < 1 ? 78 : 58; sp.camera.aspect = a; sp.camera.near = 0.5; sp.camera.updateProjectionMatrix(); this.player.update(dt, time); return; }

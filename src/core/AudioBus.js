@@ -23,6 +23,7 @@ export class AudioBus {
     })().catch((e) => { console.warn(e.message); return null; }).finally(() => this.pending.delete(name));
     this.pending.set(name, p); return p;
   }
+  dropVoices() { for (const k of [...this.buffers.keys()]) if (k.startsWith('voice/')) this.buffers.delete(k); }
   preload(names) { return Promise.all(names.map((n) => this.load(n))); }
   play(name, { gain = 1, rate = 1, bus = 'sfx', pan = 0, delay = 0, radio = false } = {}) {
     const b = this.buffers.get(name); if (!this.ctx || !b) { if (!b) this.load(name); return null; }

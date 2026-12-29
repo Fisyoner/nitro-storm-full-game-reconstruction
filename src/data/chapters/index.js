@@ -1,0 +1,10 @@
+import * as c1 from './c1.js';
+import * as c2 from './c2.js';
+import * as c3 from './c3.js';
+import * as c4 from './c4.js';
+import * as c5 from './c5.js';
+import * as c6 from './c6.js';
+import * as c7 from './c7.js';
+import * as c8 from './c8.js';
+const people = { text: { 'who.me': ['You', 'Sen'], 'who.jiri': ['Jiri', 'Jiri'], 'who.alex': ['Alex', 'Alex'], 'who.maya': ['Maya', 'Maya'], 'who.noah': ['Noah', 'Noah'], 'who.lena': ['Lena', 'Lena'], 'who.turned': ['The Turned', 'Dönmüşler'], 'who.moon': ['The voice', 'Ses'] }, lines: {} };
+export const PACKS = [people, c1, c2, c3, c4, c5, c6, c7, c8];
