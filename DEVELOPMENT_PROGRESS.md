@@ -9,6 +9,7 @@
 - Tune the comms receiver to the Selene-7 carrier
 - Aim and zoom the telescope to find the satellite, then watch the Moon take it
 - The Moon turns, the call to Ground is cut off, the ship loses power, closing cinematic
+- 16 voiced story lines; the hints Halvorsen gives when asked again are subtitles only
 - Six objects to inspect, two documents, a journal
 
 **Systems**
@@ -34,11 +35,11 @@ Scene cost standing in the cabin, looking aft: about 200,000 triangles and 25 dr
 
 - Real phones. Frame rate on a mid-range Android device has not been measured.
 - Safari and Firefox
-- How the sound mix feels by ear
+- How the voices and sound mix feel by ear
 
 ## Known issues
 
-- Voice is English only; the Turkish version uses subtitles
+- Voice is English only; the Turkish version keeps it, with Turkish subtitles
 - Halvorsen moves between the seat and the window while the player is at the telescope; there is no walk animation
 - The breaker panel and receiver open as 2D panels over the 3D station
 

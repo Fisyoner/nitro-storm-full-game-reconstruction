@@ -8,6 +8,7 @@
 | Moon maps | `tools/assets/make_moon.py`, from the three.js example Moon texture |
 | Earth map | three.js example textures |
 | Sound effects, ambience, title music | Synthesised, `tools/assets/make_audio.py` |
+| Voices | Higgsfield, Seed Audio, preset voices |
 | Fonts | Barlow Condensed, Share Tech Mono (SIL OFL) |
 
-Check the licence terms of the Hyper3D plan and of the three.js example textures before a commercial release.
+Check the licence terms of the Hyper3D and Higgsfield plans and of the three.js example textures before a commercial release.
