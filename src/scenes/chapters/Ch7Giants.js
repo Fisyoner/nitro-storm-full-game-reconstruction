@@ -51,6 +51,11 @@ export default class Ch7 extends WorldScene {
   async #lena() {
     this.busy = true; this.calm(); this.hud.cinema(true); this.game.control(false); const p = this.player, L = this.who('lena'); p.focusOn(V(LENA.x + 1.1, 1.62, LENA.z + 1.1), V(LENA.x, 1.55, LENA.z), { time: 1.2, fov: 54 }); L.turnTo = Math.atan2(1.1, 1.1); await this.say('c7_l1'); p.focusOn(V(LENA.x + 0.9, 1.6, LENA.z + 1.5), V(LENA.x - 14, 14, LENA.z - 34), { time: 3, fov: 66 }); this.tween(4, (k) => { this.J.open = this.S.open = k; this.J.look.set(1.1 * k, 0.1); this.S.look.set(-1.0 * k, -0.1); }); this.audio.play('giant', { gain: 0.9, rate: 0.6 }); await this.say('c7_l2', 'c7_l3', 'c7_l4'); p.focusOn(V(LENA.x + 1.0, 1.6, LENA.z + 1.0), V(LENA.x, 1.55, LENA.z), { time: 1.4, fov: 48 }); await this.say('c7_l5', 'c7_l6'); p.place(...this.spawns.back.slice(0, 2), PI - 0.2); await p.release(0.9); this.cinema(false); this.next('back'); this.apply('back'); this.crowd.u.turn.value = 0; this.J.open = this.S.open = 0.5;
   }
+  #rings() { this.beacons.forEach((b, j) => { b.ring.visible = this.index === j + 1; }); }
+  begin_first() { this.#rings(); }
+  begin_second() { this.#rings(); }
+  begin_third() { this.#rings(); }
+  begin_lena() { this.#rings(); this.show('lena'); }
   async begin_back() { await this.until(() => this.step !== 'back' || this.player.pos.z > 0.8); if (this.step === 'back') this.#end(); }
   async #end() { if (this.busy) return; this.busy = true; this.game.control(false); this.hud.cinema(true); const p = this.player; p.focusOn(V(1.2, 1.7, 2.4), V(-2, 4, -30), { time: 1.6, fov: 64 }); this.audio.play('stinger', { gain: 0.5 }); await this.say('c7_e1', 'c7_e2'); await this.wait(0.4); this.finish(); }
 }
