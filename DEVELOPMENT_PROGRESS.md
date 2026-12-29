@@ -20,6 +20,7 @@ The whole game is playable from New game to the credits.
 - Documents, inspectable objects and a journal in every chapter
 - 174 voiced lines in the chapters, 16 in the intro
 - English and Turkish text; keyboard and mouse, touch; portrait and landscape
+- Android APK, offline, landscape, back button supported
 - Three graphics tiers with automatic resolution scaling
 
 ## Bugs found and fixed in the final pass
@@ -41,11 +42,13 @@ The whole game is playable from New game to the credits.
 - `chapters.e2e.mjs 1..8`: each chapter from its first step to its last, walking around the real collision (`ENDING=answer` for the other ending)
 - `chapters.e2e.mjs resume1..resume8`: all chapter checkpoints, in Turkish, on a phone-sized touch screen
 
-The chapters are driven with keyboard input. On touch, the intro is played with real taps; for the chapters only loading, layout and a sample of the panels were checked.
+- `TOUCH=1 node tests/chapters.e2e.mjs 1..8`: the same playthroughs on a phone-sized screen, walking and interacting only with the on-screen stick and buttons (the view is turned by the test, and some puzzle panels are filled in by script)
+- `apk.e2e.mjs`: the game runs from the files inside the APK, with back button, pause, sound and saving
 
 ## Not tested
 
-- Real phones. Frame rate on a mid-range Android device has not been measured. The heaviest view on Low is Chapter 7, about 900,000 triangles and 66 draw calls
+- The APK on a real phone or emulator: the Android shell itself has been built, signed and checked, never launched
+- Real phones in general. Frame rate on a mid-range Android device has not been measured. The heaviest view on Low is Chapter 7, about 900,000 triangles and 66 draw calls
 - Safari and Firefox
 - How the voices and sound mix feel by ear
 

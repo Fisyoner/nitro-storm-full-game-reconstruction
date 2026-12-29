@@ -7,7 +7,7 @@ export const TIERS = {
 export function detectTier() {
   const mobile = matchMedia('(pointer: coarse)').matches;
   const mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4;
-  if (mobile) return mem <= 3 || cores <= 4 ? 'low' : 'medium';
+  if (mobile) return mem <= 4 || cores <= 4 ? 'low' : 'medium';
   return cores >= 8 ? 'high' : 'medium';
 }
 export const resolveTier = (setting) => (TIERS[setting] ? setting : detectTier());

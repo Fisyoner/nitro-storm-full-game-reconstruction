@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">The Moon Is Hungry</string>
+  <string name="old_webview">This game needs a newer Android System WebView. Update it in the Play Store, then open the game again.\n\nBu oyun daha yeni bir Android System WebView istiyor. Play Store\'dan güncelle, sonra oyunu yeniden aç.</string>
+  <color name="ink">#05080A</color>
+  <style name="Game" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+    <item name="android:windowBackground">@color/ink</item>
+    <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+  </style>
+</resources>

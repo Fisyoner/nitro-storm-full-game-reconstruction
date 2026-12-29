@@ -57,12 +57,18 @@ class Game {
   control(v) { this.playing = v; this.player.enabled = v; this.hud.show(v); this.touchUi.show(v); this.input.captureEnabled = v; this.input.takeLook(); }
   /** Station mode (telescope): look input stays live, walking UI hides. */
   station(v) { this.inStation = v; this.player.seated = v; this.player.enabled = !v; this.touchUi.show(true, v); if (!v) this.hud.show(true); }
-  pause() { if (this.engine.paused || this.state !== 'play') return; this.engine.paused = true; this.input.captureEnabled = false; this.input.unlock(); this.touchUi.show(false); this.audio.ctx?.suspend(); this.menu.stack = []; this.menu.show('pause'); }
-  resume() { this.menu.hide(); this.engine.paused = false; this.audio.ctx?.resume(); if (this.playing && !this.modal.current) { this.touchUi.show(true, this.inStation); this.input.captureEnabled = true; this.input.lock(); } }
+  /** Android back button. Returns false when there is nothing left to go back to, so the app may leave. */
+  back() {
+    if (this.modal?.current) { if (this.modal.current.closable) this.modal.close(); return true; } if (this.menu.name === 'pause') { this.resume(); return true; } if (this.menu.stack.length) { this.menu.back(); return true; }
+    if (this.state !== 'play') return false; const out = this.inStation && document.querySelector('.scope .close'); if (out) out.click(); else this.pause(); return true;
+  }
+  pause() { if (this.engine.paused || this.state !== 'play') return; this.engine.paused = true; this.input.captureEnabled = false; this.input.unlock(); this.touchUi.show(false); this.audio.held = true; this.audio.ctx?.suspend(); this.menu.stack = []; this.menu.show('pause'); }
+  resume() { this.menu.hide(); this.engine.paused = false; this.audio.held = false; this.audio.ctx?.resume(); if (this.playing && !this.modal.current) { this.touchUi.show(true, this.inStation); this.input.captureEnabled = true; this.input.lock(); } }
   onLang() { const s = this.scene; if (s?.step && this.state === 'play') { const o = s.objective(); this.journal.objective = o; this.hud.objective(o); s.lblStep = null; s.lbl = null; } }
   #card(node, ms) { this.uiRoot.append(node); requestAnimationFrame(() => node.classList.add('on')); return this.dialogue.wait(ms).then(() => { node.classList.remove('on'); return this.dialogue.wait(1.6); }).then(() => node.remove()); }
   titleCard() { return this.#card(el('div.card', {}, el('h1.logo', { lang: 'en' }, el('span', {}, 'The Moon'), el('span', {}, 'Is Hungry'))), 6); }
   textCard(x, s = 3.2, low = false) { return this.#card(el(low ? 'div.card.low' : 'div.card', {}, x instanceof Node ? x : el('p.later', {}, x)), s); }
 }
 const game = new Game();
+window.__back = () => game.back();
 if (import.meta.env.DEV || new URLSearchParams(location.search).has('debug')) window.__game = game;

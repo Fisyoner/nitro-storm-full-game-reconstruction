@@ -16,6 +16,17 @@ npm test           # checks all text and assets, then plays the whole game in a 
 
 `dist/` is a static site and can be hosted anywhere, in any folder. It has to be served over http; opening `index.html` as a file does not work. `npm test` needs Playwright with Chromium.
 
+## Android app
+
+`android/` is a small full-screen shell that carries the whole game inside the APK and works offline (Android 8 or later). After `npm run build`:
+
+```
+ANDROID_JAR=... KEYSTORE=... KEYPASS=... android/build.sh THE-MOON-IS-HUNGRY.apk
+node tests/apk.e2e.mjs THE-MOON-IS-HUNGRY.apk
+```
+
+Raise `version` in `package.json` for every release and always sign with the same key, or phones refuse the update. The key is not in this repository.
+
 ## Controls
 
 | | Keyboard and mouse | Touch |

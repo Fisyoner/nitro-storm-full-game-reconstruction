@@ -8,7 +8,7 @@ export class AudioBus {
       this.master.connect(comp).connect(c.destination);
       this.bus = {}; for (const b of ['amb', 'sfx', 'voice']) { this.bus[b] = c.createGain(); this.bus[b].connect(this.master); }
       this.applySettings();
-      document.addEventListener('visibilitychange', () => (document.hidden ? c.suspend() : c.resume()));
+      document.addEventListener('visibilitychange', () => (document.hidden || this.held ? c.suspend() : c.resume()));
     }
     if (this.ctx.state === 'suspended') this.ctx.resume();
   }
