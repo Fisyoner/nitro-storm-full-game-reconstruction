@@ -28,7 +28,7 @@ export default class Ch7 extends WorldScene {
     this.weather = new Weather(this.engine, { count: 420, vel: [1.6, 0.02, 0.4], size: 0.018, box: [18, 5, 18], sway: 0.4, color: 0xfff0d2, opacity: 0.5 }); this.scene.add(this.weather.points);
   }
   wire() {
-    this.npc('alex', { talk: () => (this.step === 'arrive' ? this.#brief() : this.step === 'back' ? this.#end() : this.say('c7_ai')) }); this.npc('jiri', { talk: () => this.say('c7_ji') }); this.npc('lena', { talk: () => (this.step === 'lena' ? this.#lena() : null), when: () => this.step === 'lena' }); this.real.forEach(([x, z], i) => { this.npc(`t${i}`, { body: 'turned', watch: 0 }); this.put(`t${i}`, x, z, PI, i % 2 ? 'gaze' : 'sway'); this.who(`t${i}`).seek(i * 0.7); });
+    this.npc('alex', { talk: () => (this.step === 'arrive' ? this.#brief() : this.step === 'back' ? this.#end() : this.say('c7_ai')) }); this.npc('jiri', { talk: () => this.say('c7_ji') }); this.npc('lena', { talk: () => this.#lena(), when: () => this.step === 'lena' }); this.real.forEach(([x, z], i) => { this.npc(`t${i}`, { body: 'turned', watch: 0 }); this.put(`t${i}`, x, z, PI, i % 2 ? 'gaze' : 'sway'); this.who(`t${i}`).seek(i * 0.7); });
     B.forEach((b, i) => this.on(`beacon${i}`, { pos: V(b.x, 0.9, b.z), r: 0.7, reach: 2.6, when: () => this.steps.indexOf(this.step) === i + 1, label: () => t('act.c7_plant'), use: () => this.#plant(i) })); this.doc('c7_table', V(2.6, 0.45, 6.2), { r: 0.25 }); const r = this.real[0]; if (r) this.doc('c7_note', V(r[0], 1.25, r[1]), { r: 0.35, reach: 2.2 }); this.inspect('c7_boat', this.buoy, V(9.5, 1.4, -8), { r: 1.2, reach: 3.4 });
   }
   radioWho(w) { return w === 'maya' || w === 'noah' || (w === 'alex' && this.step !== 'arrive' && this.player.pos.z < -8); }

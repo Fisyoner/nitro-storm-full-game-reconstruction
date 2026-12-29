@@ -59,7 +59,7 @@ class Game {
   station(v) { this.inStation = v; this.player.seated = v; this.player.enabled = !v; this.touchUi.show(true, v); if (!v) this.hud.show(true); }
   /** Android back button. Returns false when there is nothing left to go back to, so the app may leave. */
   back() {
-    if (this.modal?.current) { if (this.modal.current.closable) this.modal.close(); return true; } if (this.menu.name === 'pause') { this.resume(); return true; } if (this.menu.stack.length) { this.menu.back(); return true; }
+    if (this.menu.name === 'pause') { this.resume(); return true; } if (this.menu.stack.length) { this.menu.back(); return true; } if (this.modal?.current) { if (this.modal.current.closable) this.modal.close(); return true; }
     if (this.state !== 'play') return false; const out = this.inStation && document.querySelector('.scope .close'); if (out) out.click(); else this.pause(); return true;
   }
   pause() { if (this.engine.paused || this.state !== 'play') return; this.engine.paused = true; this.input.captureEnabled = false; this.input.unlock(); this.touchUi.show(false); this.audio.held = true; this.audio.ctx?.suspend(); this.menu.stack = []; this.menu.show('pause'); }

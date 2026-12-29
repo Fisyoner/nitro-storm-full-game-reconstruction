@@ -7,7 +7,7 @@ import { extname, join, normalize } from 'node:path';
 const DIST = new URL('../dist/', import.meta.url).pathname, MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
 const { chromium } = createRequire('/')(process.env.PLAYWRIGHT || 'playwright');
 export async function boot({ port = 4173, ctx = { viewport: { width: 1280, height: 720 } }, shots = 'tests/shots', quality = 'medium', lang = 'en', seed } = {}) {
-  if (process.env.TOUCH) ctx = { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 };
+  if (process.env.TOUCH) ctx = { viewport: { width: +(process.env.W || 640), height: +(process.env.H || 360) }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 };
   mkdirSync(shots, { recursive: true });
   if (!existsSync(join(DIST, 'index.html'))) throw new Error('run npm run build first');
   const srv = createServer((q, r) => { const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)), f = join(DIST, p === '/' ? 'index.html' : p); if (!f.startsWith(DIST) || !existsSync(f)) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': MIME[extname(f)] || 'application/octet-stream' }).end(readFileSync(f)); }); await new Promise((r, j) => { srv.on('error', j); srv.listen(port, '127.0.0.1', r); });
