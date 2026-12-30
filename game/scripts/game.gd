@@ -14,6 +14,23 @@ func _ready()->void:
 	if c: conf.merge(c,true)
 	if conf.lang<0: conf.lang=0 if OS.get_locale_language()!="en" else 1
 	Db.lang=int(conf.lang)
+# ---------- crash trace: a small file says what was going on; it only survives if the app was killed
+const TRACE:="user://run.txt"; var crashed:=""; var at:=""
+func stage(n:String)->void:
+	at=n
+	if test: return
+	var f:=FileAccess.open(TRACE,FileAccess.WRITE)
+	if f: f.store_string(n); f.close()
+func calm()->void:
+	if FileAccess.file_exists(TRACE): DirAccess.remove_absolute(ProjectSettings.globalize_path(TRACE))
+## called once at start: after a crash fall back to the lightest graphics
+func check_crash()->void:
+	if FileAccess.file_exists(TRACE): crashed=FileAccess.get_file_as_string(TRACE); conf.quality=0; conf.gore=mini(int(conf.gore),1); save_conf()
+	elif not conf.get("v12",false) and OS.has_feature("mobile"): conf.quality=0
+	conf.v12=true; save_conf()
+func _notification(w:int)->void:
+	if w==NOTIFICATION_APPLICATION_PAUSED or w==NOTIFICATION_WM_CLOSE_REQUEST or w==NOTIFICATION_EXIT_TREE: calm()
+	elif w==NOTIFICATION_APPLICATION_RESUMED and at!="": stage(at)
 func save_conf()->void: _write(CONF,conf)
 func _read(p:String):
 	if not FileAccess.file_exists(p): return null
@@ -130,6 +147,8 @@ func hard()->float: return clampf(.35+s.day*.055,.35,.85)
 ## {ok, took, dead}
 func count(n:int)->Dictionary:
 	s.idx+=1; var h:=humans()
+	if h.is_empty() and s.day<=3:   # the first visit only warns someone who is alone
+		s.food=maxi(0,s.food-2); s.wood=maxi(0,s.wood-2); save(); return {"ok":false,"dead":false,"took":"","alone":true}
 	if h.is_empty(): return {"ok":false,"dead":true,"took":"","alone":true}
 	if n==breathing(): save(); return {"ok":true,"dead":false,"took":""}
 	var g:Dictionary=h.pick_random(); s.guests.erase(g); log_(Db.t("c_took",[Db.nm(g.id)])); save(); return {"ok":false,"dead":false,"took":g.id}

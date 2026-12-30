@@ -1,16 +1,44 @@
 extends Node3D
 ## Director: menu, nights at the door, days in the house, endings.
 var ui:Ui; var house:House; var cam:Camera3D; var we:WorldEnvironment
-var mode:="menu"; var yaw:=PI; var pitch:=0.; var pos:=Vector3(1.5,0,-1.4); var bob:=0.; var spots:Array=[]; var near:={}; var busy:=false; var sleepy:=false; var waiting:=false; var knock_t:=0.; var look_id:=-1; var stick_id:=-1; var shake:=0.; var vis:Person; var vid:=""; var breath:CPUParticles3D; var torch:=false; var frost:=0.; var dark:=.35; var flash:=Color(0,0,0,0); var step_t:=0.; var amb_t:=14.; var menu_box:Control; var cam_t:=0.; var ring_t:=0.; var out_line:Array=[]; var leaf:MeshInstance3D; var tapn:=0; var last_ending:=""; var slow:=0.
+var mode:="menu"; var yaw:=PI; var pitch:=0.; var pos:=Vector3(1.5,0,-1.4); var bob:=0.; var spots:Array=[]; var near:={}; var busy:=false; var sleepy:=false; var waiting:=false; var knock_t:=0.; var look_id:=-1; var stick_id:=-1; var shake:=0.; var vis:Person; var vid:=""; var breath:CPUParticles3D; var torch:=false; var frost:=0.; var dark:=.35; var flash:=Color(0,0,0,0); var step_t:=0.; var amb_t:=14.; var menu_box:Control; var cam_t:=0.; var ring_t:=0.; var out_line:Array=[]; var leaf:MeshInstance3D; var tapn:=0; var last_ending:=""; var slow:=0.; var up:=false
 const EYE:=1.58
 func _ready()->void:
 	we=WorldEnvironment.new(); var e:=Environment.new(); e.background_mode=Environment.BG_COLOR; e.background_color=Color(.012,.017,.027); e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(.5,.6,.8); e.ambient_light_energy=.05; e.tonemap_mode=Environment.TONE_MAPPER_FILMIC; we.environment=e; add_child(we)
 	cam=Camera3D.new(); cam.near=.04; cam.far=70.; cam.fov=66.; add_child(cam); cam.make_current(); ui=Ui.new(); add_child(ui); var ld:=ui.label(Db.t("title"),96,Btn.fh,Color(Ui.INK,.55)); ld.set_anchors_preset(8); ld.position=ui.W()*.5-ld.get_minimum_size()*.5; ui.over.add_child(ld)
 	for i in 3: await get_tree().process_frame
-	house=House.new(); add_child(house); house.env=e; ld.queue_free(); ui.walk_touch.connect(_touch); ui.quality.connect(_quality); ui.refresh_lang.connect(func(): if mode=="menu": _menu_items())
+	if Game.at=="": Game.check_crash()
+	Game.stage("1-load"); var keep:=await _preload(ld); Game.stage("2-house")
+	house=House.new(); add_child(house); house.env=e; ui.walk_touch.connect(_touch); ui.quality.connect(_quality); ui.refresh_lang.connect(func(): if mode=="menu": _menu_items())
 	ui.b_pause.cb=pause; ui.b_jour.cb=func(): _panel(func(): ui.journal(0 if Game.s.known.size() else 1,_unpanel)); ui.b_torch.cb=func(): torch=not torch; Snd.play("switch",-8)
 	ui.b_act.cb=func(): if near.size() and not busy: near.f.call()
-	_breath(); _quality(); menu()
+	_breath(); _quality(); await _warm(); keep.clear(); ld.queue_free(); up=true; menu()
+## draw one of everything behind the loading screen, a piece per frame, so no shader is compiled mid-game
+func _warm()->void:
+	Game.stage("2-warm"); ui.black.modulate.a=1.; var hold:=Node3D.new(); add_child(hold); cam.look_at_from_position(Vector3(1.5,1.6,-1.4),Vector3(1.5,1.4,-5.))
+	var o:=cam.global_position-cam.global_basis.z*1.6
+	for n in ["blood","wet","frost","decal"]:
+		var m:=MeshInstance3D.new(); var q:=QuadMesh.new(); q.size=Vector2(.2,.2); m.mesh=q; var k:=ShaderMaterial.new(); k.shader=load("res://shaders/%s.gdshader"%n); k.set_shader_parameter("tex",load("res://fx/real_w0.png")); m.material_override=k; hold.add_child(m); m.global_position=o
+		for i in 2: await get_tree().process_frame
+	house.gore.burst(o,Vector3.UP,false,2); house.gore.burst(o,Vector3.UP,true,2)
+	for i in 2: await get_tree().process_frame
+	for c in ["halil","nazli"]:
+		var p:=Person.new().setup(c); hold.add_child(p); p.position=o-Vector3(0,1.4,0)
+		for m in p.find_children("*","MeshInstance3D",true,false): m.layers=2
+		for l in [false,true]:
+			house.porch_l.shadow_enabled=l and Game.conf.quality>=1; house.torch_at(cam,1. if l else 0.)
+			for i in 2: await get_tree().process_frame
+	house.torch_at(cam,0.); hold.queue_free(); house.gore.redraw(); _quality(); await get_tree().process_frame
+## read the house from storage on another thread so Android never sees a frozen app
+func _preload(ld:Label)->Array:
+	var L:=["res://house/house.glb","res://house/lightmap.png","res://shaders/house.gdshader"]; var out:=[]
+	for f in DirAccess.get_files_at("res://house/tex"): if f.ends_with(".import"): L.append("res://house/tex/"+f.trim_suffix(".import"))
+	var bar:=ui.label("",26,Btn.fh,Color(Ui.INK,.5)); bar.position=ui.W()*Vector2(.5,.68)-Vector2(20,0); ui.over.add_child(bar)
+	for i in L.size():
+		if ResourceLoader.load_threaded_request(L[i])!=OK: continue
+		while ResourceLoader.load_threaded_get_status(L[i])==ResourceLoader.THREAD_LOAD_IN_PROGRESS: await get_tree().process_frame
+		out.append(ResourceLoader.load_threaded_get(L[i])); bar.text="%d%%"%(100*(i+1)/L.size())
+	bar.queue_free(); return out
 func _quality()->void:
 	var q:=int(Game.conf.quality); var vp:=get_viewport(); vp.scaling_3d_scale=[.62,.8,1.][q]; vp.msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][q]; vp.mesh_lod_threshold=[3.,1.5,1.][q]; house.porch_l.shadow_enabled=q>=1; house.snowp.amount=[90,170,260][q]
 	ui.post.material.set_shader_parameter("grain",.05)
@@ -24,7 +52,8 @@ func menu()->void:
 	mode="menu"; house.set_light(1,1,0); ui.hud.visible=false; Snd.song("m_menu"); Snd.bed("wind_in",.5); Snd.bed("fire",.25); cam_t=0.
 	if Game.has_save() or Game.conf.endings.size(): pass
 	else: await ui.card(Db.t("warn"),"",4.)
-	_menu_items(); ui.fade(0.,1.8)
+	Game.stage("3-menu"); _menu_items(); ui.fade(0.,1.8)
+	if Game.crashed!="": ui.note(Db.t("crashed",[Game.crashed]),14.); Game.crashed=""
 func _menu_items()->void:
 	if menu_box: menu_box.queue_free()
 	menu_box=ui._full(ui.root); ui.root.move_child(menu_box,ui.black.get_index())
@@ -247,6 +276,7 @@ func _aim(id:String,p:Person)->bool:
 	return true
 ## The full version: the shot, the hit, the fall, what it leaves in the room, and what the others do
 func _slaughter(id:String,p:Person)->void:
+	Game.stage("6-kill g%d"%Game.s.day)
 	var eg:bool=Game.s.eg[id]; var slot:=int(p.get_meta("slot")); var chest:Vector3=p.global_transform*p.bone("spine_03",Vector3(0,.02,.1)); var dir:=(chest-cam.global_position); dir.y=0.; dir=dir.normalized(); var G:Gore=house.gore; var l:=house.lying(slot)
 	Snd.play("boom",2.); Snd.play("shot",-3.); Snd.buzz(500); flash=Color(1,.93,.8,1); shake=2.2; ui.splash(eg); p.mood({"open":1.,"wide":1.,"fear":1.} if not eg else {"smile":1.,"open":.5})
 	if not eg: p.wound=.17
@@ -276,6 +306,7 @@ func _burst(at:Vector3,c:Color)->void:
 func _wait(t:float)->void: await Engine.get_main_loop().create_timer(t if not ui.fast else .03).timeout
 # ================= night
 func night()->void:
+	Game.stage("4-night g%d"%Game.s.day)
 	var s:=Game.s; _lights(); Snd.song("m_night",.55); pos=Vector3(1.5,0,-2.6) if s.day==1 else Vector3(-2.2,0,-2.2); yaw=PI if s.day==1 else -PI/2; pitch=0.; sleepy=false; await ui.card("",Db.t("night",[s.day]),2.); mode="walk"; ui.hud.visible=true; ui.fade(0.,1.5)
 	if s.day==1 and s.idx==0: ui.banner(Db.t("t_move"),8.)
 	elif not s.gen: ui.banner(Db.t("nt_dark"),5.)
@@ -310,6 +341,7 @@ func bed()->void:
 	for n in r.notes: await ui.card(n)
 	busy=false; day(true)
 func day(fresh:bool)->void:
+	Game.stage("5-day g%d"%Game.s.day)
 	var s:=Game.s; _lights(); Snd.song("m_day",.5); Snd.heart=0.; pos=Vector3(-2.2,0,-2.2); yaw=-PI/2; pitch=0.; mode="walk"; ui.hud.visible=true; ui.fade(0.,1.6); ring_t=3.; sleepy=false
 	if s.day==2: ui.banner(Db.t("t_day"),9.); if s.guests.size(): ui.note(Db.t("t_exam"),9.)
 	if s.board: await _free(4.); vid="tarik"; waiting=true; knock_t=0.; ui.banner(Db.t("t_door"),4.)
@@ -328,6 +360,7 @@ func _stand(id:String)->Person:
 	vis=Person.new().setup(Db.V[id].model if Db.V.has(id) else id); add_child(vis); for m in vis.find_children("*","MeshInstance3D",true,false): m.layers=2
 	vis.position=Vector3(1.5,0,1.32); vis.rotation.y=PI; vis.snow(.75); vis.signs(Game.visual(id)); vis.ambient(Color(.03,.04,.06) if Game.s.phase=="night" else Color(.33,.37,.42)); vis.play("cold" if not Game.s.eg.get(id,false) else "idle",0.); vis.stare=Game.s.eg.get(id,false); house.fill.position=Vector3(1.05,1.75,.25); house.fill.light_color=Color(.8,.86,1.); house.fill.light_energy=.13 if Game.s.phase=="night" else .5; breath.emitting=not Game.has_sign(id,"breath") and id!="sayan" and id!="yusuf"; return vis
 func door()->void:
+	Game.stage("4-door g%d %s"%[Game.s.day,vid])
 	busy=true; waiting=false; stick_off(); await ui.fade(1.,.35); mode="door"; ui.hud.visible=false; Snd.bed("wind_out",.45,.6,"Out"); var p:=_stand(vid); var e:=float(p.info.eye[0]); cam.position=Vector3(1.5,1.5,.16); await _doorcam(1.50,58.,atan((e-.10-1.50)/1.1)); _peep(true); await ui.fade(0.,.3)
 	if vid=="sayan": await _sayan(p); return
 	if vid=="tarik": await _board(p); return
@@ -385,6 +418,7 @@ func _sayan(p:Person)->void:
 	p.position.z=1.75; p.play("idle",0.); await _doorcam(1.5,58.,-.02); ui.open_dlg(true,"",""); Snd.heart=.5; await ui.line(Db.t("c_in1")); Snd.play("sayan",-2); await _doorcam(1.5,58.,.62); ui.name_l.text=Db.nm("sayan") if Db.V.has("sayan") else ["Sayan","The Counter"][Db.lang]; await ui.line(Db.t("c_in2")); Snd.play("breath",-6); await ui.line(Db.t("c_ask")); ui.set_text(Db.t("c_hint")); ui.clear(); var n:=await ui.counter(1); var r:=Game.count(n); Snd.heart=0.
 	if r.dead: await ui.line(Db.t("c_alone") if r.get("alone",false) else Db.t("c_bad")); Snd.play("kill",0.); shake=1.5; await _wait(.5); _leave_door(); await ui.fade(1.,.2); ui.peep.visible=false; ending("sayildin"); return
 	if r.ok: await ui.line(Db.t("c_ok")); await ui.line(Db.t("c_ok2")); await _back()
+	elif r.get("alone",false): Snd.play("sting2",-4); await ui.line(Db.t("c_alone")); await ui.line(Db.t("c_warn")); house.refresh(); await _back()
 	else:
 		Snd.play("sting2",-4); await ui.line(Db.t("c_bad")); await ui.fade(1.,.4); Snd.play("groan",-5); await _wait(1.5); house.refresh(); await _back(); ui.note(Db.t("c_took",[Db.nm(r.took)]),7.)
 	busy=false
@@ -432,6 +466,7 @@ func _final(notes:Array)->void:
 	Game.s.day=10; Game.s.phase="day"; house.refresh(); for n in notes: await ui.card(n)
 	await ui.card("",Db.t("day_last"),2.5); ending(Game.ending())
 func ending(e:String)->void:
+	Game.stage("7-end")
 	last_ending=e; mode="end"; busy=true; ui.hud.visible=false; ui.close_dlg(); ui.peep.visible=false; ui.black.modulate.a=1.; for b in Snd.beds: Snd.bed(b,0.)
 	Snd.heart=0.; Snd.song("m_end",.8); Game.finish(e); var cast:=[]
 	if e in["tahliye","zincir","yalniz","kardes","onbir"]:

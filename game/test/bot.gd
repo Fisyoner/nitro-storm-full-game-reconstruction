@@ -6,16 +6,19 @@ func press(p:Vector2,i:=0)->void:
 	for d in [true,false]: var e:=InputEventScreenTouch.new(); e.index=i; e.position=p; e.pressed=d; M.ui._input(e)
 	presses+=1
 func start()->void:
-	M=load("res://main.tscn").instantiate(); root.add_child(M); current_scene=M; M.ui.fast=true
+	M=load("res://main.tscn").instantiate(); root.add_child(M); current_scene=M
+	while not M.up: await process_frame
+	M.ui.fast=true
 func go()->void:
 	var a:=OS.get_cmdline_user_args(); seed(int(a[0])); rng.seed=int(a[0]); if a.size()>2: style=a[2]
-	root.size=Vector2i(int(a[3]) if a.size()>3 else 1600,720); G=root.get_node("Game"); G.conf.lang=int(a[0])%2; Db.lang=G.conf.lang; G.conf.quality=0; G.conf.endings=[]; RenderingServer.render_loop_enabled=false; start()
+	root.size=Vector2i(int(a[3]) if a.size()>3 else 1600,720); G=root.get_node("Game"); G.conf.lang=int(a[0])%2; Db.lang=G.conf.lang; G.conf.quality=0; G.conf.endings=[]; RenderingServer.render_loop_enabled=false; await start()
 	var t0:=Time.get_ticks_msec(); var n:=0
 	while Time.get_ticks_msec()-t0<int(a[1])*1000:
 		await process_frame; n+=1
 		if not is_instance_valid(M) or current_scene!=M:
 			if current_scene: M=current_scene; M.ui.fast=true
 			else: continue
+		if not M.up: continue
 		step()
 		if M.last_ending!=last: last=M.last_ending; if last!="": ends[last]=ends.get(last,0)+1; print("ending ",last," day ",G.s.day)
 		if G.s.size(): days[int(G.s.day)]=true

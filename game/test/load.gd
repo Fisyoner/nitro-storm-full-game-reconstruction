@@ -3,6 +3,7 @@ extends SceneTree
 func _init()->void: go.call_deferred()
 func go()->void:
 	root.size=Vector2i(1600,720); var G=root.get_node("Game"); G.conf.quality=1; G.new_run(); var M=load("res://main.tscn").instantiate(); root.add_child(M); current_scene=M
+	while not M.up: await process_frame
 	for i in 12: await process_frame
 	G.s.day=5; G.s.phase="day"; for id in ["suleyman","elif","hatice","nazli","riza","deniz"]: G.admit(id)
 	M.house.refresh(); M._spots(); M._lights(); if M.menu_box: M.menu_box.queue_free()

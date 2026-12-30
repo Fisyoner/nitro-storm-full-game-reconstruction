@@ -9,7 +9,9 @@ func snap(n:String)->void:
 func go()->void:
 	var a:=OS.get_cmdline_user_args(); out=a[0]; root.size=Vector2i(1600,720); G=root.get_node("Game"); G.conf.quality=1; G.conf.endings=["tahliye"]; G.conf.lang=0; Db.lang=0
 	G.new_run(); RenderingServer.render_loop_enabled=false
-	M=load("res://main.tscn").instantiate(); root.add_child(M); current_scene=M; await wait(150)
+	M=load("res://main.tscn").instantiate(); root.add_child(M); current_scene=M
+	while not M.up: await process_frame
+	await wait(150)
 	for w in a.slice(1): await one(w); print("ok ",w)
 	quit()
 func walk(x:float,n:float,yawd:float,pt:=-.08)->void:

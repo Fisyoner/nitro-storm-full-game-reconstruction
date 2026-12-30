@@ -309,3 +309,6 @@ fear_2 = Gece hiç uyumadım. Kapıdan değil, senden korktum. || I didn't sleep
 fear_3 = Duvara bakamıyorum. Orada hâlâ duruyor. || I can't look at the wall. It's still there.
 fear_4 = Sıradaki kim? Söyle de bileyim, siktir. || Who's next? Just tell me so I know, for fuck's sake.
 fear_y = (Defteri titriyor: "NE İSTERSEN YAPARIM. BENİ VURMA.") || (His notebook is shaking: "I'LL DO WHATEVER YOU WANT. DON'T SHOOT ME.")
+
+c_warn = (Gidiyor. Kilerden bir şeyler eksilmiş. Bir dahaki sefere yalnız olma.) || (It leaves. Things are missing from the pantry. Next time, don't be alone.)
+crashed = Oyun geçen sefer kapandı ({0}). Hafif mod açıldı. || The game closed last time ({0}). Light mode is on.

@@ -8,6 +8,7 @@ func up(p:Vector2,i:int)->void: var e:=InputEventScreenTouch.new(); e.index=i; e
 func drag(p:Vector2,r:Vector2,i:int)->void: var e:=InputEventScreenDrag.new(); e.index=i; e.position=p; e.relative=r; Input.parse_input_event(e)
 func go()->void:
 	var G=root.get_node("Game"); G.wipe(); G.conf.endings=["buz"]; root.size=Vector2i(1200,540); var M=load("res://main.tscn").instantiate(); root.add_child(M); current_scene=M
+	while not M.up: await process_frame
 	for i in 150: await process_frame
 	var k:float=1200./M.ui.W().x; print("W ",M.ui.W()," k ",k)
 	for b in M.ui._btns(): if b.text==Db.t("m_new"): await tap(b.get_global_rect().get_center()*k); break
