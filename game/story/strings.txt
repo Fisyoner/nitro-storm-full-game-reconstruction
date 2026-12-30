@@ -290,3 +290,22 @@ e_retry = Son sabahtan devam et || Retry from last morning
 yusuf_out = DIŞARI ÇIK || GO OUT TO HIM
 yusuf_no = "Seni duydum. Açmadım. Affet." || "I heard you. I didn't open. Forgive me."
 credits = EŞİK\n\nHikâye, tasarım, program, ses ve müzik bu oyun için özgün olarak üretilmiştir.\n\nOyun motoru: Godot Engine 4.5 (MIT)\nKarakter temelleri: MakeHuman topluluğu (CC0), Ara3D verileri (CC0)\nEşya ve dokular: Poly Haven (CC0)\nRadyo sesi: eSpeak NG ile sentezlendi\nYazı tipleri: SIL Open Font License || THRESHOLD\n\nStory, design, code, sound and music were made originally for this game.\n\nEngine: Godot Engine 4.5 (MIT)\nCharacter bases: MakeHuman community (CC0), Ara3D data (CC0)\nProps and textures: Poly Haven (CC0)\nRadio voice: synthesised with eSpeak NG\nFonts: SIL Open Font License
+
+# --- vahşet
+s_gore = Vahşet || Gore
+gore_2 = GERÇEKÇİ || REALISTIC
+gore_1 = Oyun gibi || Game-like
+gore_0 = Az || Low
+gore_ask = VAHŞET || GORE
+gore_ask2 = Bu oyunda kan ve vahşet var. Nasıl görünsün? || This game contains blood and gore. How should it look?
+gore_ask_2 = Gerçek gibi, mide bulandırsın || Realistic, stomach-turning
+gore_ask_1 = Oyun olduğu belli olsun || Clearly a game
+i_scrub = Kanı temizle (1 güç) || Scrub the blood (1 energy)
+i_scrub_i = Buzu süpür (1 güç) || Sweep up the ice (1 energy)
+scrubbed = Ovdun. Çıktı. Kokusu çıkmadı. || You scrubbed. It came out. The smell didn't.
+fear_0 = Yaklaşma! ... Tamam, tamam. Bak, ellerim burada. Kıpırdamıyorum lan. || Stay back! ... Okay, okay. Look, my hands are right here. I'm not fucking moving.
+fear_1 = Yüzüme sıçradı. Sildim. Hâlâ sıcaktı. || It splashed on my face. I wiped it off. It was still warm.
+fear_2 = Gece hiç uyumadım. Kapıdan değil, senden korktum. || I didn't sleep at all. It wasn't the door I was afraid of. It was you.
+fear_3 = Duvara bakamıyorum. Orada hâlâ duruyor. || I can't look at the wall. It's still there.
+fear_4 = Sıradaki kim? Söyle de bileyim, siktir. || Who's next? Just tell me so I know, for fuck's sake.
+fear_y = (Defteri titriyor: "NE İSTERSEN YAPARIM. BENİ VURMA.") || (His notebook is shaking: "I'LL DO WHATEVER YOU WANT. DON'T SHOOT ME.")

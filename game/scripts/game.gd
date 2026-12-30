@@ -5,7 +5,7 @@ const CAP:=6; const LAST:=9
 const SIGNS:=["eyes","hands","breath","teeth","temp","neck"]
 const ENDINGS:=["tahliye","zincir","yalniz","kardes","egreti","onbir","sayildin","iceriden","kapi","buz","aclik","temiz"]
 const POOL:=["hatice","elif","riza","deniz","kemal","nazli","bekir","zeliha","giorgi","onur","gulsum","selim","perihan","mahir","yunus"]
-var s:={}; var conf:={"lang":-1,"sens":.5,"music":.7,"sfx":.9,"text":.6,"quality":1,"bright":.5,"vib":true,"invert":false,"endings":[],"hints":[]}
+var s:={}; var conf:={"lang":-1,"sens":.5,"music":.7,"sfx":.9,"text":.6,"quality":1,"bright":.5,"vib":true,"invert":false,"gore":2,"endings":[],"hints":[]}
 var test:=false; var resume:=false
 
 func _init()->void: Db.boot()
@@ -67,7 +67,7 @@ func new_run()->void:
 		if not eg[id]: continue
 		var a:=SIGNS.duplicate(); a.shuffle(); sg[id]=a.slice(0,6 if id=="soluk" else 4); var q:=[0,1,2]; q.shuffle(); slip[id]=q.slice(0,3 if id in["soluk","halil2","murat2"] else 2)
 	s={"v":1,"day":1,"phase":"night","idx":0,"nights":n,"eg":eg,"signs":sg,"slip":slip,"guests":[],"bodies":[],"energy":4,"food":9,"wood":5,"fuel":4,"shells":3,
-		"stove":true,"cooked":true,"gen":true,"radio":false,"out":false,"phone":false,"crate":true,"ring":false,"board":false,"innocent":0,"turned":0,"given":0,"cold":0,"hunger":0,"saved":0,"known":[],"log":[],"back":[],"tut":[],"over":false,"line":{}}
+		"stove":true,"cooked":true,"gen":true,"radio":false,"out":false,"phone":false,"crate":true,"ring":false,"board":false,"innocent":0,"turned":0,"given":0,"cold":0,"hunger":0,"saved":0,"known":[],"log":[],"back":[],"tut":[],"over":false,"line":{},"stains":[],"fear":0}
 	checkpoint()
 
 # ---------- queries
@@ -102,7 +102,9 @@ func answer(id:String,i:int)->Array:
 	var q:Dictionary=Db.V[id].q[i]
 	if not q.has("a"): return q.x
 	return q.x if q.has("x") and s.eg[id] and float(i) in s.slip[id].map(func(v): return float(v)) else q.a
+func scared()->bool: return int(s.get("fear",0))>0 and s.day-int(s.fear)<=1
 func day_line(id:String)->Array:
+	if scared() and not s.eg[id] and id!="cemil" and randf()<.6: return Db.S["fear_y" if id=="yunus" else "fear_%d"%(randi()%5)]
 	var v:Dictionary=Db.V[id]; var n:=int(s.line.get(id,0)); s.line[id]=n+1
 	if s.eg[id] and v.dx.size() and (n%2==1 or v.d.is_empty()): return v.dx[(n/2)%v.dx.size()]
 	return v.d[(n if not s.eg[id] else n/2)%v.d.size()] if v.d.size() else v["in"][0]
@@ -147,12 +149,12 @@ func sleep_night()->Dictionary:
 	var c=guest("cemil")
 	if c!=null and randf()<.6:
 		var h:Array=s.guests.filter(func(g): return g.id!="cemil")
-		if h.size(): var v:Dictionary=h.pick_random(); _dead(v); notes.append(Db.t("mo_axe" if not s.eg[v.id] else "mo_kill",[Db.nm(v.id)])); log_(notes[-1])
+		if h.size(): var v:Dictionary=h.pick_random(); _dead(v,"axe" if not s.eg[v.id] else "ice"); notes.append(Db.t("mo_axe" if not s.eg[v.id] else "mo_kill",[Db.nm(v.id)])); log_(notes[-1])
 		elif randf()<.6: r.end="temiz"
 	var t=guest("cevat")
 	if t!=null and (int(t.since)<s.day or randf()<.5): s.guests.erase(t); s.food=s.food/2; notes.append(Db.t("mo_steal")); log_(notes[-1])
 	return r
-func _dead(g:Dictionary)->void: s.guests.erase(g); s.bodies.append({"id":g.id,"slot":g.slot})
+func _dead(g:Dictionary,how:="")->void: s.guests.erase(g); s.bodies.append({"id":g.id,"slot":g.slot,"how":how})
 ## New morning: needs, perks, resets. Appends notes, returns ending id or ""
 func morning(notes:Array)->String:
 	if s.day>1:
@@ -195,6 +197,9 @@ func use(k:String)->String:
 			if s.fuel<1: return "i_nofuel"
 			s.fuel-=1; s.gen=true; save(); return "i_gen_done"
 	return ""
+func scrub(id:String)->bool:
+	if s.energy<1: return false
+	s.energy-=1; s.stains=s.stains.filter(func(e): return e.id!=id); save(); return true
 func scavenge()->String:
 	if s.out: return Db.t("i_out_done")
 	if s.energy<2: return Db.t("i_noenergy")
@@ -222,7 +227,7 @@ func expel(id:String)->String:
 	save(); return Db.t("x_out_e" if s.eg[id] else "x_out_h")
 func shoot(id:String)->String:
 	if s.shells<1: return ""
-	s.shells-=1; var g=guest(id); _dead(g); log_("✕ "+Db.nm(id))
+	s.shells-=1; var g=guest(id); _dead(g,"ice" if s.eg[id] else "shot"); s.fear=s.day; log_("✕ "+Db.nm(id))
 	if not s.eg[id]: s.innocent+=1
 	save(); return Db.t("x_shot_e" if s.eg[id] else "x_shot_h")
 func bury(id:String)->void: s.bodies=s.bodies.filter(func(b): return b.id!=id); save()

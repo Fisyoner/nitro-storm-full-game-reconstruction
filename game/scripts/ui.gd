@@ -9,6 +9,7 @@ func _ready()->void:
 	Btn.fh=load("res://fonts/Oswald.ttf"); Btn.fs=load("res://fonts/Spectral-Regular.ttf")
 	root=Control.new(); root.set_anchors_preset(15); root.mouse_filter=2; add_child(root)
 	peep=_shade("peep"); peep.visible=false; post=_shade("post")
+	lens=TextureRect.new(); lens.texture=load("res://fx/lens.png"); lens.set_anchors_preset(15); lens.expand_mode=1; lens.mouse_filter=2; lens.modulate=Color(.45,0,0,0); root.add_child(lens)
 	hud=_full(root); dlg=_full(root); black=ColorRect.new(); black.color=Color(.008,.009,.012,1); black.set_anchors_preset(15); black.mouse_filter=2; root.add_child(black); over=_full(root)
 	_hud(); _dlg(); get_viewport().size_changed.connect(_fit); _fit(); hud.visible=false; dlg.visible=false
 func _full(p:Node)->Control: var c:=Control.new(); c.set_anchors_preset(15); c.mouse_filter=2; p.add_child(c); return c
@@ -139,6 +140,11 @@ func confirm(t:String)->bool:
 	var v:=panel(""); var l:=label(t,34); l.horizontal_alignment=1; l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; v.add_child(l); v.alignment=1; var h:=HBoxContainer.new(); h.alignment=1; h.add_theme_constant_override("separation",40); h.mouse_filter=2; v.add_child(h)
 	for i in 2: h.add_child(_opt([Db.t(["yes_","no_"][i])],i,"big"))
 	var r:int=await picked; shut(v); return r==0
+## asked before the first night of every new game
+func ask_gore()->void:
+	black.modulate.a=0.; var v:=panel(Db.t("gore_ask")); var l:=label(Db.t("gore_ask2"),28); l.horizontal_alignment=1; l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; v.add_child(l)
+	for i in 2: var b:=_opt([Db.t("gore_ask_%d"%(2-i)),"",i==0],i,"big"); v.add_child(b)
+	var r:int=await picked; shut(v); black.modulate.a=1.; Game.conf.gore=1 if r==1 else 2; Game.save_conf()
 func settings(then:Callable)->void:
 	var v:=panel(Db.t("m_settings")); var C:=Game.conf; close_btn(v,then); var g:=GridContainer.new(); g.columns=2; g.add_theme_constant_override("h_separation",70); g.add_theme_constant_override("v_separation",12); g.mouse_filter=2; v.add_child(g)
 	var row:=func(t:String,n:Control)->void: var h:=HBoxContainer.new(); h.mouse_filter=2; var l:=label(Db.t(t),25); l.custom_minimum_size=Vector2(minf(280,W().x*.17),58); l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; l.vertical_alignment=1; h.add_child(l); h.add_child(n); g.add_child(h)
@@ -149,6 +155,8 @@ func settings(then:Callable)->void:
 		var s:=Slide.new(C[k[1]],func(x): C[k[1]]=x; Snd.vol(); Game.save_conf()); s.custom_minimum_size.x=wd; row.call(k[0],s)
 	var q:=Btn.new(Db.t(["s_low","s_mid","s_high"][int(C.quality)]),Callable(),"small"); q.cb=func(): C.quality=(int(C.quality)+1)%3; q.text=Db.t(["s_low","s_mid","s_high"][int(C.quality)]); Game.save_conf(); quality.emit()
 	row.call("s_quality",q)
+	var gb:=Btn.new(Db.t("gore_%d"%int(C.gore)),Callable(),"small"); gb.danger=int(C.gore)==2; gb.cb=func(): C.gore=(int(C.gore)+2)%3; gb.text=Db.t("gore_%d"%int(C.gore)); gb.danger=int(C.gore)==2; Game.save_conf()
+	row.call("s_gore",gb)
 	for k in [["s_vib","vib"],["s_invert","invert"]]:
 		var b:=Btn.new(Db.t("on" if C[k[1]] else "off"),Callable(),"small"); b.cb=func(): C[k[1]]=not C[k[1]]; b.text=Db.t("on" if C[k[1]] else "off"); Game.save_conf(); Snd.buzz(40)
 		row.call(k[0],b)
@@ -194,4 +202,7 @@ func _process(d:float)->void:
 		if not al: al=label("",25,Btn.fh); al.horizontal_alignment=2; hud.add_child(al)
 		al.visible=true; al.text=act_l; al.position=b_act.position+Vector2(-520,36); al.size=Vector2(500,40)
 	elif al: al.visible=false
-var al:Label
+var al:Label; var lens:TextureRect
+func splash(cold:bool)->void:
+	lens.texture=load("res://fx/real_lens.png" if Gore.real() and not cold else "res://fx/lens.png")
+	lens.modulate=Color(.8,.92,1.,.5) if cold else Color(.42,.0,.0,.95); create_tween().tween_property(lens,"modulate:a",0.,5.5).set_ease(Tween.EASE_IN)

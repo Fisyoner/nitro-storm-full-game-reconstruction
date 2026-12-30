@@ -49,6 +49,7 @@ func eye_pos()->Vector3: return global_transform*bone("head",Vector3(0,float(inf
 func _rest_head()->float: return skel.get_bone_global_rest(skel.find_bone("head")).origin.y
 func bone(n:String,off:=Vector3.ZERO)->Vector3: return skel.get_bone_global_pose(skel.find_bone(n)).origin+off
 func _process(d:float)->void:
+	if wound>0. and skel: var w:=bone("spine_03",Vector3(0,.02,0))+skel.get_bone_global_pose(skel.find_bone("spine_03")).basis*Vector3(0,0,.0)+_fw(); for m in mats.values(): m.set_shader_parameter("hole",Vector4(w.x,w.y,w.z,wound))
 	if not face or dead: return
 	_t+=d; _blink-=d
 	if _blink<0.: _blink=randf_range(1.8,5.5) if not stare else 60.; _bv=1.
@@ -65,3 +66,8 @@ func die()->void: dead=true; shape("blink",.35); shape("open",.35); play("dead",
 ## pull scarf and collar away from the neck, or put them back
 func bare(on:bool)->void:
 	var c:=bone("neck_01",Vector3(0,.035,.035)); for k in ["coat","outfit","scarf","hat"]: p(k,"part",Vector4(c.x,c.y-(.3 if k=="scarf" else 0.),c.z,(.6 if k=="scarf" else (.07 if k=="hat" else .2)) if on else 0.))
+var wound:=0.
+## chest surface in front of the upper spine, in the space the vertices are posed in
+func _fw()->Vector3: return Vector3(0,0,.125)
+func shatter(v:float)->void:
+	for m in mats.values(): m.set_shader_parameter("broken",v)

@@ -45,7 +45,7 @@ func _go(cont:bool)->void:
 	busy=true
 	if menu_box: menu_box.queue_free(); menu_box=null
 	await ui.fade(1.,1.); Snd.song("")
-	if not cont or not Game.load_save(): Game.new_run(); await _prologue()
+	if not cont or not Game.load_save(): Game.new_run(); await ui.ask_gore(); await _prologue()
 	busy=false; house.refresh(); _spots()
 	if Game.s.phase=="day": day(false)
 	else: night()
@@ -87,7 +87,7 @@ func _process(d:float)->void:
 	var kx:=Vector2.ZERO
 	if mode=="walk" and not busy:
 		kx=ui.stick_v+Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))); if kx.length()<.12: kx=Vector2.ZERO
-		kx=kx.limit_length(1.); var f:=Vector3(-sin(yaw),0,-cos(yaw)); var r:=Vector3(cos(yaw),0,-sin(yaw)); var np:=house.move(pos,(f*-kx.y+r*kx.x)*d*2.15); var sp:=(np-pos).length()/maxf(d,.0001); pos=np; bob+=sp*d*4.6; step_t+=sp*d
+		kx=kx.limit_length(1.); var f:=Vector3(-sin(yaw),0,-cos(yaw)); var r:=Vector3(cos(yaw),0,-sin(yaw)); var np:=house.move(pos,(f*-kx.y+r*kx.x)*d*2.15); var sp:=(np-pos).length()/maxf(d,.0001); house.gore.walk(np,yaw,(np-pos).length()); pos=np; bob+=sp*d*4.6; step_t+=sp*d
 		if step_t>.78: step_t=0.; Snd.play("step%d"%(randi()%4),-13); if randf()<.05: Snd.play("creak%d"%randi_range(1,3),-14)
 		cam.position=pos+Vector3(0,EYE+sin(bob)*.018,0); cam.rotation=Vector3(pitch,yaw,sin(bob*.5)*.004); cam.fov=66.; _near()
 		_ambient(d)
@@ -133,6 +133,9 @@ func _near()->void:
 	var best:=-1.; near={}; var o:=cam.global_position; var f:=-cam.global_basis.z; var L:=spots.duplicate()
 	for id in house.people:
 		var p:Person=house.people[id]; var dead:=p.dead; L.append({"p":p.position+Vector3(0,.3 if dead else 1.05,0),"l":func(): return (Db.t("i_body") if dead else Db.t("i_talk"))+" — "+Db.nm(id),"f":(func(): body(id)) if dead else (func(): talk(id)),"r":1.9,"i":"eye" if dead else "talk"})
+	if Gore.on():
+		for e in Game.s.get("stains",[]):
+			if not Game.s.bodies.any(func(b): return b.id==e.id): L.append({"p":Vector3(e.f[0],.1,e.f[1]),"l":func(): return Db.t("i_scrub_i" if int(e.k)==1 else "i_scrub") if Game.s.phase=="day" else "","f":func(): scrub(e.id),"r":1.9,"i":"hand"})
 	for s in L:
 		var to:Vector3=s.p-o; var dd:=Vector2(to.x,to.z).length(); if dd>s.r: continue
 		var a:=f.dot(to.normalized()); if a<.80: continue
@@ -188,6 +191,9 @@ func phone()->void:
 			if k=="yusuf": Snd.play("sting2",-14)
 			await ui.line(Db.t(t))
 	Snd.play("click",-3); ui.close_dlg(); Game.save(); mode="walk"; ui.hud.visible=true; busy=false
+func scrub(id:String)->void:
+	if Game.s.energy<1: ui.note(Db.t("i_noenergy")); return
+	busy=true; stick_off(); await ui.fade(1.); Snd.play("splat",-8,.7); await _wait(.5); Snd.play("splat",-10,.8); Game.scrub(id); house.gore.redraw(); await _wait(.8); await ui.fade(0.); ui.note(Db.t("scrubbed")); busy=false
 func body(id:String)->void:
 	busy=true; stick_off(); if await ui.confirm(Db.nm(id)+"\n\n"+Db.t("i_bury")+"?"): await ui.fade(1.); Snd.play("snowsteps",-4); Snd.play("thud",-6); Game.bury(id); house.refresh(); await _wait(1.2); await ui.fade(0.); ui.note(Db.t("i_buried",[Db.nm(id)]))
 	busy=false
@@ -232,9 +238,39 @@ func _aim(id:String,p:Person)->bool:
 	Snd.play("reload",-2); Snd.heart=.7; p.mood({"fear":.9,"wide":.5} if not Game.s.eg[id] else {"smile":.8}); cam.fov=34.; p.play("hands" if not Game.s.eg[id] else "sit",.3)
 	await _speak(p,id,Db.l(Db.V[id].get("accx" if Game.s.eg[id] else "acc",Db.V[id].get("accx",["...","..."])))); var r:=await ui.choose([],[[Db.t("i_shoot"),"",true],[Db.t("i_close")]]); Snd.heart=0.
 	if r==1: p.mood({}); p.play("sit",.4); _face(p); return false
-	ui.close_dlg(); var eg:bool=Game.s.eg[id]; Snd.play("shot",0.); Snd.buzz(400); flash=Color(1,.93,.8,1); shake=1.4; _burst(p.global_transform*p.bone("chest" if p.skel.find_bone("chest")>=0 else "head"),Color(.92,.95,1) if eg else Color(.28,.01,.01)); p.play("off",.15); p.mood({"open":.6}); var t:=Game.shoot(id); await _wait(1.6); await ui.fade(1.,.9); Snd.play("thud",-3); house.refresh(); await ui.card(t)
+	ui.close_dlg()
+	var eg:bool=Game.s.eg[id]
+	if Gore.on(): await _slaughter(id,p)
+	else:
+		Snd.play("shot",0.); Snd.buzz(400); flash=Color(1,.93,.8,1); shake=1.4; _burst(p.global_transform*p.bone("chest" if p.skel.find_bone("chest")>=0 else "head"),Color(.92,.95,1) if eg else Color(.28,.01,.01)); p.play("off",.15); p.mood({"open":.6}); var t:=Game.shoot(id); await _wait(1.6); await ui.fade(1.,.9); Snd.play("thud",-3); house.refresh(); await ui.card(t)
 	if not eg: Snd.play("sting2",-8); if Game.s.guests.size(): await ui.card(Db.t("x_witness"))
 	return true
+## The full version: the shot, the hit, the fall, what it leaves in the room, and what the others do
+func _slaughter(id:String,p:Person)->void:
+	var eg:bool=Game.s.eg[id]; var slot:=int(p.get_meta("slot")); var chest:Vector3=p.global_transform*p.bone("spine_03",Vector3(0,.02,.1)); var dir:=(chest-cam.global_position); dir.y=0.; dir=dir.normalized(); var G:Gore=house.gore; var l:=house.lying(slot)
+	Snd.play("boom",2.); Snd.play("shot",-3.); Snd.buzz(500); flash=Color(1,.93,.8,1); shake=2.2; ui.splash(eg); p.mood({"open":1.,"wide":1.,"fear":1.} if not eg else {"smile":1.,"open":.5})
+	if not eg: p.wound=.17
+	G.burst(chest,dir,eg,16 if eg else 34); Snd.play("splat" if not eg else "shatter",0.)
+	var e:=G.mark(id,chest,dir,l.origin+l.basis.y*1.15,1 if eg else 0); G.paint(e,true); var t:=Game.shoot(id); var p0:=p.position; var tw:=p.create_tween(); tw.tween_property(p,"position",p0+dir*.10,.07).set_ease(Tween.EASE_OUT)
+	create_tween().tween_property(cam,"fov",52.,.5).set_ease(Tween.EASE_OUT)
+	if eg:   # it keeps smiling while it cracks, then comes apart
+		tw.tween_method(p.shatter,.0,.30,1.1); await _wait(1.25); p.mood({"smile":1.,"teeth":1.}); await _wait(.5); Snd.play("shatter",3.,.85); Snd.buzz(250); shake=1.2; G.burst(p.global_transform*p.bone("spine_03"),dir,true,46); G.burst(p.global_transform*p.bone("head"),-dir*.4,true,22)
+		p.create_tween().tween_method(p.shatter,.34,.47,.5); await _wait(.5); p.dead=true; p.die(); p.transform=l; Snd.play("thud",-4.); _over(l); await _wait(1.6)
+	else:   # thrown back, then slides off the seat
+		await _wait(.45); p.wound=.21; p.die(); var q0:=p.quaternion; var q1:=l.basis.get_rotation_quaternion(); var f:=p.create_tween().set_parallel(); f.tween_method(func(k:float): p.quaternion=q0.slerp(q1,k),0.,1.,.75).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD); f.tween_property(p,"position",l.origin,.75).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		await _wait(.75); Snd.play("thud",1.); Snd.play("splat",-4.,.8); shake=.8; G.burst(l.origin+l.basis.y*1.15+Vector3(0,.12,0),Vector3.UP*.4,false,12)
+		_over(l)
+	var h:=Game.humans(); if h.size(): await _wait(.35); Snd.play("scream_"+("f" if String(Db.V[h[0].id].voice)[0]!="m" else "m"),-5.)
+	await _wait(.9); Snd.play("drip",-5.); await _wait(2.2); await ui.fade(1.,.9); if look_down: look_down.kill()
+	house.refresh(); await ui.card(t)
+var look_down:Tween
+## swing the camera round until it stands over the body
+func _over(l:Transform3D)->void:
+	var c:=l.origin+l.basis.y*.95; c.y=.1; var best:=99.; var to:=cam.global_position; var rm:=house.room_at(l.origin)
+	for i in 24:
+		var q:=c+Vector3(1.75,0,0).rotated(Vector3.UP,i*TAU/24.); var k:=cam.global_position.distance_to(q)
+		if k<best and house.room_at(q)==rm and house.free_(q.x,-q.z,.18): best=k; to=q
+	to.y=1.55; var a:=cam.global_transform; var e:=Transform3D(Basis(),to).looking_at(c); look_down=create_tween(); look_down.tween_method(func(k:float): cam.global_transform=a.interpolate_with(e,k),0.,1.,1.5).set_trans(Tween.TRANS_SINE)
 func _burst(at:Vector3,c:Color)->void:
 	var b:=CPUParticles3D.new(); b.amount=70; b.one_shot=true; b.explosiveness=.95; b.lifetime=1.3; b.spread=70.; b.direction=Vector3(0,.5,0); b.initial_velocity_min=.6; b.initial_velocity_max=2.6; b.gravity=Vector3(0,-5,0); b.scale_amount_min=.4; b.scale_amount_max=1.6; var q:=QuadMesh.new(); q.size=Vector2(.035,.035); var m:=StandardMaterial3D.new(); m.shading_mode=0; m.transparency=1; m.albedo_texture=House.soft(24,.8); m.albedo_color=c; m.billboard_mode=BaseMaterial3D.BILLBOARD_PARTICLES; q.material=m; b.mesh=q; add_child(b); b.global_position=at; b.emitting=true; get_tree().create_timer(3.).timeout.connect(b.queue_free)
 func _wait(t:float)->void: await Engine.get_main_loop().create_timer(t if not ui.fast else .03).timeout

@@ -6,7 +6,7 @@ const PORTALS:=[["hall","living",3.08,2.7,"x"],["hall","kitchen",3.08,6.65,"x"],
 const SLOTS:=[[4.72,.60,180,.44],[8.55,1.55,-90,.44],[4.22,6.36,95,.47],[3.92,4.08,35,.44],[-3.12,5.35,90,.46],[5.50,.60,180,.44],[5.56,6.83,-88,.47],[-2.02,7.5,-90,.46],[-.62,4.62,-60,.47]]
 const BULBS:=[["hall",1.5,2.2,2.2],["hall",1.5,6.3,2.2],["living",6.,2.4,1.95],["kitchen",4.95,6.7,1.95],["storage",8.1,6.8,2.2],["bedroom",-2.2,1.6,2.1],["guest",-2.4,7.6,1.4]]
 var arch:={}; var props:={}; var blocks:Array=[]; var E:=1.; var F:=1.; var D:=0.; var flick:=1.; var fire:=1.; var _t:=0.; var _fl:=0.
-var omni:={}; var fire_l:OmniLight3D; var porch_l:SpotLight3D; var fill:OmniLight3D; var snowp:CPUParticles3D; var env:Environment; var outside:Node3D; var fir_m:Array=[]; var ground:ShaderMaterial; var people:={}; var bulbs:Array=[]; var glow:Array=[]; var torch:SpotLight3D; var info:={}; var snow_m:ShaderMaterial; var dayf:=0.
+var omni:={}; var fire_l:OmniLight3D; var porch_l:SpotLight3D; var fill:OmniLight3D; var snowp:CPUParticles3D; var env:Environment; var outside:Node3D; var fir_m:Array=[]; var ground:ShaderMaterial; var people:={}; var bulbs:Array=[]; var glow:Array=[]; var torch:SpotLight3D; var info:={}; var snow_m:ShaderMaterial; var dayf:=0.; var gore:Gore
 static func v(x:float,n:float,h:=0.)->Vector3: return Vector3(x,h,-n)
 func _ready()->void:
 	info=JSON.parse_string(FileAccess.get_file_as_string("res://house/house.json")); blocks=JSON.parse_string(FileAccess.get_file_as_string("res://house/blocks.json"))
@@ -35,7 +35,7 @@ func _ready()->void:
 	_bulb(v(1.5,2.0,2.33),.045); _bulb(v(1.5,6.3,2.33),.045); _bulb(v(8.1,6.8,2.33),.04); _bulb(v(-2.2,1.6,2.28),.045); _bulb(Vector3(2.35,1.93,.47),.05)
 	_halo(v(8.12,3.98,.42),.55,Color(1,.42,.12),"F"); _halo(v(-1.95,3.68,.80),.16,Color(1,.55,.2),"F"); _halo(v(-2.55,8.25,.80),.16,Color(1,.55,.2),"F"); _halo(Vector3(2.35,1.93,.5),.3,Color(1,.7,.4),"E")
 	for b in [[1.5,2.,2.33],[1.5,6.3,2.33],[-2.2,1.6,2.28],[8.1,6.8,2.33]]: _halo(v(b[0],b[1],b[2]),.4,Color(1,.7,.4),"E")
-	_outside(); set_light(1,1,0)
+	gore=Gore.new(); gore.h=self; add_child(gore); _outside(); set_light(1,1,0)
 func _white()->ImageTexture: var i:=Image.create(4,4,false,Image.FORMAT_RGB8); i.fill(Color.WHITE); return ImageTexture.create_from_image(i)
 static func soft(n:=64,p:=2.)->ImageTexture:
 	var i:=Image.create(n,n,false,Image.FORMAT_RGBA8)
@@ -91,6 +91,7 @@ func cull(c:Camera3D)->void:
 		props[k].visible=vis.has(k); props[k].lod_bias=1. if k==r else .16   # rooms seen through a doorway use coarse meshes
 	for id in people: people[id].visible=vis.has(people[id].get_meta("room",""))
 	outside.visible=true
+	for g in gore.get_children(): if g.has_meta("id"): g.visible=vis.has(g.get_child(0).get_meta("room")) if g.get_child_count() else true
 func _see(c:Camera3D,r:String,vis:Dictionary,depth:int)->void:
 	for p in PORTALS:
 		var o:String=p[1] if p[0]==r else (p[0] if p[1]==r else "")
@@ -114,18 +115,26 @@ func move(p:Vector3,d:Vector3)->Vector3:
 	if free_(p.x,-(p.z+d.z)): return p+Vector3(0,0,d.z)
 	return p
 # ---- people
-func seat(id:String,slot:int,dead:=false)->Person:
+func seat(id:String,slot:int,dead:=false,how:="")->Person:
 	var p:Person=people.get(id)
 	if not p: p=Person.new().setup(Db.V[id].model); add_child(p); people[id]=p; for m in p.find_children("*","MeshInstance3D",true,false): m.layers=2
 	var s:Array=SLOTS[slot]; p.rotation_degrees=Vector3(0,s[2],0); p.position=v(s[0],s[1]); p.set_meta("slot",slot); p.set_meta("room",room_at(p.position)); p.signs(Game.visual(id)); p.snow(0.); p.ambient(Color(.05,.055,.07))
+	if dead and Gore.on(): p.wound=.21 if how in["shot","axe"] else 0.; p.shatter(.47 if how=="ice" else 0.)
 	if dead:   # on its back, along the front of the furniture
 		var fw:=p.basis.z; var sd:=p.basis.x; p.position+=fw*.92+sd*.85; p.rotation_degrees=Vector3(-90,s[2]+90,0); p.position.y=.13; p.die(); p.signs({"pale":.8,"veins":.6})
 	else: p.position.y=s[3]-.47; p.play("sit",0.)
 	return p
 func unseat(id:String)->void:
 	if people.has(id): people[id].queue_free(); people.erase(id)
+## final resting transform of whoever sat in this slot
+func lying(slot:int)->Transform3D:
+	var s:Array=SLOTS[slot]; var b:=Basis(Vector3.UP,deg_to_rad(s[2])); return Transform3D(Basis.from_euler(Vector3(-PI/2,deg_to_rad(s[2]+90.),0)),v(s[0],s[1],.13)+b.z*.92+b.x*.85)
 func refresh()->void:
+	for b in Game.s.bodies:   # night killings leave their own mess
+		if b.get("how","") in["axe","ice"] and not b.get("mark",false):
+			b.mark=true; var s:Array=SLOTS[int(b.slot)]; var bz:=Basis(Vector3.UP,deg_to_rad(s[2])).z; var l:=lying(int(b.slot)); gore.mark(b.id,v(s[0],s[1],1.15),-bz,l.origin+l.basis.y*1.15,0 if b.how=="axe" else 1)
+	gore.redraw()
 	var want:={}; for g in Game.s.guests: want[g.id]=[int(g.slot),false]
-	for b in Game.s.bodies: want[b.id]=[int(b.slot),true]
+	for b in Game.s.bodies: want[b.id]=[int(b.slot),true,b.get("how","")]
 	for id in people.keys(): if not want.has(id) or people[id].dead!=want[id][1]: unseat(id)
-	for id in want: seat(id,want[id][0],want[id][1])
+	for id in want: seat(id,want[id][0],want[id][1],want[id][2] if want[id].size()>2 else "")

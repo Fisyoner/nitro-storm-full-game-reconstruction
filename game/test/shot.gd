@@ -37,6 +37,15 @@ func one(w:String)->void:
 				ui.picked.emit(0); await wait(40); ui.picked.emit(0); await wait(60); await snap(w+"_b"); ui.picked.emit(3); await wait(70); await snap(w+"_c")
 			elif w.begins_with("talk_"):
 				await run_day(4); ui.fast=true; M.mode="walk"; M.busy=false; M.talk(w.substr(5)); await wait(40); await snap(w+"_a"); ui.picked.emit(1); await wait(20); ui.picked.emit(0); await wait(40); await snap(w+"_b")
+			elif w.begins_with("kill_"):
+				await run_day(5); var id=w.substr(5).trim_suffix("!"); G.s.eg[id]=w.ends_with("!"); M.house.refresh(); M.mode="talk"; ui.hud.visible=false; ui.black.modulate.a=0; var p=M.house.people[id]; M._face(p); M._light_face(p); await wait(20); M._slaughter(id,p)
+				for i in 7: await wait([5,14,24,30,30,34,60][i]); await snap(w.trim_suffix("!")+("_e" if w.ends_with("!") else "_")+str(i))
+				await wait(150); ui.shut_all(); ui.black.modulate.a=0; M.mode="walk"; ui.hud.visible=true; var l=M.house.lying(int(G.s.bodies[-1].slot)); var c:Vector3=l.origin+l.basis.y*.9; var o:Vector3=c+(Vector3(5.8,0,-2.6)-c).normalized()*2.; await walk(o.x,-o.z,rad_to_deg(atan2(-(c-o).x,-(c-o).z)),-.5); await snap(w.trim_suffix("!")+("_e" if w.ends_with("!") else "_")+"z")
+			elif w=="scrub":
+				await run_day(5); G.s.eg["suleyman"]=false; G.s.bodies.append({"id":"x","slot":0}); G.s.bodies.clear(); var l=M.house.lying(0); M.house.gore.mark("suleyman",Vector3(l.origin.x,1.1,l.origin.z),Vector3(0,0,-1),l.origin+l.basis.y,0); M.house.refresh(); M.busy=false; ui.black.modulate.a=0; var f:Vector3=l.origin+l.basis.y
+				var o:Vector3=f+Vector3(0,0,1.2); await walk(o.x,-o.z,0,-.6); for i in 14: M.house.gore.walk(f+Vector3(i*.18,0,.3),-PI/2,.35)
+				await wait(20); print("near: ",M.near.l.call() if M.near.size() else "none"); await snap("scrub1"); var n0:int=G.s.energy; ui.fast=true; M.scrub("suleyman"); await wait(60); print("stains ",G.s.stains.size()," energy ",n0,"->",G.s.energy); await snap("scrub2")
+			elif w=="ask": M.menu_box.queue_free(); M.menu_box=null; ui.ask_gore(); await wait(10); await snap(w)
 			elif w=="board":
 				await run_day(5); M.vid="tarik"; ui.fast=true; M.mode="walk"; M.door(); await wait(140); ui.picked.emit(0); await wait(30); ui.picked.emit(0); await wait(40); await snap(w)
 			elif w=="tests":

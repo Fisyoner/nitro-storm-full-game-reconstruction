@@ -10,6 +10,7 @@ Android için birinci şahıs 3D korku oyunu. Karabel Geçidi'ndeki bakım evini
 - 24 karakter modeli, 22 farklı ziyaretçi, her yeni oyunda değişen Eğretiler
 - 9 gece, 8 gün, 12 son, otomatik kayıt
 - Türkçe (varsayılan) ve İngilizce; küfür ve yetişkin dili sansürsüz
+- Vahşet ayarı (ULTRA / Az): kalıcı kan izleri, yaralar, parçalanan Eğretiler, kanlı ayak izleri
 - Yalnızca dokunmatik kontrol, yatay ekran, düşük/orta/yüksek grafik ayarı
 - Android 7.0 ve üstü, OpenGL ES 3, 32 ve 64 bit ARM
 
