@@ -36,4 +36,4 @@ KEYSTORE=/yol/anahtar.keystore KEYALIAS=esik KEYPASS=... tools/build_apk.sh /yol
 
 ## Kaynaklar
 
-Godot Engine (MIT) · MakeHuman topluluğu ve Ara3D karakter verileri (CC0) · Poly Haven eşya ve dokuları (CC0) · Oswald ve Spectral yazı tipleri (SIL OFL) · Radyo sesi eSpeak NG ile sentezlendi · Diğer bütün sesler ve müzik `tools/synth.py` ile üretildi
+Godot Engine (MIT) · MakeHuman topluluğu ve Ara3D karakter verileri (CC0) · Poly Haven eşya ve dokuları (CC0) · Oswald ve Spectral yazı tipleri (SIL OFL) · Sıvı sıçrama taramaları OpenGameArt (CC0) · Radyo sesi eSpeak NG ile sentezlendi · Diğer bütün sesler ve müzik `tools/synth.py` ile üretildi
