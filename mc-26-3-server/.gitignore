@@ -1,0 +1,8 @@
+/server.jar
+/libraries/
+/versions/
+/logs/
+/crash-reports/
+/*.json
+/world/*
+!/world/datapacks/

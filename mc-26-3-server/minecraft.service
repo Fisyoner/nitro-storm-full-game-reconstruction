@@ -1,0 +1,18 @@
+# VPS icin: dosyalari /opt/mc-26-3-server altina koyun, "minecraft" kullanicisi olusturun,
+# bu dosyayi /etc/systemd/system/ altina kopyalayin, sonra: systemctl enable --now minecraft
+[Unit]
+Description=Minecraft 26.3 sunucusu
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=minecraft
+WorkingDirectory=/opt/mc-26-3-server
+ExecStart=/opt/mc-26-3-server/start.sh
+Restart=on-failure
+RestartSec=10
+SuccessExitStatus=0 143
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target
