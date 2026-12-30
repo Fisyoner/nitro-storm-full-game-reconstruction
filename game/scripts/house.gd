@@ -6,7 +6,7 @@ const PORTALS:=[["hall","living",3.08,2.7,"x"],["hall","kitchen",3.08,6.65,"x"],
 const SLOTS:=[[4.72,.60,180,.44],[8.55,1.55,-90,.44],[4.22,6.36,95,.47],[3.92,4.08,35,.44],[-3.12,5.35,90,.46],[5.50,.60,180,.44],[5.56,6.83,-88,.47],[-2.02,7.5,-90,.46],[-.62,4.62,-60,.47]]
 const BULBS:=[["hall",1.5,2.2,2.2],["hall",1.5,6.3,2.2],["living",6.,2.4,1.95],["kitchen",4.95,6.7,1.95],["storage",8.1,6.8,2.2],["bedroom",-2.2,1.6,2.1],["guest",-2.4,7.6,1.4]]
 var arch:={}; var props:={}; var blocks:Array=[]; var E:=1.; var F:=1.; var D:=0.; var flick:=1.; var fire:=1.; var _t:=0.; var _fl:=0.
-var omni:={}; var fire_l:OmniLight3D; var porch_l:SpotLight3D; var fill:OmniLight3D; var snowp:CPUParticles3D; var env:Environment; var outside:Node3D; var fir_m:Array=[]; var ground:ShaderMaterial; var people:={}; var bulbs:Array=[]; var glow:Array=[]; var torch:SpotLight3D; var info:={}; var dayf:=0.
+var omni:={}; var fire_l:OmniLight3D; var porch_l:SpotLight3D; var fill:OmniLight3D; var snowp:CPUParticles3D; var env:Environment; var outside:Node3D; var fir_m:Array=[]; var ground:ShaderMaterial; var people:={}; var bulbs:Array=[]; var glow:Array=[]; var torch:SpotLight3D; var info:={}; var snow_m:ShaderMaterial; var dayf:=0.
 static func v(x:float,n:float,h:=0.)->Vector3: return Vector3(x,h,-n)
 func _ready()->void:
 	info=JSON.parse_string(FileAccess.get_file_as_string("res://house/house.json")); blocks=JSON.parse_string(FileAccess.get_file_as_string("res://house/blocks.json"))
@@ -24,6 +24,7 @@ func _ready()->void:
 					if t is String: r.set_shader_parameter("tex",load("res://house/tex/"+t))
 					else: r.set_shader_parameter("tex",white); var c:Array=t if t is Array else [.4,.4,.4]; r.set_shader_parameter("tint",Vector3(c[0],c[1],c[2]))
 				mats[k]=r
+				if "snow_02" in k: r.set_shader_parameter("open_",1.); snow_m=r
 			m.set_surface_override_material(i,mats[k])
 	for b in BULBS:
 		var o:=OmniLight3D.new(); o.position=v(b[1],b[2],b[3]); o.omni_range=5.5; o.light_cull_mask=2; o.light_specular=.6; add_child(o); omni[b[0]+str(b[1])]=[o,b[0]]
@@ -60,18 +61,18 @@ func _outside()->void:
 	var qm:=QuadMesh.new(); qm.size=Vector2(.028,.028); var km:=StandardMaterial3D.new(); km.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; km.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; km.albedo_texture=soft(32,1.); km.billboard_mode=BaseMaterial3D.BILLBOARD_PARTICLES; km.vertex_color_use_as_albedo=true; qm.material=km; snowp.mesh=qm; outside.add_child(snowp)
 ## electric, fire, daylight 0..1
 func set_light(e:float,f:float,d:float)->void: E=e; F=f; dayf=d
-func fog()->Color: return Color(.012,.017,.027).lerp(Color(.50,.55,.62),dayf)
+func fog()->Color: return Color(.018,.025,.040).lerp(Color(.50,.55,.62),dayf)
 func _process(dt:float)->void:
 	_t+=dt; D=move_toward(D,dayf,dt); _fl-=dt
 	if _fl<0.: _fl=randf_range(.05,.16) if randf()<.25 else randf_range(1.5,7.); flick=randf_range(.45,.8) if _fl<.2 else 1.
 	fire=lerpf(fire,.8+.22*sin(_t*9.)+.16*sin(_t*23.7)+randf()*.12,.25); var e:=E*flick; var f:=F*fire; var b:float=.75+Game.conf.bright*.6
 	RenderingServer.global_shader_parameter_set("kE",Vector3(1.,.66,.36)*e*b*7.5); RenderingServer.global_shader_parameter_set("kF",Vector3(1.,.40,.12)*f*b*11.); RenderingServer.global_shader_parameter_set("kD",Vector3(.62,.78,1.)*D*b*6.); RenderingServer.global_shader_parameter_set("kA",Vector3(.010,.013,.020)*(1.+D*3.)*b*b)
 	for k in omni: var o:OmniLight3D=omni[k][0]; var g:bool=omni[k][1]=="guest"; o.light_color=Color(1,.55,.25) if g else Color(1,.72,.44).lerp(Color(.7,.84,1.),D*.6); o.light_energy=((F*.55*fire) if g else (e*1.5))+D*.75; o.visible=o.light_energy>.02
-	fire_l.light_color=Color(1,.45,.16); fire_l.light_energy=f*1.6; fire_l.visible=F>.02; porch_l.light_energy=(e*(.8 if dayf<.5 else .5))
+	fire_l.light_color=Color(1,.45,.16); fire_l.light_energy=f*1.6; fire_l.visible=F>.02; porch_l.light_energy=(e*(.62 if dayf<.5 else .5))
 	for m in bulbs: m.albedo_color=Color(1,.82,.55)*(.1+e*1.2)
 	for g in glow: g[0].albedo_color=g[1]*((e if g[2]=="E" else f)*.55)
-	var fc:=fog(); var fv:=Vector3(fc.r,fc.g,fc.b); ground.set_shader_parameter("fogc",fv); ground.set_shader_parameter("tint",Vector3(.030,.040,.062).lerp(Vector3(.66,.71,.78),D)); ground.set_shader_parameter("lamp",Vector3(.62,.40,.2)*e*(1.-D)); ground.set_shader_parameter("dens",.10)
-	for m in fir_m: m.set_shader_parameter("fogc",fv); m.set_shader_parameter("tint",Vector3(.055,.07,.10).lerp(Vector3(.62,.66,.72),D)); m.set_shader_parameter("dens",.075)
+	var fc:=fog(); var fv:=Vector3(fc.r,fc.g,fc.b); ground.set_shader_parameter("fogc",fv); ground.set_shader_parameter("tint",Vector3(.075,.095,.14).lerp(Vector3(.66,.71,.78),D)); snow_m.set_shader_parameter("fogc",fv); snow_m.set_shader_parameter("far_",Vector3(.075,.095,.14).lerp(Vector3(.66,.71,.78),D)); ground.set_shader_parameter("lamp",Vector3(1.3,.85,.42)*e*(1.-D)); ground.set_shader_parameter("dens",.10)
+	for m in fir_m: m.set_shader_parameter("fogc",fv); m.set_shader_parameter("tint",Vector3(.08,.10,.14).lerp(Vector3(.62,.66,.72),D)); m.set_shader_parameter("dens",.075)
 	snowp.mesh.material.albedo_color=Color(.75,.72,.70,.75).lerp(Color(.95,.97,1.,.9),D)*Color(1,1,1,1) if E>.1 or D>.1 else Color(.2,.24,.3,.6)
 	if env: env.background_color=fc
 func torch_at(c:Camera3D,on:float)->void:
@@ -86,7 +87,8 @@ func cull(c:Camera3D)->void:
 	if r=="porch": vis={"porch":true}
 	else: _see(c,r,vis,0)
 	for k in arch: arch[k].visible=vis.has(k) or k=="porch"
-	for k in props: props[k].visible=vis.has(k)
+	for k in props:
+		props[k].visible=vis.has(k); props[k].lod_bias=1. if k==r else .16   # rooms seen through a doorway use coarse meshes
 	for id in people: people[id].visible=vis.has(people[id].get_meta("room",""))
 	outside.visible=true
 func _see(c:Camera3D,r:String,vis:Dictionary,depth:int)->void:
@@ -95,7 +97,7 @@ func _see(c:Camera3D,r:String,vis:Dictionary,depth:int)->void:
 		if o=="" or vis.has(o): continue
 		var seen:=false; var q:=v(p[2],p[3],1.1); if c.global_position.distance_to(q)<1.6: seen=true
 		for z in [-.5,.5]: for y in [.0,1.,2.]: if c.is_position_in_frustum(q+Vector3(0,y-1.1,z)): seen=true
-		if seen: vis[o]=true; if depth<2: _see(c,o,vis,depth+1)
+		if seen: vis[o]=true; if depth<1: _see(c,o,vis,depth+1)
 # ---- collision in plan: rooms joined by doorways, furniture boxes
 func free_(x:float,n:float,r:=.24)->bool:
 	var ok:=false
@@ -116,7 +118,8 @@ func seat(id:String,slot:int,dead:=false)->Person:
 	var p:Person=people.get(id)
 	if not p: p=Person.new().setup(Db.V[id].model); add_child(p); people[id]=p; for m in p.find_children("*","MeshInstance3D",true,false): m.layers=2
 	var s:Array=SLOTS[slot]; p.rotation_degrees=Vector3(0,s[2],0); p.position=v(s[0],s[1]); p.set_meta("slot",slot); p.set_meta("room",room_at(p.position)); p.signs(Game.visual(id)); p.snow(0.); p.ambient(Color(.05,.055,.07))
-	if dead: p.position+=p.basis*Vector3(0,0,.72); p.die(); p.signs({"pale":.8,"veins":.6})
+	if dead:   # on its back, along the front of the furniture
+		var fw:=p.basis.z; var sd:=p.basis.x; p.position+=fw*.92+sd*.85; p.rotation_degrees=Vector3(-90,s[2]+90,0); p.position.y=.13; p.die(); p.signs({"pale":.8,"veins":.6})
 	else: p.position.y=s[3]-.47; p.play("sit",0.)
 	return p
 func unseat(id:String)->void:

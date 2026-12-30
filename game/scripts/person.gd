@@ -30,12 +30,12 @@ func mat(n:String)->ShaderMaterial:
 		_: r.shader=sh("cloth"); r.set_shader_parameter("nrm",tx(d.n) if d.has("n") else null); 
 	if d.has("t"): r.set_shader_parameter("tex",tx(d.t))
 	var v:=Vector3(c[0],c[1],c[2]); var worn:=n in["coat","hat","scarf","skirt"]
-	if worn: v=v.lerp(Vector3.ONE*v.dot(Vector3(.3,.55,.15)),.42)
+	if worn: v=v.lerp(Vector3.ONE*v.dot(Vector3(.3,.55,.15)),.62)
 	r.set_shader_parameter("tint",v*(2.0 if worn else 1.4)); mats[n]=r; return r
 func p(n:String,k:String,v)->void:
 	if mats.has(n): mats[n].set_shader_parameter(k,v)
 func signs(s:Dictionary)->void:
-	p("eye","blown",s.get("eyes",0.)); p("eye","blood",s.get("blood",0.)); p("skin","tips",s.get("hands",0.)); p("skin","seam",s.get("neck",0.)); p("skin","veins",s.get("veins",0.)); p("teeth","gums",s.get("teeth",0.)); p("skin","pale",s.get("pale",0.))
+	p("eye","blown",s.get("eyes",0.)); p("eye","blood",s.get("blood",0.)); p("skin","tips",s.get("hands",0.)); p("skin","seam",s.get("neck",0.)); p("skin","veins",s.get("veins",0.)); p("teeth","gums",s.get("teeth",0.)); p("tongue","gums",s.get("teeth",0.)); p("skin","pale",s.get("pale",0.))
 func ambient(c:Color)->void:
 	for m in mats.values(): m.set_shader_parameter("amb",c)
 func snow(v:float)->void:
@@ -62,3 +62,6 @@ func _process(d:float)->void:
 func mood(m:={})->void:
 	for k in ["teeth","smile","angry","fear","wide","open"]: expr["_"+k]=m.get(k,0.)
 func die()->void: dead=true; shape("blink",.35); shape("open",.35); play("dead",.25)
+## pull scarf and collar away from the neck, or put them back
+func bare(on:bool)->void:
+	var c:=bone("neck_01",Vector3(0,.035,.035)); for k in ["coat","outfit","scarf","hat"]: p(k,"part",Vector4(c.x,c.y-(.3 if k=="scarf" else 0.),c.z,(.6 if k=="scarf" else (.07 if k=="hat" else .2)) if on else 0.))

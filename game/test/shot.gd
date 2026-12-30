@@ -17,7 +17,7 @@ func walk(x:float,n:float,yawd:float,pt:=-.08)->void:
 func run_day(n:int)->void:
 	if M.menu_box: M.menu_box.queue_free(); M.menu_box=null
 	G.s.day=n; G.s.phase="day"; G.s.stove=true; G.s.gen=true; G.s.guests=[]
-	for id in ["suleyman","elif","hatice","nazli","riza","deniz"]: G.admit(id)
+	for id in ["suleyman","elif","hatice","nazli","riza","deniz"]: G.s.eg[id]=false; G.admit(id)
 	M.house.refresh(); M._spots(); M._lights(); M.house.D=1.; await wait(3)
 func one(w:String)->void:
 	var ui=M.ui
@@ -37,6 +37,18 @@ func one(w:String)->void:
 				ui.picked.emit(0); await wait(40); ui.picked.emit(0); await wait(60); await snap(w+"_b"); ui.picked.emit(3); await wait(70); await snap(w+"_c")
 			elif w.begins_with("talk_"):
 				await run_day(4); ui.fast=true; M.mode="walk"; M.busy=false; M.talk(w.substr(5)); await wait(40); await snap(w+"_a"); ui.picked.emit(1); await wait(20); ui.picked.emit(0); await wait(40); await snap(w+"_b")
+			elif w=="board":
+				await run_day(5); M.vid="tarik"; ui.fast=true; M.mode="walk"; M.door(); await wait(140); ui.picked.emit(0); await wait(30); ui.picked.emit(0); await wait(40); await snap(w)
+			elif w=="tests":
+				await run_day(5); await walk(5.9,3.9,20); M.ui.act("",""); G.s.known=["eyes","hands","breath"]; G.s.guests[1].seen={"eyes":true,"neck":false}; M.busy=true
+				ui.journal(0); await wait(5); await snap("j0"); ui.shut_all(); await wait(2); ui.journal(1); await wait(5); await snap("j1"); ui.shut_all(); await wait(3)
+				M.busy=false; ui.fast=true; M.phone(); await wait(20); await snap("phone"); ui.picked.emit(0); await wait(20); await snap("phone2")
+			elif w.begins_with("ghost_"):
+				await run_day(5); var id=w.substr(6); for k in ["neck"]:
+					G.s.eg[id]=true; G.s.signs[id]=["teeth","hands","neck"]; ui.fast=true; M.mode="talk"; M.ui.hud.visible=false; M.ui.black.modulate.a=0; M.house.refresh(); M._face(M.house.people[id]); M._light_face(M.house.people[id]); ui.open_dlg(false,"Nazlı",""); M.house.people[id].signs(G.visual(id)); M._exam(id,M.house.people[id]); await wait(6); ui.picked.emit({"hands":1,"teeth":2,"neck":4}[k]); await wait(60); await snap("x_"+id+"_"+k); ui.picked.emit(0); await wait(8); ui.picked.emit(5); await wait(8)
+				if id=="nazli": G.shoot("suleyman"); M.house.refresh(); ui.close_dlg(); await wait(60); await walk(5.2,2.6,175,-.35); await snap("x_dead")
+			elif w.begins_with("end_"): 
+				await run_day(9); ui.fast=true; ui.fast=false; M.ending(w.substr(4)); await wait(330); await snap(w); await wait(200); await snap(w+"2")
 			elif w=="hold": 
 				if M.menu_box: M.menu_box.queue_free(); M.menu_box=null
 				ui.fast=true; M.hold(false,"nazli"); await wait(70); await snap(w)

@@ -55,6 +55,7 @@ func _hud()->void:
 	meter_c=Control.new(); meter_c.mouse_filter=2; root.add_child(meter_c); meter_c.draw.connect(func():
 		if meter<0.: return
 		var w:=W(); var r:=Rect2(w.x*.5-280,w.y*.80,560,26); meter_c.draw_rect(r,Color(0,0,0,.7)); meter_c.draw_rect(Rect2(r.position,Vector2(560*meter,26)),RUST if meter<.35 else INK); meter_c.draw_rect(r,Color(1,.9,.75,.5),false,2.)
+		meter_c.draw_rect(Rect2(w.x*.5-330,w.y*.095,660,w.y*.20),Color(0,0,0,.62))
 		meter_c.draw_string(Btn.fh,Vector2(0,w.y*.20),Db.t("nt_attack"),1,w.x,64,INK); meter_c.draw_string(Btn.fh,Vector2(0,w.y*.27),Db.t("nt_attack_sub"),1,w.x,30,Color(INK,.7)))
 func _place()->void:
 	if not b_act: return
@@ -132,6 +133,8 @@ func panel(title:String)->VBoxContainer:
 func close_btn(v:VBoxContainer,then:=Callable())->void:
 	var b:=Btn.new("",func(): shut(v); if then.is_valid(): then.call(),"icon"); b.icon="x"; b.position=Vector2(W().x-safe.x-76,24); v.get_meta("c").add_child(b); back=b.tap
 func shut(v:VBoxContainer)->void: modal=null; back=Callable(); v.get_meta("c").queue_free()
+func shut_all()->void:
+	if modal: modal.queue_free(); modal=null; back=Callable()
 func confirm(t:String)->bool:
 	var v:=panel(""); var l:=label(t,34); l.horizontal_alignment=1; l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; v.add_child(l); v.alignment=1; var h:=HBoxContainer.new(); h.alignment=1; h.add_theme_constant_override("separation",40); h.mouse_filter=2; v.add_child(h)
 	for i in 2: h.add_child(_opt([Db.t(["yes_","no_"][i])],i,"big"))

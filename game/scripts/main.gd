@@ -1,11 +1,13 @@
 extends Node3D
 ## Director: menu, nights at the door, days in the house, endings.
 var ui:Ui; var house:House; var cam:Camera3D; var we:WorldEnvironment
-var mode:="menu"; var yaw:=PI; var pitch:=0.; var pos:=Vector3(1.5,0,-1.4); var bob:=0.; var spots:Array=[]; var near:={}; var busy:=false; var sleepy:=false; var waiting:=false; var knock_t:=0.; var look_id:=-1; var stick_id:=-1; var shake:=0.; var vis:Person; var vid:=""; var breath:CPUParticles3D; var torch:=false; var frost:=0.; var dark:=.35; var flash:=Color(0,0,0,0); var step_t:=0.; var amb_t:=14.; var menu_box:Control; var cam_t:=0.; var ring_t:=0.; var out_line:Array=[]; var leaf:MeshInstance3D; var tapn:=0; var last_ending:=""
+var mode:="menu"; var yaw:=PI; var pitch:=0.; var pos:=Vector3(1.5,0,-1.4); var bob:=0.; var spots:Array=[]; var near:={}; var busy:=false; var sleepy:=false; var waiting:=false; var knock_t:=0.; var look_id:=-1; var stick_id:=-1; var shake:=0.; var vis:Person; var vid:=""; var breath:CPUParticles3D; var torch:=false; var frost:=0.; var dark:=.35; var flash:=Color(0,0,0,0); var step_t:=0.; var amb_t:=14.; var menu_box:Control; var cam_t:=0.; var ring_t:=0.; var out_line:Array=[]; var leaf:MeshInstance3D; var tapn:=0; var last_ending:=""; var slow:=0.
 const EYE:=1.58
 func _ready()->void:
 	we=WorldEnvironment.new(); var e:=Environment.new(); e.background_mode=Environment.BG_COLOR; e.background_color=Color(.012,.017,.027); e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color=Color(.5,.6,.8); e.ambient_light_energy=.05; e.tonemap_mode=Environment.TONE_MAPPER_FILMIC; we.environment=e; add_child(we)
-	cam=Camera3D.new(); cam.near=.04; cam.far=70.; cam.fov=66.; add_child(cam); cam.make_current(); house=House.new(); add_child(house); house.env=e; ui=Ui.new(); add_child(ui); ui.walk_touch.connect(_touch); ui.quality.connect(_quality); ui.refresh_lang.connect(func(): if mode=="menu": _menu_items())
+	cam=Camera3D.new(); cam.near=.04; cam.far=70.; cam.fov=66.; add_child(cam); cam.make_current(); ui=Ui.new(); add_child(ui); var ld:=ui.label(Db.t("title"),96,Btn.fh,Color(Ui.INK,.55)); ld.set_anchors_preset(8); ld.position=ui.W()*.5-ld.get_minimum_size()*.5; ui.over.add_child(ld)
+	for i in 3: await get_tree().process_frame
+	house=House.new(); add_child(house); house.env=e; ld.queue_free(); ui.walk_touch.connect(_touch); ui.quality.connect(_quality); ui.refresh_lang.connect(func(): if mode=="menu": _menu_items())
 	ui.b_pause.cb=pause; ui.b_jour.cb=func(): _panel(func(): ui.journal(0 if Game.s.known.size() else 1,_unpanel)); ui.b_torch.cb=func(): torch=not torch; Snd.play("switch",-8)
 	ui.b_act.cb=func(): if near.size() and not busy: near.f.call()
 	_breath(); _quality(); menu()
@@ -25,7 +27,9 @@ func menu()->void:
 	_menu_items(); ui.fade(0.,1.8)
 func _menu_items()->void:
 	if menu_box: menu_box.queue_free()
-	menu_box=ui._full(ui.root); ui.root.move_child(menu_box,ui.black.get_index()); var v:=VBoxContainer.new(); v.position=Vector2(ui.safe.x+36,40); v.add_theme_constant_override("separation",2); v.mouse_filter=2; menu_box.add_child(v); v.add_child(ui.label(Db.t("title"),118,Btn.fh)); var s:=ui.label(Db.t("subtitle"),25,null,Color(ui.INK,.6)); v.add_child(s); var gap:=Control.new(); gap.custom_minimum_size.y=26; v.add_child(gap)
+	menu_box=ui._full(ui.root); ui.root.move_child(menu_box,ui.black.get_index())
+	var g:=GradientTexture2D.new(); g.gradient=Gradient.new(); g.gradient.colors=PackedColorArray([Color(.01,.011,.014,.88),Color(.01,.011,.014,0)]); var sh:=TextureRect.new(); sh.texture=g; sh.expand_mode=1; sh.mouse_filter=2; sh.size=Vector2(ui.W().x*.48,ui.W().y); menu_box.add_child(sh)
+	var v:=VBoxContainer.new(); v.position=Vector2(ui.safe.x+36,40); v.add_theme_constant_override("separation",2); v.mouse_filter=2; menu_box.add_child(v); v.add_child(ui.label(Db.t("title"),118,Btn.fh)); var s:=ui.label(Db.t("subtitle"),25,null,Color(ui.INK,.6)); v.add_child(s); var gap:=Control.new(); gap.custom_minimum_size.y=26; v.add_child(gap)
 	var it:=[]
 	if Game.has_save(): it.append(["m_continue",func(): _go(true)])
 	it.append(["m_new",func():
@@ -79,6 +83,7 @@ func _touch(e:InputEvent)->void:
 		if e.index==stick_id: ui.stick_v=((e.position-ui.stick_o)/92.).limit_length(1.)
 		elif e.index==look_id: var k:float=lerpf(.0018,.0075,Game.conf.sens); yaw-=e.relative.x*k; pitch=clampf(pitch-e.relative.y*k*(-1. if Game.conf.invert else 1.),-1.2,1.15)
 func _process(d:float)->void:
+	if not house or not breath: return
 	var kx:=Vector2.ZERO
 	if mode=="walk" and not busy:
 		kx=ui.stick_v+Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))); if kx.length()<.12: kx=Vector2.ZERO
@@ -90,6 +95,9 @@ func _process(d:float)->void:
 		cam_t+=d; cam.position=Vector3(2.05+sin(cam_t*.11)*.12,1.5+sin(cam_t*.17)*.03,-6.2+sin(cam_t*.07)*.5); cam.rotation=Vector3(-.05+sin(cam_t*.13)*.012,PI+.05+sin(cam_t*.09)*.05,0); cam.fov=58.; if fmod(cam_t,23.)<d and cam_t>5.: Snd.play("knock%d"%[1,3,4].pick_random(),-9)
 	if shake>0.: shake=maxf(0.,shake-d*1.6); cam.h_offset=randf_range(-1,1)*shake*.05; cam.v_offset=randf_range(-1,1)*shake*.05
 	else: cam.h_offset=0.; cam.v_offset=0.
+	if mode=="walk" and not ui.fast and Game.conf.quality>0:   # drop one preset if the phone cannot hold about 27 fps
+		slow=slow+d if Engine.get_frames_per_second()<27 and Engine.get_frames_per_second()>0 else maxf(0.,slow-d*2.)
+		if slow>7. and OS.has_feature("mobile"): slow=0.; Game.conf.quality-=1; Game.save_conf(); _quality()
 	house.cull(cam); var on:=torch and mode in["walk","talk","hold"]; house.torch_at(cam,1. if on else 0.)
 	flash.a=move_toward(flash.a,0.,d*1.4); var pm:ShaderMaterial=ui.post.material; pm.set_shader_parameter("flash",flash); pm.set_shader_parameter("frost",frost); pm.set_shader_parameter("dark",dark)
 	if vis and is_instance_valid(vis) and mode=="door":
@@ -188,7 +196,7 @@ func _face(p:Person,dist:=.98,fov:=42.,off:=.13)->void:
 	var e:=p.eye_pos(); var f:=p.global_basis.z; var c:=e+f*dist+Vector3(0,.03,0); cam.fov=fov; cam.look_at_from_position(c,e+Vector3(0,-.09,0)); cam.position+=cam.basis.x*off; cam.rotation.z=0.
 func _part(p:Person,b:String,dist:float,fov:float,off:=Vector3.ZERO)->void:
 	var e:=p.global_transform*p.bone(b,off); var f:=p.global_basis.z; cam.fov=fov; cam.look_at_from_position(e+f*dist+Vector3(0,.05,0),e); cam.position+=cam.basis.x*dist*.14
-func _light_face(p:Person,on:=true)->void: house.fill.light_energy=(.55 if house.E>.1 or house.D>.3 else .25) if on else 0.; house.fill.light_color=Color(1,.78,.55); house.fill.position=p.eye_pos()+p.global_basis*Vector3(.7,.35,.9)
+func _light_face(p:Person,on:=true)->void: house.fill.light_energy=(.7 if house.E>.1 or house.D>.3 else .25) if on else 0.; house.fill.light_color=Color(1,.78,.55); house.fill.position=p.eye_pos()+p.global_basis*Vector3(.7,.35,.9)
 func talk(id:String)->void:
 	var g=Game.guest(id); if g==null: return
 	busy=true; stick_off(); mode="talk"; ui.hud.visible=false; var p:Person=house.people[id]; var V:Dictionary=Db.V[id]; var old:=[pos,yaw]; _face(p); _light_face(p); p.stare=Game.s.eg[id]; ui.open_dlg(false,Db.nm(id),Db.l(V.desc)); var gone:=false
@@ -216,10 +224,10 @@ func _exam(id:String,p:Person)->void:
 			"eyes": p.mood({"wide":.7}); _part(p,"head",.34,34,Vector3(0,float(p.info.eye[0])-p._rest_head(),float(p.info.eye[1])))
 			"hands": p.play("hands",.4); await _wait(.5); _face(p,1.0,46.)
 			"teeth": p.mood({"teeth":1.,"open":.12}); _part(p,"head",.36,32,Vector3(0,float(p.info.eye[0])-p._rest_head()-.065,float(p.info.eye[1])))
-			"neck": _part(p,"head",.45,34,Vector3(0,float(p.info.eye[0])-p._rest_head()-.17,.03))
+			"neck": p.bare(true); _part(p,"neck_01",.44,34,Vector3(0,.03,.03)); cam.position.y-=.10; cam.rotation.x+=.22
 			"temp": Snd.play("tick",-4); _face(p,.7,38.)
 		if res[2]: Snd.play("sting2",-13)
-		await ui.line(Db.t(res[0],res[1])+("" if k in Game.s.known else "\n[i][color=#9a8f7a]"+Db.t("j_unk")+"[/color][/i]")); p.mood({}); p.play("sit",.4); _face(p)
+		await ui.line(Db.t(res[0],res[1])+("" if k in Game.s.known else "\n[i][color=#9a8f7a]"+Db.t("j_unk")+"[/color][/i]")); p.mood({}); p.bare(false); p.play("sit",.4); _face(p)
 func _aim(id:String,p:Person)->bool:
 	Snd.play("reload",-2); Snd.heart=.7; p.mood({"fear":.9,"wide":.5} if not Game.s.eg[id] else {"smile":.8}); cam.fov=34.; p.play("hands" if not Game.s.eg[id] else "sit",.3)
 	await _speak(p,id,Db.l(Db.V[id].get("accx" if Game.s.eg[id] else "acc",Db.V[id].get("accx",["...","..."])))); var r:=await ui.choose([],[[Db.t("i_shoot"),"",true],[Db.t("i_close")]]); Snd.heart=0.
@@ -282,7 +290,7 @@ func _doorcam(y:=1.50,fov:=56.,pit:=-.02)->void:
 func _stand(id:String)->Person:
 	if vis and is_instance_valid(vis): vis.queue_free()
 	vis=Person.new().setup(Db.V[id].model if Db.V.has(id) else id); add_child(vis); for m in vis.find_children("*","MeshInstance3D",true,false): m.layers=2
-	vis.position=Vector3(1.5,0,1.32); vis.rotation.y=PI; vis.snow(.75); vis.signs(Game.visual(id)); vis.ambient(Color(.03,.04,.06) if Game.s.phase=="night" else Color(.33,.37,.42)); vis.play("cold" if not Game.s.eg.get(id,false) else "idle",0.); vis.stare=Game.s.eg.get(id,false); house.fill.position=Vector3(1.05,1.75,.25); house.fill.light_color=Color(.8,.86,1.); house.fill.light_energy=.22 if Game.s.phase=="night" else .5; breath.emitting=not Game.has_sign(id,"breath") and id!="sayan" and id!="yusuf"; return vis
+	vis.position=Vector3(1.5,0,1.32); vis.rotation.y=PI; vis.snow(.75); vis.signs(Game.visual(id)); vis.ambient(Color(.03,.04,.06) if Game.s.phase=="night" else Color(.33,.37,.42)); vis.play("cold" if not Game.s.eg.get(id,false) else "idle",0.); vis.stare=Game.s.eg.get(id,false); house.fill.position=Vector3(1.05,1.75,.25); house.fill.light_color=Color(.8,.86,1.); house.fill.light_energy=.13 if Game.s.phase=="night" else .5; breath.emitting=not Game.has_sign(id,"breath") and id!="sayan" and id!="yusuf"; return vis
 func door()->void:
 	busy=true; waiting=false; stick_off(); await ui.fade(1.,.35); mode="door"; ui.hud.visible=false; Snd.bed("wind_out",.45,.6,"Out"); var p:=_stand(vid); var e:=float(p.info.eye[0]); cam.position=Vector3(1.5,1.5,.16); await _doorcam(1.50,58.,atan((e-.10-1.50)/1.1)); _peep(true); await ui.fade(0.,.3)
 	if vid=="sayan": await _sayan(p); return
@@ -365,14 +373,14 @@ func hold(front:bool,who:="")->bool:
 		cam.position=Vector3(-1.2,1.5,-1.95); cam.rotation=Vector3(-.02,-PI/2,0)
 		if not leaf: leaf=MeshInstance3D.new(); var b:=BoxMesh.new(); b.size=Vector3(.05,2.04,.9); leaf.mesh=b; var m:=StandardMaterial3D.new(); m.shading_mode=0; m.albedo_texture=load("res://house/tex/a_rough_pine_door.jpg"); m.albedo_color=Color(.30,.21,.14); leaf.material_override=m; add_child(leaf)
 		leaf.visible=true; fig=Person.new().setup(Db.V[who].model if who!="" else "soluk"); add_child(fig); for m in fig.find_children("*","MeshInstance3D",true,false): m.layers=2
-		fig.position=Vector3(.45,0,-1.95); fig.rotation.y=-PI/2; fig.signs({"eyes":1.,"teeth":1.,"veins":1.,"pale":.8,"neck":1.,"hands":1.}); fig.mood({"open":.7,"teeth":1.,"wide":1.}); fig.play("off",0.); fig.stare=true; fig.ambient(Color(.05,.05,.06))
+		fig.position=Vector3(.30,0,-2.22); fig.rotation.y=-PI/2; fig.signs({"eyes":1.,"teeth":1.,"veins":1.,"pale":.8,"neck":1.,"hands":1.}); fig.mood({"open":.7,"teeth":1.,"wide":1.}); fig.play("off",0.); fig.stare=true; fig.ambient(Color(.05,.05,.06))
 	cam.fov=62.; var m0:=.55; ui.meter=m0; tapn=0; Snd.heart=1.; await ui.fade(0.,.3); mode="hold"; var t:=0.; var hit:=0.; var hard:=Game.hard()*.40; var home:=cam.position
 	while t<9. and m0>0. and m0<1.:
 		await Engine.get_main_loop().process_frame; var d:=minf(get_process_delta_time(),.05); t+=d; hit-=d; m0-=hard*d*(1.+.35*sin(t*2.3)); 
 		if tapn>0: m0+=tapn*.052; tapn=0; Snd.play("step%d"%(randi()%4),-10)
 		if hit<0.: hit=randf_range(.35,1.1); Snd.play(["knock2","thud"].pick_random(),0.); shake=.55; Snd.buzz(70); m0-=.035
 		ui.meter=clampf(m0,0.,1.); cam.position=home+Vector3(sin(t*7.)*.008,sin(t*9.)*.006,0)
-		if leaf and not front: var a:=lerpf(.95,.03,clampf(m0*1.3,0,1))+shake*.12; leaf.rotation.y=a; leaf.position=Vector3(-.08,1.02,-1.50)+leaf.basis*Vector3(0,0,-.45)
+		if leaf and not front: var a:=-lerpf(1.15,.03,clampf(m0*1.35,0,1))-shake*.12; leaf.rotation.y=a; leaf.position=Vector3(-.08,1.02,-1.50)+leaf.basis*Vector3(0,0,-.45)
 	var ok:=m0>.0; ui.meter=-1.; Snd.heart=0.; mode="card"
 	if ok: Snd.play("groan",-8,.8); await _wait(.8)
 	else:

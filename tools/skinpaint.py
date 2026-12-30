@@ -83,7 +83,7 @@ def signmask():
             h=C.joint(C.BV,C.RIG[k]['head']); t=C.joint(C.BV,C.RIG[k]['tail']); d=np.linalg.norm(P-t,axis=2); L=np.linalg.norm(t-h)
             tips=np.maximum(tips,1-ss(L*.75,L*1.9,d))
     tips*=.75+.25*fbm(16)*1.4
-    ny=C.BV[C.JVI('joint-neck'),1].mean()+.42; nz=C.BV[C.JVI('joint-neck'),2].mean(); lineY=ny+(Z-nz)*.18+.018*np.sin(np.arctan2(P[...,0],Z-nz)*9)
+    ny=C.BV[C.JVI('joint-neck'),1].mean()+.10; nz=C.BV[C.JVI('joint-neck'),2].mean(); lineY=ny-(Z-nz)*.12+.018*np.sin(np.arctan2(P[...,0],Z-nz)*9)
     d=np.abs(Y-lineY); ang=np.arctan2(P[...,0],Z-nz); near=(np.hypot(P[...,0],Z-nz)<1.1)&(Y>ny-.6)&(Y<ny+.8)&(np.abs(P[...,0])<1.0)
     seam=np.maximum(ss(.045,.012,d),ss(.12,.09,d)*(np.abs((ang*11/np.pi*2)%1-.5)<.16))*near; seam=np.maximum(seam,ss(.22,.0,d)*near*.35)
     v=ss(.030,.0,np.abs(fbm(40)-.5))*.9+ss(.02,.0,np.abs(fbm(22)-.47))*.6

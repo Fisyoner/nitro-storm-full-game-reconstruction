@@ -9,7 +9,7 @@ func start()->void:
 	M=load("res://main.tscn").instantiate(); root.add_child(M); current_scene=M; M.ui.fast=true
 func go()->void:
 	var a:=OS.get_cmdline_user_args(); seed(int(a[0])); rng.seed=int(a[0]); if a.size()>2: style=a[2]
-	root.size=Vector2i(1600,720); G=root.get_node("Game"); G.conf.lang=int(a[0])%2; Db.lang=G.conf.lang; G.conf.quality=0; G.conf.endings=[]; RenderingServer.render_loop_enabled=false; start()
+	root.size=Vector2i(int(a[3]) if a.size()>3 else 1600,720); G=root.get_node("Game"); G.conf.lang=int(a[0])%2; Db.lang=G.conf.lang; G.conf.quality=0; G.conf.endings=[]; RenderingServer.render_loop_enabled=false; start()
 	var t0:=Time.get_ticks_msec(); var n:=0
 	while Time.get_ticks_msec()-t0<int(a[1])*1000:
 		await process_frame; n+=1
@@ -42,7 +42,7 @@ func step()->void:
 		for q in L:
 			if G.s.eg[M.vid] and q.text==Db.t("door_no") or not G.s.eg[M.vid] and q.text==Db.t("door_let") and rng.randf()<.95: b=q
 	if style=="iyi" and M.vid=="sayan" and M.mode=="door" and ui.modal: G.s.guests; for c in ui.modal.get_children(): if c is Label and c.text!=str(G.breathing()): for q in L: if q.text==("+" if int(c.text)<G.breathing() else "−"): b=q
-	var c:Vector2=b.get_global_rect().get_center(); if not Rect2(0,0,1600,720).encloses(b.get_global_rect()): print("OFFSCREEN ",b.text," ",b.get_global_rect())
+	var c:Vector2=b.get_global_rect().get_center(); if not Rect2(Vector2.ZERO,ui.W()).encloses(b.get_global_rect()): print("OFFSCREEN ",b.text," ",b.get_global_rect())
 	for q in L: if q!=b and q.get_global_rect().intersects(b.get_global_rect().grow(-2)): print("OVERLAP ",q.text,"|",b.text," mode ",M.mode)
 	opened[b.text]=true; press(c)
 func at(x:float,n:float,tx:float,tn:float,h:=1.2)->void:
