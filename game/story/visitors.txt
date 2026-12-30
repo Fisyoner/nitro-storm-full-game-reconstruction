@@ -1,0 +1,478 @@
+# in: giriş | q: soru | a: insan cevabı | x: eğreti cevabı | yes/no/nox: içeri/kovma | d: gündüz (insan) | dx: gündüz (eğreti) | acc/accx: silah doğrultulunca
+@halil|Halil Usta|Halil Usta|Eski komşu|Old neighbour|o0
+in: Aç kapıyı! ... Yok, açma. Açma ulan! Kafam karıştı. Delikten bak bana, yeter. || Open up! ... No, don't. Don't open it, dammit! I'm all mixed up. Just look at me through the hole, that's enough.
+in: Benim, Halil. Aşağı mahalleden. Kurtlar seni yemedi demek, inatçı herif. || It's me, Halil. From the lower village. So the wolves didn't eat you, you stubborn bastard.
+q: Köyde ne oldu? || What happened in the village?
+a: Köy möy kalmadı. Dokuz gündür tipi var. Üçüncü gece donanlar kalkıp yürümeye başladı. Rahmetli muhtar kapımı çaldı lan. Kendi cenazesinden iki gün sonra! || There is no village. Nine days of blizzard. On the third night the frozen ones got up and walked. The dead headman knocked on my door, man. Two days after his own funeral!
+q: Neydi onlar? || What were they?
+a: Biz "Eğreti" diyoruz. Ölünün derisini palto gibi giyiyorlar. Konuşuyorlar, gülüyorlar, adını biliyorlar. Ama üstlerine tam oturmuyor. Bir yerinden hep potluk yapıyor. || We call them "Eğreti". The borrowed. They wear a dead man's skin like a coat. They talk, they laugh, they know your name. But it never quite fits. There's always a crease somewhere.
+q: Ben ne yapacağım burada? || What am I supposed to do here?
+a: Gece kapını çalan olacak. İyi bak, soru sor. İnsansa al içeri; tek başına kalma sakın. Yalnız kalanı "Sayan" buluyor. Değilse siktir et gitsin. Al şu tüfeği de. Üç fişek var, israf etme. || People will knock at night. Look hard, ask questions. If they're human, let them in; whatever you do, don't stay alone. The Counter finds those who are alone. If they're not, tell them to fuck off. And take this rifle. Three rounds, don't waste them.
+no: Girmem zaten. Hanımı arıyorum ben. Bulamazsam da... bulduğum şey o olmaz. Hadi, sürgüle kapıyı. || I'm not coming in anyway. I'm looking for my wife. And if I don't find her... what I do find won't be her. Go on, bolt the door.
+
+@hatice|Hatice Nine|Granny Hatice|Köyün en yaşlısı|Oldest in the village|e0
+in: Evladım, aç hele. Dizlerim tutmuyor. Seksen iki yaşındayım, bir kapı önünde geberip gidecek değilim. || Open up, child. My knees are gone. I'm eighty-two, I'm not about to drop dead on somebody's doorstep.
+q: Bu tipide nasıl geldin buraya? || How did you get here in this storm?
+a: Yürüyerek geldim, uçacak halim yok ya! İneğimin ipini belime bağladım, hayvan yolu biliyor. O dondu, ben donmadım. Kötüye bir şey olmaz. || I walked, I can't bloody fly! Tied my cow's rope round my waist, the animal knows the way. She froze, I didn't. Weeds don't die.
+x: Yürüyerek geldim. Yol uzundu, altı kilometre. Ayağım hiç üşümedi. Ayak... üşür, değil mi? Üşüdü. Çok üşüdü. || I walked. It was a long way, six kilometres. My feet were never cold. Feet... get cold, don't they? They got cold. Very cold.
+q: Kimin kimsen var mı? || Do you have any family?
+a: Üç oğlum var, üçü de hayırsız. Biri Almanya'da, biri hapiste, biri belediyede. En beteri belediyedeki. || Three sons, all three worthless. One in Germany, one in prison, one in the council. The one in the council is the worst.
+x: Oğullarım var. Üç tane. İsimleri var onların. Sen de oğlum olabilirsin, istersen. || I have sons. Three of them. They have names. You could be my son too, if you like.
+q: Eğretileri gördün mü? || Have you seen the borrowed ones?
+a: Gördüm tabii. Kocam kırk sene önce öldü, dün camdan baktı bana. "Ne bakıyon lan" dedim, gitti. Sağken de lafımı dinlemezdi. || Course I have. My husband died forty years ago, yesterday he looked in at my window. I said "What the hell are you staring at", and off he went. Never listened to me alive either.
+x: Kötü söz onlar için. Belki sadece içeri girmek istiyorlardır. Herkes ısınmak ister, evladım. || Those are unkind words for them. Maybe they only want to come inside. Everyone wants to be warm, child.
+yes: Allah razı olsun. Çorba var mı? Yoksa ben yaparım, sen beceremezsin belli. || God bless you. Is there soup? If not I'll make some, you clearly can't.
+no: Kapına tüküreyim senin! Anan görse utanır be! || I spit on your door! Your mother would be ashamed of you!
+nox: Olur, evladım. Kapının önünde beklerim. Benim vaktim var. Çok vaktim var. || All right, child. I'll wait outside the door. I have time. I have so much time.
+d: Bu evin bereketi kaçmış. Bir yemek pişirelim de insan kokusu gelsin. || This house has lost its blessing. Let's cook something so it smells of people again.
+d: Geceleri dua ediyorum, bir de küfrediyorum. Hangisi tutarsa artık. || At night I pray, and I curse too. Whichever one works.
+d: Bak sana bir şey diyeyim: korkan adam kapıyı iki kere kilitler, suçlu adam üç kere. Sen üç kere kilitliyorsun. || Let me tell you something: a frightened man locks the door twice, a guilty man three times. You lock it three times.
+dx: Uyumadım. Uyuyanlara baktım. Göğüsleri inip kalkıyor, ne güzel. || I didn't sleep. I watched the sleepers. Their chests go up and down, how lovely.
+dx: Ellerim... bu eller kaç yaşında? Yoruldular. Yenisi lazım. || My hands... how old are these hands? They're worn out. I need new ones.
+acc: Çek şu demiri yüzümden, eşşoğlueşek! Altını değiştirecek yaştayım senin! || Get that iron out of my face, you son of a donkey! I'm old enough to have changed your nappies!
+accx: Yapma evladım. Bu yüzü seviyorum. Bir tane daha bulmak zor. || Don't, child. I like this face. It's hard to find another.
+
+@suleyman|Süleyman|Süleyman|Tır şoförü|Truck driver|m1
+in: Aç lan şu kapıyı! Götüm dondu burada! Dört saattir yürüyorum amına koyayım! || Open the fucking door! My ass is frozen off out here! I've been walking four hours, for fuck's sake!
+q: Sakin ol. Kimsin sen? || Calm down. Who are you?
+a: Süleyman ben, tırcıyım. Geçitte kaldım, mazot dondu, kaloriferi siktim attım. Kırk ton portakal var arkada. Kırk ton buz gibi portakal, anasını satayım. || Süleyman, truck driver. Got stuck on the pass, diesel froze, heater's fucked. Forty tons of oranges in the back. Forty tons of ice-cold goddamn oranges.
+x: Süleyman ben. Tırcı. Portakal taşıyorum. Portakal turuncu olur. Kamyon benim. Direksiyonu var. || I'm Süleyman. Truck driver. I carry oranges. Oranges are orange. The truck is mine. It has a wheel.
+q: Neden tırda beklemedin? || Why didn't you wait in the truck?
+a: Bekledim! Sonra biri cama vurdu. Muavinim Recep. Lan Recep'i ben gömdüm iki gün önce, elimle, kara! Kontağı bile almadan siktir olup kaçtım. || I did wait! Then somebody tapped on the window. My mate Recep. Man, I buried Recep two days ago, with my own hands, in the snow! I ran like fuck, didn't even take the keys.
+x: Kamyonda yalnızdım. Yalnız olunca iş yapılmıyor. Kalabalık lazım. Burada kaç kişisiniz? || I was alone in the truck. You can't do the work alone. It needs a crowd. How many are you in there?
+q: İçeride sorun çıkarır mısın? || Will you make trouble inside?
+a: Bana bir çay ver, yemin ederim koyun gibi oturur, horlarım. Ha, horlarım ama, onu baştan söyleyeyim. Eski karı o yüzden boşadı. || Give me a tea and I swear I'll sit there like a lamb and snore. I do snore, though, I'll say it up front. That's why the ex divorced me.
+x: Sorun çıkarmam. Hiç ses çıkarmam. Nefes sesi bile duymazsın. || I won't make trouble. I won't make a sound. You won't even hear me breathe.
+yes: Adamsın lan! Vallahi adamsın! Sobanın dibi benim, kimse itiraz etmesin! || You're a good man! I swear to God you are! The spot by the stove's mine, no arguments!
+no: Senin gibi insanın ta amına koyayım! Geberirsem ilk seni yiyeceğim lan, ilk seni! || Fuck you and fuck the likes of you! If I die out here I'm eating you first, you hear me, you first!
+nox: Tamam. Başka kapı bulurum. Sesin güzelmiş. Onu hatırlarım. || Fine. I'll find another door. You have a nice voice. I'll remember it.
+d: Ulan bir portakal getirseydim keşke. Kırk ton var, bir tane almadım. Mal gibi. || Man, I wish I'd brought one orange. Forty tons, and I didn't take a single one. Like an idiot.
+d: Yolda yirmi iki sene. Ne kaza, ne ceza. Sonra bir kar yağdı, hayatımın içine sıçtı. || Twenty-two years on the road. No crash, no fine. Then it snowed once and shat all over my life.
+d: Recep iyi çocuktu. Pezevengin tekiydi ama iyi çocuktu. Gömerken "üşüme" dedim. Ne salakça laf. || Recep was a good kid. A total pimp, but a good kid. When I buried him I said "don't be cold". What a stupid thing to say.
+dx: Horluyor muyum? Horlamam lazımdı. Bu gece horlarım. || Do I snore? I'm supposed to snore. I'll snore tonight.
+dx: Bu adamın aklında hep portakal var. Hep turuncu. Neyse... aklımda, yani. || This man's head is full of oranges. All orange. Anyway... my head, I mean.
+acc: Hop hop hop! İndir lan şunu! Tırcıyım diye mi, ha? Vuracaksan da bir sigara ver önce, şerefsiz! || Whoa, whoa! Put that down! Is it because I'm a trucker, huh? At least give me a smoke before you shoot, you prick!
+accx: Süleyman zaten öldü. Tırda. Uyurken. Sen sadece ambalajı vuruyorsun. || Süleyman's already dead. In the truck. In his sleep. You're only shooting the wrapping.
+
+@elif|Dr. Elif|Dr. Elif|Köy doktoru|Village doctor|f1
+in: Lütfen. Doktorum ben. Ellerimi hissetmiyorum artık, bu da mesleki açıdan hiç iyi bir şey değil. || Please. I'm a doctor. I can't feel my hands any more, which professionally speaking is not good at all.
+q: Doktor olduğunu nasıl bileceğim? || How do I know you're a doctor?
+a: Bilemezsin. Ama donma üç evredir: önce acır, sonra uyuşur, sonra sıcak basar. Ben ikincideyim. Üçüncüye geçersem soyunmaya başlarım, o zaman açarsın artık. || You can't. But freezing has three stages: first it hurts, then it goes numb, then you feel warm. I'm at the second. If I reach the third I'll start undressing, maybe you'll open then.
+x: İnsan vücudunda iki yüz altı kemik var. Hepsini saydım. Tek tek. İçeriden. || There are two hundred and six bones in the human body. I've counted them all. One by one. From the inside.
+q: Eğretiler hakkında ne biliyorsun? || What do you know about the borrowed ones?
+a: Otopsi yaptım birine. İçinde organ yoktu, kar vardı. Sıkışmış, tertemiz kar. Sonra masadan kalktı. O andan beri uyumadım. || I did an autopsy on one. No organs inside, just snow. Packed, perfectly clean snow. Then it got up off the table. I haven't slept since.
+x: Çok az şey bilinir. Bence abartılıyor. Bir doktor olarak endişelenmene gerek yok diyorum. || Very little is known. I think it's exaggerated. As a doctor I'm telling you there's no need to worry.
+q: Neden gözlerin öyle? || Why do your eyes look like that?
+a: Dört gün uykusuzluk ve iki kutu kafein hapı. Aynaya baktım, ben de almazdım beni içeri. || Four days without sleep and two boxes of caffeine pills. I looked in the mirror; I wouldn't let me in either.
+x: Gözlerim mi? Az önce taktım... açtım. Az önce açtım. Uyuyordum. || My eyes? I just put them... I just opened them. I just opened them. I was asleep.
+yes: Teşekkür ederim. Gerçekten. Yaralı varsa bakarım, yoksa da bir köşede titrerim. || Thank you. Truly. If anyone's hurt I'll see to them; if not I'll shiver in a corner.
+no: Anlıyorum. Senin yerinde olsam ben de... Hayır. Hayır, siktir, ben olsam açardım. || I understand. In your place I'd do the... No. No, fuck that, I would have opened.
+nox: Yanlış teşhis koydun. Olur öyle. Tekrar geleceğim, başka bir hastayla. || You've made the wrong diagnosis. It happens. I'll come again, with another patient.
+d: Sana bakınca hafif bir tremor görüyorum. Uyuyor musun hiç? || When I look at you I see a slight tremor. Do you sleep at all?
+d: İnsan nefesi otuz dört derece çıkar. Soğukta buhar yapar. Buhar yoksa, ısı da yoktur. Bunu aklında tut. || Human breath leaves at thirty-four degrees. In the cold it makes vapour. No vapour, no heat. Keep that in mind.
+d: Köyde kırk hastam vardı. Kaçını kurtardığımı sorma. Sıfır diyemem çünkü ben varım. || I had forty patients in the village. Don't ask how many I saved. I can't say zero, because there's me.
+dx: Herkesin nabzını dinledim gece. Farklı farklı atıyorlar. Seninki çok hızlı. || I listened to everyone's pulse last night. They all beat differently. Yours is very fast.
+dx: Yara dikmeyi iyi bilirim. Kendi boynumu bile... Espri yaptım. || I'm good at stitching. I even did my own nec... That was a joke.
+acc: Bak bana. Nefesime bak! Görüyorsun değil mi? Buhar o, sıcak! Allah aşkına, indir şunu! || Look at me. Look at my breath! You can see it, can't you? That's vapour, it's warm! For God's sake, put it down!
+accx: Ateş edersen içimden sadece kar çıkar. Temizlemesi kolay. || If you fire, only snow will come out of me. Easy to clean up.
+
+@soluk|Yabancı|Stranger|Üstünde sadece bir tişört var|Wearing only a T-shirt|e0
+in: İyi akşamlar. İyi akşamlar. Ben bir insanım. İçeri girmem uygundur. || Good evening. Good evening. I am a human. It is suitable that I come in.
+q: Üstünde neden mont yok? || Why don't you have a coat?
+x: Mont... Mont gereklidir. Unuttum. Bir dahaki sefere montlu birini seçerim. || A coat... A coat is required. I forgot. Next time I will choose one with a coat.
+q: Adın ne? || What's your name?
+x: Adım var. Cüzdanda yazıyordu. Senin adın ne? İki ad da olur. || I have a name. It was written in the wallet. What is your name? Two names are also fine.
+q: Üşümüyor musun? || Aren't you cold?
+x: Üşüyorum. Bak, titriyorum. Titriyorum. Titriyorum. Oldu mu? || I am cold. Look, I am shivering. I am shivering. I am shivering. Is this right?
+yes: Teşekkür ederim. Eşik geçildi. Eşik geçildi. || Thank you. The threshold is crossed. The threshold is crossed.
+no: Anlaşıldı. Yanlış yaptım. Neyi yanlış yaptım? Söyle. Öğreniyorum. || Understood. I did it wrong. What did I do wrong? Tell me. I am learning.
+nox: Anlaşıldı. Yanlış yaptım. Neyi yanlış yaptım? Söyle. Öğreniyorum. || Understood. I did it wrong. What did I do wrong? Tell me. I am learning.
+dx: Oturuyorum. İnsanlar böyle oturur. İyi oturuyor muyum? || I am sitting. This is how humans sit. Am I sitting well?
+dx: Diğerleri bana bakmıyor. Bu iyi. Gece de bakmasınlar. || The others do not look at me. This is good. Let them not look at night either.
+accx: Evet. Bu makul. || Yes. This is reasonable.
+
+@riza|Rıza|Rıza|Kömür madencisi|Coal miner|m1
+in: Selamünaleyküm. Madenden geliyorum. On iki kişi indik, bir kişi çıktım. O bir kişi de benim, umarım. || Peace be upon you. I've come from the mine. Twelve of us went down, one came up. And that one is me, I hope.
+q: Ellerin neden kapkara? || Why are your hands pitch black?
+a: Kömür bu, birader. Yirmi yıl kazdım. Tırnağımın altından çıkmaz artık. Mezarda bile karadır benim elim. || That's coal, brother. Twenty years of digging. It'll never come out from under my nails. My hands will be black even in the grave.
+x: Kir. Yıkarsam geçer. Geçmedi ama geçer. Tırnaklar düşerse yenisi çıkıyormuş, öyle mi? || Dirt. It'll wash off. It hasn't, but it will. If the nails fall out new ones grow, is that so?
+q: Madende ne oldu? || What happened in the mine?
+a: Kazarken buz bulduk. Kömürün içinde, dört yüz metrede. İçinde insanlar vardı. Ayakta duruyorlardı lan, sıra sıra. Biri gözünü açtı. || We found ice while digging. In the coal, four hundred metres down. There were people in it. Standing up, man, row after row. One of them opened its eyes.
+x: Bizi buldular. Uyandırdılar. Yani... biz onları bulduk. Onları uyandırdık. || They found us. Woke us. I mean... we found them. We woke them.
+q: Diğer on bir kişi? || The other eleven?
+a: Asansöre ben ilk bindim. Arkama bakmadım. Sana bunu niye söylüyorum bilmiyorum. Bakmadım işte, orospu çocuğuyum ben. || I got to the lift first. I didn't look back. I don't know why I'm telling you this. I just didn't look. I'm a son of a bitch.
+x: Hepsi yolda. Yavaş yürüyorlar. Sen kapıyı açık bırakırsan bulurlar. || They're all on their way. They walk slowly. If you leave the door open they'll find it.
+yes: Sağ ol. Odun kırarım, kömür taşırım, boş durmam. Durursam düşünürüm. || Thanks. I'll chop wood, haul coal, I won't sit idle. If I sit still I think.
+no: Hakkındır. Ben de o on bir kişiye açmadım. || Fair enough. I didn't open up for those eleven either.
+nox: Dört yüz metre bekledim ben. Bir kapı ne ki. || I waited four hundred metres down. What's one door.
+d: Yakacak işini bana bırak. Kürek tutmazsam elim titriyor. || Leave the fuel to me. If I'm not holding a shovel my hands shake.
+d: Rüyamda asansör sesi duyuyorum. Aşağıdan biri düğmeye basıyor. || I hear the lift in my dreams. Somebody's pressing the button from below.
+d: Karım "bir gün o maden seni yer" derdi. Yemedi. Çiğneyip tükürdü, boku yedik öyle. || My wife used to say "one day that mine will eat you". It didn't. It chewed me up and spat me out, that's how screwed we are.
+dx: Burası sıcak. Çok sıcak. Damlıyorum. Yok bir şey, terlemişim. || It's warm here. Too warm. I'm dripping. It's nothing, I'm just sweating.
+dx: Aşağıda sıra sıra dururduk. Kimse konuşmazdı. Huzurluydu. || Down there we stood in rows. Nobody talked. It was peaceful.
+acc: Vur. Vallahi vur. On bir kişiye borcum var, faizi de sen al. || Shoot. I swear to God, shoot. I owe eleven men; you can have the interest.
+accx: Kömürün altında çok yer var. Hepinize yeter. || There's plenty of room under the coal. Enough for all of you.
+
+@murat|Murat|Murat|Kayak hocası|Ski instructor|m0
+in: Merhaba! Oh, ışık var, şükür! Murat ben, kayak hocasıyım. Merkez çöktü, pist yok, müşteri yok, bir ben varım. || Hello! Oh thank God, a light! I'm Murat, ski instructor. The lodge collapsed. No slopes, no customers, just me.
+q: Tek başına mısın? || Are you alone?
+a: Tek başımayım. Şey... ikizim vardı. Mirat. Fırtınada elini bıraktım. Bir an. Bir saniyelik boktan bir an. || I'm alone. Well... I had a twin. Mirat. I let go of his hand in the storm. For a moment. One shitty second.
+x: Tekim. Bir tane. Bir taneden fazla yok. Neden sordun, birini mi gördün? || I'm single. One. There isn't more than one. Why do you ask, did you see somebody?
+q: Kayak merkezi nerede? || Where's the ski lodge?
+a: Karabel'in arkasında. Teleferiğin altıncı direği hâlâ ayaktaysa oradan yol var. Ama direğin tepesinde biri oturuyordu. Oturulacak yer değil orası. || Behind Karabel. If the sixth pylon of the cable car's still standing there's a way through. But someone was sitting on top of the pylon. That's not a place you sit.
+x: Karabel'in arkasında. Teleferik var. Yukarı çıkılır, aşağı inilir. Çok neşeli bir yer. İnsanlar düşer. || Behind Karabel. There's a cable car. You go up, you come down. A very cheerful place. People fall.
+yes: Hayatımı kurtardın be abi! Ayakkabıları nereye koyayım? || You saved my life, man! Where do I put my shoes?
+no: Abi yapma! Abi ne olur! ... Hassiktir. Hassiktir ya. || Don't do this, man! Please! ... Fuck. Oh, fuck.
+nox: Peki. Kardeşime de söylerim, uğramasın. || All right. I'll tell my brother not to stop by either.
+d: Aynaya bakamıyorum. Baktığım zaman Mirat'ı görüyorum. || I can't look in the mirror. When I do, I see Mirat.
+d: Küçükken yer değiştirirdik, annem bile anlamazdı. Keşke şimdi de değiştirebilsek. || When we were kids we'd swap places, even Mum couldn't tell. I wish we could swap now.
+d: Abi bir şey soracağım. Kapıya benim suratımla biri gelirse... önce ona "çayı kaç şekerli içersin" de. Mirat şekersiz içer. || Man, let me ask you something. If someone comes to the door with my face... ask him how many sugars he takes. Mirat drinks it without.
+dx: Kardeşim gelecek. Yakında. Bizi ayırt edemezsin. || My brother will come. Soon. You won't be able to tell us apart.
+dx: Bu surat ikimize de yakışıyor. || This face suits both of us.
+acc: Abi! Abi benim, Murat! Yemin ederim! Beni karıştırıyorsun, o değilim ben, sikeyim, o değilim! || Man! It's me, Murat! I swear! You've got me confused, I'm not him, fuck, I'm not him!
+accx: Hangimizi vurduğunu nereden bileceksin? || How will you know which of us you shot?
+
+@murat2|"Murat"|"Murat"|Tanıdık bir yüz|A familiar face|m0|model=murat
+in: Merhaba... Işığı gördüm. Ben Murat. Kayak hocasıyım. || Hello... I saw the light. I'm Murat. Ski instructor.
+in: Neden öyle bakıyorsun? Bir şey mi var suratımda? || Why are you looking at me like that? Is there something on my face?
+q: Seninle daha önce konuştum ben. || I've already spoken to you.
+a: Benimle mi? Hayır... Hayır, siktir, hayır. O içeride mi? O sen misin Mirat?! Aç kapıyı abi, o benim kardeşim değil, kardeşimi ellerimle gömdüm ben! || To me? No... No, fuck, no. Is he in there? Is that you, Mirat?! Open the door, man, that's not my brother, I buried my brother with these hands! 
+x: Evet. Konuştuk. Güzel konuştuk. Aynı şeyi tekrar söyleyebilirim: Hayatımı kurtardın be abi. || Yes. We talked. We talked nicely. I can say the same thing again: You saved my life, man.
+q: Çayı kaç şekerli içersin? || How many sugars do you take in your tea?
+a: Ne? Üç. Üç şekerli. Mirat dalga geçerdi, "şerbet içiyorsun" derdi. || What? Three. Three sugars. Mirat used to make fun of me, he'd say "you're drinking syrup".
+x: Şeker... Kaç dersem açarsın? || Sugar... What number would make you open?
+yes: Sağ ol abi. O nerede? Nerede benim suratım? || Thanks, man. Where is he? Where's my face?
+no: Yanlış olanı seçtin abi. Yemin ederim yanlış olanı seçtin. || You picked the wrong one, man. I swear you picked the wrong one.
+nox: Fark etmez. Yüz bir tane, biz çoğuz. || It doesn't matter. There's one face and many of us.
+d: Tek yumurta ikiziyiz ama onun sol kulağı biraz kepçeydi. Bunu bir ben bilirim. || We're identical, but his left ear stuck out a little. Only I know that.
+d: Uyuyamıyorum. Gözümü kapatınca elini bırakıyorum yine. || I can't sleep. When I close my eyes I let go of his hand again.
+dx: Ellerimi bıraktı. Ben bırakmadım. O bıraktı. || He let go of my hand. I didn't let go. He did.
+acc: Dur! Üç şeker! Üç şeker içerim ben! Dur lan! || Stop! Three sugars! I take three sugars! Stop, dammit!
+accx: Kardeşi de böyle bağırmıştı. || His brother screamed like that too.
+
+@cevat|Cevat|Cevat|"Avcı"|"Hunter"|m1
+in: Selam hemşerim. Avcıyım ben, yolumu şaşırdım. Bir gececik, sabaha yokum. || Evening, friend. I'm a hunter, lost my way. Just one little night, gone by morning.
+q: Avcıysan tüfeğin nerede? || If you're a hunter, where's your gun?
+a: Düştü. Dereye. Kar vardı, dere vardı, düştü işte. Sen de amma sordun ha. || Fell. In the stream. There was snow, there was a stream, it fell. You ask a hell of a lot of questions.
+q: Yüzündeki yara ne? || What's that scar on your face?
+a: Kedi. Büyük kedi. İçeride neyin var, yiyecek falan? Odun? Çok mu? Yani... sizin için soruyorum. || Cat. Big cat. What've you got in there, food and such? Wood? A lot? I mean... I'm asking for your sake.
+q: Tek misin? || Are you alone?
+a: Tekim, tekim. Arkamda kimse yok. Bakma sen oraya, gölge o. || Alone, alone. Nobody behind me. Don't look over there, that's a shadow.
+yes: Eyvallah kardeşim. Mutfak ne tarafta? Tuvalet yani. Tuvalet ne tarafta? || Cheers, brother. Which way's the kitchen? Toilet, I mean. Which way's the toilet?
+no: İyi. İyi lan. Sen de elbet bir gün dışarıda kalırsın, orospu evladı. || Fine. Fine, man. One day you'll be the one stuck outside, you son of a whore.
+d: Güzel ev. Sağlam kapı. Kiler büyük mü? || Nice house. Solid door. Is the pantry big?
+acc: Tamam lan tamam! Hırsızım! Hırsızım ama insanım! İndir şunu! || All right, all right! I'm a thief! A thief, but I'm human! Put it down!
+
+@deniz|Deniz|Deniz|Üniversite öğrencisi|University student|f2
+in: Merhaba? Affedersiniz, biliyorum saçma bir saat. Ben Deniz. Otobüsümüz devrildi. Altı saattir yürüyorum. || Hello? Sorry, I know it's a ridiculous hour. I'm Deniz. Our bus rolled over. I've been walking for six hours.
+q: Otobüste başka kim vardı? || Who else was on the bus?
+a: Yirmi altı kişi. Kaptan "yerinizden kalkmayın" dedi. Kalkan bir tek bendim. Uslu çocuk olmadığım için yaşıyorum yani, ne boktan bir hayat dersi. || Twenty-six people. The driver said "stay in your seats". I was the only one who got up. So I'm alive because I didn't behave. What a shitty life lesson.
+x: Yirmi altı kişi. Hepsi oturuyor hâlâ. Sırayla kalkacaklar. Ben ilk kalktım. || Twenty-six people. They're all still sitting there. They'll get up in turn. I got up first.
+q: Ne okuyorsun? || What do you study?
+a: Felsefe. Gülme. Babam da güldü. "Kapıda kalırsın" dedi. Adam haklı çıktı, kapıdayım. || Philosophy. Don't laugh. My dad laughed too. He said "you'll end up out on the street". He was right, here I am.
+x: Kitap. Kitapları okuyorum. Harfler var içinde. Sen de okur musun, yoksa sadece bakar mısın? || Books. I study books. There are letters in them. Do you read too, or do you only look?
+q: Korkuyor musun? || Are you afraid?
+a: Altıma edecek kadar. Ama konuşunca biraz geçiyor. O yüzden susmuyorum, fark ettiyseniz. || Shitting myself. But it gets a bit better when I talk. That's why I don't shut up, if you've noticed.
+x: Evet. Korkuyorum. Yüzüm korkmuş gibi duruyor mu? || Yes. I'm afraid. Does my face look afraid?
+yes: Teşekkürler teşekkürler teşekkürler! Bakın, not da tutarım, bulaşık da yıkarım, felsefe de yapmam! || Thank you thank you thank you! Look, I'll take notes, I'll wash dishes, I won't even do philosophy!
+no: Şaka yapıyorsunuz. ... Şaka yapmıyorsunuz. || You're joking. ... You're not joking.
+nox: Tamam. Otobüse dönerim. Yerim duruyordur. || Okay. I'll go back to the bus. My seat should still be there.
+d: Theseus'un gemisi var ya: her tahtasını değiştirirsen aynı gemi midir? Bu Eğreti meselesi tam o işte. Ama daha boktanı. || You know the Ship of Theseus: replace every plank, is it the same ship? This borrowed business is exactly that. Only shittier.
+d: Babamı arayabilsem "kapıdan içeri aldılar" derdim. Bir tek onu derdim. || If I could call my dad I'd say "they let me in". That's all I'd say.
+d: Gece birinin koridorda durduğunu duydum. Yürümüyordu. Sadece duruyordu. || I heard somebody standing in the corridor last night. Not walking. Just standing.
+dx: Bir insan kaç parçasını kaybederse başka biri olur? Bunu ölçtüm. || How many pieces can a person lose before becoming someone else? I've measured it.
+dx: Kitabın son sayfası boştu. En çok orayı sevdim. || The last page of the book was blank. I liked that part best.
+acc: Hayır hayır hayır! Descartes! Düşünüyorum! Düşünüyorum ulan, varım! || No no no! Descartes! I think! I think, goddammit, I am!
+accx: Düşünmüyorum. Yine de varım. Ne garip. || I don't think. And yet I am. How strange.
+
+@kemal|Kemal Hoca|Professor Kemal|Emekli edebiyat öğretmeni|Retired literature teacher|o0
+in: İyi geceler efendim. Bu saatte rahatsız ettiğim için mahcubum. Fakat ölmek daha da ayıp olacaktı. || Good evening, sir. I'm embarrassed to disturb you at this hour. But dying would have been even ruder.
+q: Buralı değilsin. || You're not from around here.
+a: Kırk yıl bu dağlarda çocuk okuttum, hâlâ "buralı değilsin" derler. Haklısınız galiba. İnsan bir yere ancak gömülünce yerleşiyor. || Forty years I taught children in these mountains, and they still say "you're not from here". Perhaps you're right. A man only settles somewhere once he's buried there.
+x: Hiçbir yerliyim. Bu güzel bir cümle, değil mi? Adamın defterinde buldum. || I am from nowhere. That is a beautiful sentence, isn't it? I found it in the man's notebook.
+q: Bana bir şiir oku. || Recite me a poem.
+a: Şimdi mi? Peki... "Kar yağar, kapı susar; kim çalarsa çalsın, içeride hep bir kişi eksik." Benimdir. Kötüdür. Ama benimdir. || Now? Very well... "Snow falls, the door is silent; whoever knocks, inside there is always one too few." It's mine. It's bad. But it's mine.
+x: Kar yağar. Kar yağar. Kar yağar. ... Kafiyeli, değil mi? || Snow falls. Snow falls. Snow falls. ... It rhymes, doesn't it?
+q: İçeride bir işe yarar mısın? || Would you be any use inside?
+a: Hiçbir işe yaramam. Emekli öğretmenim, benden beklentiniz olmasın. Yalnız iyi susarım. Az bulunur bir meziyettir. || None whatsoever. I'm a retired teacher, expect nothing of me. But I am good at silence. A rare virtue.
+x: İnsanları dinlerim. Seslerini öğrenirim. Sonra lazım oluyor. || I listen to people. I learn their voices. They come in useful later.
+yes: Minnettarım. Şapkamı çıkarayım; içeride şapka giyen adama güvenilmez. || I am grateful. Let me take off my hat; never trust a man who wears one indoors.
+no: Anlıyorum. Notunuz: Sıfır. Otur. ... Pardon, alışkanlık. || I see. Your mark: zero. Sit down. ... Forgive me, force of habit.
+nox: Bu kapıyı bir yere not ettim. || I have made a note of this door.
+d: Bir öğrencim vardı, Yusuf. Senin soyadını taşırdı. Kardeşin miydi? Kötü şiir yazardı. İyi çocuktu. || I had a pupil, Yusuf. He had your surname. Was he your brother? He wrote bad poems. He was a good boy.
+d: Edebiyatta kapı, kararı temsil eder. Gerçekte ise menteşesi gıcırdayan bir tahtadır. Yağlayın şunu. || In literature a door stands for a decision. In reality it's a plank with a squeaky hinge. Oil the damned thing.
+d: Affedersiniz ama biri dün gece peynirimi yemiş. Medeniyet işte böyle çöker. || Pardon me, but someone ate my cheese last night. This is how civilisation collapses.
+dx: Defterin yarısı boş. Kalanını ben yazıyorum. Yazım aynı oldu, bak. || Half the notebook is empty. I'm writing the rest. The handwriting came out the same, look.
+dx: Kelimeleri çok sevmiş bu adam. Tadı hâlâ duruyor. || This man loved words so much. The taste is still there.
+acc: Demek son cümle bu. Hay... hay sıçayım, daha iyisini hayal etmiştim. || So this is the last sentence. Oh... oh shit, I'd imagined a better one.
+accx: Nokta mı? Virgül koyalım istersen. || A full stop? Let us make it a comma, if you like.
+
+@tarik|Müfettiş Tarık|Inspector Tarık|Karantina Kurulu|Quarantine Board|m0
+in: Karantina Kurulu. Açın. Sizi uzun tutmayacağım, benim de ayaklarım donuyor. || Quarantine Board. Open up. I won't keep you long, my feet are freezing too.
+in: Evinizde kayıtsız kişiler olduğunu biliyoruz. Birini inceleme için götüreceğiz. Karşılığında erzak var. || We know you have unregistered persons in the house. We're taking one of them for examination. There are supplies in return.
+q: Götürdüklerinize ne oluyor? || What happens to the ones you take?
+a: İnceleniyorlar. Sonuçlar... sayısal. İnsan mıydı diye sorarsanız: çoğu zaman evet, öyleymiş. || They're examined. The results are... numerical. If you're asking whether they were human: more often than not, yes, it turns out they were.
+q: Ya vermezsem? || What if I refuse?
+a: Hiçbir şey. Form doldururum. Sonra kimse gelmez. Ne ben, ne erzak, ne de konvoy listesinde adınız. Çok sessiz bir ceza bu. || Nothing. I fill in a form. After that nobody comes. Not me, not the supplies, not your name on the convoy list. It's a very quiet punishment.
+q: Sen insan mısın? || Are you human?
+a: Memurum. Aradaki farkı bana da anlatmadılar. || I'm a civil servant. They never explained the difference to me either.
+
+@nazli|Nazlı|Nazlı|Pavyon şarkıcısı|Nightclub singer|f1
+in: Hayatım aç şu kapıyı, vallahi üstümde bir elbise, içimde bir şişe rakı var. Başka hiçbir şeyim yok. || Darling, open this door. I swear I've got one dress on me and one bottle of rakı in me. And nothing else.
+q: Bu soğukta elbiseyle mi geldin? || You came in this cold wearing a dress?
+a: Kürküm vardı, orospu çocuğu patron kaçarken onu da aldı! Rakı ısıtıyor. Isıtmıyor aslında, öyle sanıyorsun. Güzel olan da o. || I had a fur, the son of a bitch boss took that too when he ran! Rakı keeps you warm. It doesn't, really, you just think it does. That's the beauty of it.
+x: Elbise güzel, değil mi? Onu görünce seçtim. Kırmızı. Karda çok güzel görünüyordu. || The dress is pretty, isn't it? I chose it when I saw it. Red. It looked so beautiful in the snow.
+q: Bir şarkı söyle bakalım. || Sing me something, then.
+a: Bedava mı? Neyse... "Karlı dağlar oldu yolum, kapı kapı düştü kolum..." Ay donuyorum be, devamı içeride! || For free? Oh well... "Snowy mountains are my road, door by door my arms have dropped..." God I'm freezing, the rest is inside!
+x: La. La la. La. ... Ses kutusu biraz donmuş. || La. La la. La. ... The voice box is a little frozen.
+q: Nereden geliyorsun? || Where have you come from?
+a: Aşağıdaki "Yıldız" pavyonundan. Sahneye çıktım, önümde yedi adam vardı, ikisi alkışlamadı. Bir baktım, o ikisinin ağzından buhar çıkmıyor. || From the "Yıldız" club down below. I went on stage, there were seven men in front of me and two didn't clap. Then I noticed: no breath coming from those two.
+x: Kalabalık bir yerden. Müzik vardı. Sonra müzik bitti, ben kaldım. || From a crowded place. There was music. Then the music ended and I was left.
+yes: Allah tuttuğunu altın etsin! Battaniye, sigara ve on dakika sessizlik. Sonra eğleniriz. || May everything you touch turn to gold! A blanket, a cigarette and ten minutes' silence. Then we'll have some fun.
+no: Senin ben ecdadını sikeyim! Topuklu ayakkabıyla karda yürüttün beni be! || Fuck you and all your ancestors! You made me walk through snow in heels!
+nox: Şarkı bitmedi, hayatım. Nakaratta yine gelirim. || The song isn't over, darling. I'll be back for the chorus.
+d: Yirmi yıl gülümsemekten çenem çürüdü. Burada kimse gülümse demiyor. Tatil gibi be. || Twenty years of smiling has rotted my jaw. Nobody here tells me to smile. It's like a holiday.
+d: Pavyonda öğrendiğim tek şey: çok nazik adamdan kork. Kibar kibar kapı çalandan da. || The one thing I learnt at the club: be afraid of a man who's too polite. And of the one who knocks nicely.
+d: Kızım İzmir'de. Beni sekreter sanıyor. Ölürsem de öyle bilsin, tamam mı? || My daughter's in İzmir. She thinks I'm a secretary. If I die, let her go on thinking it, okay?
+dx: Bu kadının ağzında bir şarkı kalmış. Çıkmıyor. Boğazımda duruyor. || There's a song left in this woman's mouth. It won't come out. It's stuck in my throat.
+dx: Gece herkese ninni söyledim. Kimse uyanmadı, ne güzel. || Last night I sang everyone a lullaby. Nobody woke up, how lovely.
+acc: Ay indir şunu manyak! Bana çok silah çekildi, hepsinin de siki senden küçüktü! || Oh put that down, you maniac! I've had plenty of guns pulled on me, and all of them had smaller dicks than you!
+accx: Elbiseye dikkat et. Lekesi çıkmaz. || Mind the dress. It stains.
+
+@bekir|Çoban Bekir|Bekir the Shepherd|Dağ çobanı|Mountain shepherd|e0
+in: Hoo! Ev! Yüz on iki koyunum vardı. Yüz on iki. Hepsini saydım, hepsi yatıyor. || Hoy! House! I had a hundred and twelve sheep. A hundred and twelve. I counted them all, they're all lying down.
+q: Sürüye ne oldu? || What happened to the flock?
+a: Birbirine sokulup donmuşlar. Köpeğim Karabaş üstlerine yatmış ısıtsın diye. Hayvan işte, insandan iyi. Ağladım lan, yetmiş yaşında adam. || They huddled together and froze. My dog Karabaş lay on top to warm them. That's an animal for you, better than people. I cried, man, at seventy.
+x: Uyuyorlar. Bir kısmı kalktı. Ayakta yürüyorlar artık. İki ayakta. || They're sleeping. Some have got up. They walk now. On two legs.
+q: Dağda ne gördün? || What did you see on the mountain?
+a: Uzun birini gördüm. Ağaç sandım. Ağaç değildi, sayı sayıyordu. Koyunlarımı benden iyi sayıyordu orospu çocuğu. || I saw a tall one. Thought it was a tree. It wasn't a tree, it was counting. The son of a whore was counting my sheep better than me.
+x: Dağda bir şey yok. Kar var. Kar iyidir. Her şeyi örter, düzeltir. || Nothing on the mountain. Snow. Snow is good. It covers everything, makes it even.
+q: O köpeğin nerede şimdi? || Where's the dog now?
+a: Gömdüm. Tasması cebimde. Bak, burada. Üstünde ismi yazar. || Buried him. His collar's in my pocket. Look, here. It's got his name on it.
+x: Köpek beni sevmedi. Havladı. Artık havlamıyor. || The dog didn't like me. It barked. It doesn't bark any more.
+yes: Sağ olasın. Koyun kokarım, kusura bakma. Otuz senedir çıkmıyor. || Bless you. I smell of sheep, sorry. Hasn't come off in thirty years.
+no: Canın sağ olsun. Dağ kapısını kimseye kapatmaz. || No hard feelings. The mountain never shuts its door on anyone.
+nox: Olsun. Kurt da dışarıda bekler. || No matter. The wolf waits outside too.
+d: Sen de çobansın artık. Sürün bu evde. Kurdu içeri alma. || You're a shepherd now too. Your flock's in this house. Don't let the wolf in.
+d: Koyun kurdu kokusundan bilir. İnsan bilmez. İnsan sorar, kurt da cevap verir. || A sheep knows the wolf by its smell. A man doesn't. A man asks, and the wolf answers.
+d: Az peynir getirdim, koynumda kalmış. Kokar ama yenir. || I brought a bit of cheese, it was inside my coat. Stinks, but it's edible.
+dx: Bu evde kaç baş var? Saydım. Az. Ama olur. || How many head are there in this house? I counted. Few. But it'll do.
+dx: Yün sıcak tutmuyor. Et tutuyor. || Wool doesn't keep you warm. Meat does.
+acc: Kurt mu sandın beni? Bak elime, bak lan, titriyor! Kurt titrer mi? || You take me for a wolf? Look at my hand, look, it's shaking! Does a wolf shake?
+accx: Meee. || Baaa.
+
+@zeliha|Zeliha|Zeliha|Kucağında bir battaniye var|Holding a blanket|f1
+in: Sessiz olun ne olur... Yeni uyudu. || Please be quiet... He's only just fallen asleep.
+q: Kucağındaki kim? || Who's that in your arms?
+a: Oğlum. ... Battaniye bu. Biliyorum battaniye olduğunu. Deli değilim. Ama bırakamıyorum, tamam mı? Bırakamıyorum. || My son. ... It's a blanket. I know it's a blanket. I'm not mad. But I can't put it down, okay? I can't put it down.
+x: Oğlum. Hiç ağlamaz. Hiç kıpırdamaz. Çok uslu. Bakmak ister misin? Yaklaş. || My son. He never cries. He never moves. He's so good. Would you like to see? Come closer.
+q: Kocan nerede? || Where's your husband?
+a: Jeneratör odasına indi, bir daha çıkmadı. Sesi geldi ama. "Zeliha, in aşağı, burası sıcak" dedi. Kocam bana ömründe adımla seslenmemiştir. || He went down to the generator room and never came up. But I heard his voice. "Zeliha, come down, it's warm here," it said. My husband never once in his life called me by my name.
+x: Kocam da gelecek. Hepimiz geleceğiz. Aileler birlikte olmalı. || My husband will come too. We'll all come. Families should be together.
+q: Ne kadar zamandır yoldasın? || How long have you been on the road?
+a: Bilmiyorum. Karnım acıkmıyor artık. Bu kötü bir şey, değil mi? Ayaklarımı çıkarmaya korkuyorum. || I don't know. I don't get hungry any more. That's bad, isn't it? I'm afraid to take my shoes off.
+x: Yol yok. Ben hep buradaydım. Kapı yeni. || There is no road. I've always been here. The door is new.
+yes: Hakkını helal et... İkimiz de az yer kaplarız. || Forgive me the trouble... The two of us don't take up much room.
+no: Uyandırdın onu. Görüyor musun? Uyandırdın. || You've woken him. You see? You've woken him.
+nox: Bebek seni gördü. Unutmaz. || The baby has seen you. He won't forget.
+d: Battaniyeyi yıkadım bugün. İlk defa. Kokusu gitti. İyi yaptım mı, bilmiyorum. || I washed the blanket today. For the first time. The smell's gone. I don't know if I did right.
+d: Adı Umut'tu. Ne boktan bir şaka, değil mi? || His name was Umut. "Hope". What a shitty joke, isn't it?
+d: Sen birini dışarıda bırakmışsın. Bizim gibi bakıyorsun kapıya. || You left somebody outside. You look at the door the way we do.
+dx: Sus. Dinle. Battaniyenin içi nefes alıyor. Ben almıyorum, o alıyor. || Hush. Listen. The blanket is breathing. I'm not, but it is.
+dx: Gece onu gezdirdim. Herkesin başucunda durduk biraz. || I took him for a walk at night. We stood a while at everyone's bedside.
+acc: Vur. Ama battaniyeye gelmesin. Ne olur, battaniyeye gelmesin. || Shoot. But don't hit the blanket. Please, don't hit the blanket.
+accx: Önce onu tut. Bak, sana uzanıyor. || Hold him first. Look, he's reaching for you.
+
+@giorgi|Giorgi|Giorgi|Gürcü şoför|Georgian driver|m1
+in: Gamarcoba! Kardeş! Ben Giorgi. Batum'dan. Türkçe az, soğuk çok! || Gamarjoba! Brother! I Giorgi. From Batumi. Turkish little, cold big!
+q: Burada ne işin var? || What are you doing here?
+a: Ben kamyon mandalina. Yol kapandı, telefon kapandı, Tanrı da kapandı! Bir tırcı var, Süleyman, portakal taşır. Hep küfür eder. Gördün mü? İyi adam! || I truck, mandarin. Road closed, phone closed, God also closed! There is trucker, Süleyman, carry orange. Always swearing. You see him? Good man!
+x: Yolum buradan geçiyordu. Türkçem çok iyidir. Bu bir sorun olmaz, değil mi? || My route passed through here. My Turkish is very good. That won't be a problem, will it?
+q: Memleketinde de var mı bunlardan? || Do they have these things in your country?
+a: Var! Nenem anlatırdı: "Ochokochi değil, daha kötü. Ölü gelir, sofraya oturur, tuz istemez." Tuz ver, bak! Yemezse, sik... gitsin! || Yes! My grandma tell: "Not Ochokochi, worse. Dead man come, sit at table, not want salt." Give salt, look! If not eat, fuck him off!
+x: Bizde böyle şeyler olmaz. Masal onlar. Yaşlı kadınlar uydurur. || We don't have such things. They're fairy tales. Old women make them up.
+q: Neden sana güveneyim? || Why should I trust you?
+a: Güvenme! Ben olsam güvenmem! Koca adam, gece vakti, sakal var! Ama çaça getirdim. Ev yapımı. Kör eder, ısıtır! || Don't trust! I would not trust! Big man, night time, beard! But I bring chacha. Homemade. Make you blind, make you warm!
+x: Güvenmek sıcaktır. Biz... biz sıcağı severiz. || Trust is warm. We... we like warmth.
+yes: Kardeşim! Öpeyim! Öpmeyeyim? Tamam, öpmem! Gaumarcos! || My brother! I kiss you! I not kiss? Okay, I not kiss! Gaumarjos!
+no: Şeni... Neyse. Annen iyi kadındır, sen kötüsün. || Sheni... Never mind. Your mother is good woman, you are bad.
+nox: Kapıyı kapatmanın bir faydası yok. Menteşeyi biliyorum. || There's no use closing the door. I know the hinge.
+d: Bu soba var ya, bu soba! Bizim köy sobası gibi. Bak, ağlıyorum. Kocaman adam, ağlıyorum. || This stove, this stove! Like my village stove. Look, I cry. Big man, I cry.
+d: Karım Nino diyor: "Giorgi, kışın çıkma." Dinledim mi? Yok. Eşek kim? Ben eşek. || My wife Nino say: "Giorgi, not go in winter." Did I listen? No. Who is donkey? I am donkey.
+d: Gece tuz verdim herkese çaktırmadan. Bir kişi yemedi. Söylemem kim, belki tansiyon var. || At night I give salt to everybody, secret. One person not eat. I not say who, maybe has blood pressure.
+dx: Tuzu kaldırın sofradan. Hoşuma gitmedi. || Take the salt off the table. I didn't care for it.
+dx: Dilini öğreniyorum. Hangi dil mi? Ağzındaki. || I'm learning your tongue. Which tongue? The one in your mouth.
+acc: Kardeş! Kardeş! Tuz getir! Kilo getir! Hepsini yerim! || Brother! Brother! Bring salt! Bring a kilo! I eat all!
+accx: Batum'da deniz vardı. Bu adam denizde ölmek isterdi. || There was a sea in Batumi. This man would have liked to die in the sea.
+
+@onur|Er Onur|Private Onur|Asker kaçağı|Deserter|m2
+in: Abi... Asker değilim artık. Yani askerim ama... kaçtım. Beni ihbar edeceksen baştan söyle, başka yere gideyim. || Mate... I'm not a soldier any more. I mean I am, but... I ran. If you're going to report me say so now and I'll go somewhere else.
+q: Neden kaçtın? || Why did you run?
+a: Emir geldi: "Köyden çıkan herkesi vurun." Herkesi, abi. Karşımda bir teyze vardı, poşetinde ekmek vardı. Teyzeye mi sıkayım amına koyayım? || The order came: "Shoot everyone who leaves the village." Everyone, mate. There was an old lady in front of me with bread in her bag. Was I supposed to fucking shoot her?
+x: Emir vardı. Emir bitti. Şimdi başka bir emir var. Kapıdan gir, bekle, gece olsun. || There was an order. The order ended. Now there's another order. Enter the door, wait, let it be night.
+q: Silahın var mı? || Are you armed?
+a: Attım. Şarjörü ayrı, silahı ayrı yere. Yanımda bir tek iki fişek kaldı, cebimde unutmuşum. Al senin olsun. || Threw it away. The magazine one place, the rifle another. I've only got two rounds left that I forgot in my pocket. You can have them.
+x: Silaha gerek yok. Eller yeter. || No need for a gun. Hands are enough.
+q: Kaç yaşındasın? || How old are you?
+a: Yirmi. Yirmi bir olacağım cuma günü. Bugün günlerden ne? ... Hassiktir, geçmiş. || Twenty. Twenty-one on Friday. What day is it today? ... Oh shit, it's gone.
+x: Künyede yazıyor. Bekle, bakayım. Yirmi. || It says on the dog tag. Wait, let me check. Twenty.
+yes: Sağ ol abi. Nöbet tutarım. Onu bilirim bir tek. || Thanks, mate. I'll keep watch. It's the one thing I know.
+no: Emredersin... Yani, tamam abi. Tamam. || Yes, sir... I mean, okay mate. Okay.
+nox: Geri çekiliyorum. Yeniden düzenleniyoruz. || Falling back. We are regrouping.
+d: Annem her gün arardı, "oğlum üşüme" derdi. Ben de "anne ya" derdim. Şimdi üşüyorum anne ya. || Mum used to call every day, "don't catch cold, son". And I'd go "muuum". Now I'm cold, Mum.
+d: Gece nöbet tuttum. Bir şey oldu ama anlatamam. Biri yatağında ters yatıyordu. Boynu değil, yüzü tersti. || I kept watch last night. Something happened but I can't explain. Someone was lying backwards in bed. Not the neck. The face was backwards.
+d: Teyze yaşıyor mudur sence? Ekmekli teyze. || You think the old lady's alive? The one with the bread.
+dx: Nöbetteyim. Kimse çıkamaz. || I am on watch. Nobody can leave.
+dx: Bu çocuğun annesi hâlâ arıyor. Telefon cebimde çalıyor. Açmıyorum. || This boy's mother is still calling. The phone rings in my pocket. I don't answer.
+acc: Abi yapma, abi yirmi yaşındayım, abi ne olur, abi! || Don't, mate, I'm twenty, mate, please, please!
+accx: Nişan al. Biraz sağa. Evet. Bana da böyle yaptılar. || Take aim. A bit to the right. Yes. That's how they did it to me too.
+
+@gulsum|Gülsüm|Gülsüm|Okul aşçısı|School cook|f1
+in: Açın da şu tencereyi içeri koyayım, kolum koptu! Kuru fasulye bu, buz gibi oldu ama ısıtırız. || Open up so I can put this pot down, my arm's falling off! It's bean stew, gone stone cold but we'll heat it.
+q: Tipide tencereyle mi geziyorsun? || You're wandering a blizzard with a pot?
+a: Ne yapayım, çocuklara pişirmiştim. Yatılı okul. Servis gelmedi... Çocukları jandarma aldı çok şükür. Fasulye bana kaldı. Yemek atılmaz! || What was I to do, I'd cooked it for the children. The boarding school. The bus never came... The gendarmes took the children, thank God. I was left with the beans. You don't throw food away!
+x: Tencere boş aslında. Dolduracağız. Hep birlikte dolduracağız. || The pot's empty, actually. We'll fill it. We'll fill it all together.
+q: Fasulyenin tarifi ne? || What's the recipe for the beans?
+a: Sorulur mu? Akşamdan ıslatacaksın, soğanı pembeleşene kadar, salçayı kokusu çıkana kadar... Ay sen beni sınıyorsun! Eşek herif, aferin! || You have to ask? Soak them overnight, onions till they're pink, tomato paste till you can smell it... Oh, you're testing me! You cheeky ass, well done!
+x: Fasulye alınır. Suya konur. Yumuşayınca çıkarılır. Deri gibi. || You take beans. You put them in water. When they soften you take them out. Like skin.
+q: Kaç kişiyi doyurursun? || How many can you feed?
+a: Yüz kırk çocuk doyurdum ben her gün, seni mi doyuramayacağım? Bu memlekette açlık yok, beceriksizlik var! || I fed a hundred and forty children every day, you think I can't feed you? There's no hunger in this country, only incompetence!
+x: Ben yemem. Siz yersiniz. Ben sonra. || I don't eat. You eat. I eat later.
+yes: Hah şöyle! Mutfağı göster, kimse ayağımın altında dolaşmasın! || That's more like it! Show me the kitchen, and nobody get under my feet!
+no: Zıkkım ye o zaman! Aç kal e mi! || Then eat shit! I hope you starve!
+nox: Acıkınca çağırırsınız. || You will call me when you're hungry.
+d: Şu dolabın haline bak! Bir haftada adam olurdunuz benim elimde. || Look at the state of this cupboard! I'd have made decent people of you in a week.
+d: Her gece yüz kırk tabak sayıyorum uyumak için. Hepsi boş dönüyor, hepsini yemişler. Öyle uyuyorum. || Every night I count a hundred and forty plates to fall asleep. They all come back empty, they've eaten everything. That's how I sleep.
+d: Tuzsuz yiyen birini gördüm bu evde. Benim yemeğimi tuzsuz! Ya hastadır ya şerefsiz. || I saw somebody in this house eating without salt. My food, without salt! Either ill or a scoundrel.
+dx: Hepiniz çok zayıfsınız. Biraz bekleyelim. || You're all so thin. Let's wait a while.
+dx: Bıçaklar kör. Sorun değil. || The knives are blunt. It doesn't matter.
+acc: Bana bak bana! Yüz kırk çocuğun aşçısına silah çekilir mi ulan! Terbiyesiz! || Look at me, you! You point a gun at the cook of a hundred and forty children?! Shame on you!
+accx: Etin dinlenmesi lazım. Bu dinlenmiş et. || Meat needs to rest. This meat is well rested.
+
+@selim|Selim Akın|Selim Akın|Geçit Radyosu spikeri|Voice of Pass Radio|m0
+in: Tanıdın mı sesimi? Geçit Radyosu. "Kapınızı kilitli, sobanızı yanık tutun." O benim. Selim. || Recognise my voice? Pass Radio. "Keep your doors locked and your stoves lit." That's me. Selim.
+q: Ama radyo hâlâ yayında... || But the radio's still on air...
+a: Biliyorum. Yolda ben de dinledim. Kendi sesimi. Üç gün önce kapattım istasyonu ben. Düğmeye kendi elimle bastım. O konuşan kim lan o zaman? || I know. I listened to it on the way too. To my own voice. I shut the station down three days ago. I pressed the button myself. So who the hell is that talking?
+x: Orada da benim. Burada da benim. Ses kolay çoğalıyor. || That is me there. This is me here. A voice multiplies easily.
+q: Yayında söylediklerin doğru muydu? || Was what you said on air true?
+a: Çoğu. Bir kısmını önüme koydular. "Paniği önleyin" dediler. Son bülteni okumadım ama. O kâğıtta sizin eviniz yazıyordu. || Most of it. Some of it they put in front of me. "Prevent panic," they said. But I didn't read the last bulletin. Your house was written on that sheet.
+x: Doğru olan, son söylenendir. Ben hep son söylenenim. || What is true is whatever is said last. I am always what is said last.
+q: Neden buraya geldin? || Why did you come here?
+a: Çünkü telefon defterinde ışığı yanan bir tek siz vardınız. Bir de... bir kere istek parçası istemiştiniz. Kardeşiniz için. || Because you were the only light still on in the phone book. And... you once asked for a song request. For your brother.
+x: Buradan yayın daha iyi çeker. Herkes duyar. Herkes gelir. || The signal's better from here. Everyone will hear. Everyone will come.
+yes: Teşekkürler. Radyoyu açık bırakın. Kendimi dinlemek istiyorum. || Thank you. Leave the radio on. I want to listen to myself.
+no: Yayın burada sona eriyor. ... Hay sizin ben... || Our broadcast ends here. ... Oh, screw you...
+nox: Beni kapatamazsın. Bir düğmem yok. || You can't switch me off. I have no button.
+d: On dört yıl boş odaya konuştum. Meğer dinleyen varmış. Keşke daha düzgün konuşsaymışım. || Fourteen years talking to an empty room. Turns out someone was listening. I wish I'd spoken better.
+d: O ses benim yapmadığım bir hatayı yapıyor: nefes almıyor. Dinle bak, cümle arasında hiç nefes yok. || That voice makes a mistake I never made: it doesn't breathe. Listen, there's no breath between the sentences.
+d: Konvoy gerçek. Onu ben de teyit ettim. Onuncu günün sabahı. Oraya kadar dayanın. || The convoy is real. I confirmed that myself. The morning of the tenth day. Hold on until then.
+dx: Sesimi beğendin mi? Seninkiyle değişelim. || Do you like my voice? Let's swap it for yours.
+dx: Sayın dinleyiciler. Sayın dinleyiciler. Sayın. || Dear listeners. Dear listeners. Dear.
+acc: Dur! Bir kelime! Mikrofonsuz tek kelime bırak bana! Dur! || Stop! One word! Leave me one word without a microphone! Stop!
+accx: Yayınımız devam edecek. || Our broadcast will continue.
+
+@perihan|Perihan Hanım|Madame Perihan|Otel sahibi|Hotel owner|e0
+in: Hah, nihayet! Dört dakikadır çalıyorum. Personeliniz yok mu sizin? Perihan Soylu. Karabel Palas benimdir. || Ah, at last! I've been knocking for four minutes. Have you no staff? Perihan Soylu. The Karabel Palace is mine.
+q: Oteldekilere ne oldu? || What happened to the people at the hotel?
+a: Müşteriler gitti, personel kaçtı. Kapıları... kapıları ben kilitledim. Bulaşmasın diye. Altmış oda. Bana öyle bakmayın! Siz de aynı boku yiyorsunuz burada! || The guests left, the staff ran. The doors... I locked the doors. So it wouldn't spread. Sixty rooms. Don't look at me like that! You're doing the same shit right here!
+x: Otel dolu. Bütün odalar dolu. Kimse çıkış yapmıyor. || The hotel is full. All rooms are full. Nobody ever checks out.
+q: Burası otel değil. || This isn't a hotel.
+a: Kokusundan belli. Para vereyim. Yok mu? Peki, konserve? Kürkümün cebinde ikisi de var. İki kutu havyar, aç karnına iğrenç bir şey. || One can tell by the smell. I'll pay. No? Tinned food, then? I have both in my fur. Two tins of caviar, a revolting thing on an empty stomach.
+x: Her yer oteldir. Vücut da oteldir. Kısa süreli kalırız. || Everywhere is a hotel. A body is a hotel too. We stay for a short while.
+q: Kaç yaşındasınız? || How old are you?
+a: Terbiyesiz herif! ... Altmış dokuz. Birine söylersen seni gebertirim. || Insolent man! ... Sixty-nine. Tell anyone and I'll kill you.
+x: Hangisi? Elleri altmış dokuz. Dişler daha yeni. || Which part? The hands are sixty-nine. The teeth are newer.
+yes: Bavulumu alın. Yok mu bavul? Doğru, yok. Yolda bıraktım. Peki... teşekkür ederim. Tamam mı, dedim işte. || Take my suitcase. There's no suitcase? Right, there isn't. I left it on the way. Well... thank you. There, I said it.
+no: Benim kim olduğumu biliyor musun sen? ... Kimseyim artık, değil mi? Kimse. || Do you know who I am? ... I'm no one now, aren't I? No one.
+nox: Rezervasyonum vardı. Geç giriş yaparım. || I had a reservation. I shall check in late.
+d: Bu çayı kim yaptı? Bu çay değil, bulaşık suyu. ... Bir bardak daha alayım. || Who made this tea? This isn't tea, it's dishwater. ... I'll have another glass.
+d: Altmış oda, dedim ya. Kırk ikisinde ışık yanıyordu. Bunu da kimseye söylemezsin. || Sixty rooms, I told you. The lights were on in forty-two of them. You won't tell anyone that either.
+d: Hayatımda ilk defa bir battaniyeyi paylaştım. Ayakları kokuyordu. Uyudum ama. || I shared a blanket for the first time in my life. The feet stank. But I slept.
+dx: Oda servisi istemiyorum. Kendim alırım. || I don't want room service. I'll help myself.
+dx: Kürk hayvandan alınır, deri insandan. Aynı terzilik. || Fur is taken from an animal, skin from a human. The same tailoring.
+acc: İndir o iğrenç şeyi! Bana bak! Ben de... ben de ölmek istemiyorum be! || Lower that disgusting thing! Look at me! I don't... I don't want to die either, damn it!
+accx: Çıkış işlemi mi? Anahtarı içimde bırakıyorum. || Checking out? I'm leaving the key inside.
+
+@halil2|Halil Usta|Halil Usta|Eski komşu|Old neighbour|o0|model=halil
+in: Benim. Halil. Aşağı mahalleden. Kurtlar seni yemedi demek, inatçı herif. || It's me. Halil. From the lower village. So the wolves didn't eat you, you stubborn bastard.
+in: Hanımı buldum. İçerisi sıcak mı? || I found my wife. Is it warm inside?
+q: Hanımın nerede? || Where's your wife?
+x: Hemen arkamda. Görmüyor musun? Çok sessizdir. Sarıldık. Artık ayrılmıyoruz. || Right behind me. Don't you see her? She's very quiet. We embraced. We don't come apart now.
+q: Bana ne vermiştin? || What did you give me?
+x: Üç fişek ve bir tüfek. Hata etmişim. Geri alayım. || Three rounds and a rifle. That was a mistake. Let me have it back.
+q: "Kapıyı açma" demiştin. || You told me not to open the door.
+x: Onu Halil dedi. || That was Halil who said that.
+yes: Aferin oğlum. Aferin. Kapını hep iyi insana aç. || Good lad. Good lad. Always open your door to good people.
+no: Halil seni severdi. Kafasının içinde yazıyor. || Halil was fond of you. It's written inside his head.
+nox: Halil seni severdi. Kafasının içinde yazıyor. || Halil was fond of you. It's written inside his head.
+dx: Tüfek duvarda iyi duruyor. Orada kalsın. || The rifle looks good on the wall. Let it stay there.
+accx: Kendi tüfeğimle ha? Halil buna gülerdi. Ha. Ha. || With my own rifle, eh? Halil would have laughed at that. Ha. Ha.
+
+@mahir|Mahir|Mahir|Elektrikçi|Electrician|m1
+in: Elektrik İdaresi! Şaka şaka. İdare kalmadı. Mahir ben. Direkleri kontrol ede ede geldim, sizde hâlâ ışık var. Nasıl var lan? || Electricity Board! Kidding. There's no board left. I'm Mahir. I came checking the poles one by one and you've still got light. How the hell?
+q: Jeneratör var. || There's a generator.
+a: Sesinden belli, bujisi pislenmiş, iki güne çöker. Al beni içeri, yarım saatte adam ederim onu. Karşılığında çorap isterim. Kuru çorap. || I can tell from the sound, the plug's fouled, it'll die in two days. Let me in and I'll sort it in half an hour. I want socks for it. Dry socks.
+x: Işık rahatsız ediyor. Onu kapatabilirim. Karanlıkta herkes daha rahat. || The light is bothersome. I can turn it off. Everyone's more comfortable in the dark.
+q: Hatlarda ne oldu? || What happened to the lines?
+a: Teller sağlam. Akım da var aslında. Ama şehirden değil, dağdan geliyor. Bir şey ters yöne elektrik basıyor. On dokuz yıllık elektrikçiyim, böyle sikko iş görmedim. || The wires are fine. There's even current. But it's not from the city, it's from the mountain. Something's pushing power the wrong way. Nineteen years an electrician, never seen such a fucked-up job.
+x: Teller şarkı söylüyor. Duymuyor musun? İsimleri söylüyor. || The wires are singing. Can't you hear? They're singing names.
+q: Seni çarpmadı mı? || Didn't you get a shock?
+a: Üç kere çarptı. Biri düğünümdeydi, onu saymıyorum. Parmak uçlarım o yüzden yanık, bak, kahverengi. || Three times. One of them was at my wedding, I don't count that. That's why my fingertips are burnt, look, brown.
+x: Çarptı. Hiçbir şey olmadı. Bir şey mi olmalıydı? || I did. Nothing happened. Should something have happened?
+yes: Helal be! Göster şu hastayı. Jeneratörü yani. || Attaboy! Show me the patient. The generator, I mean.
+no: Eh, karanlıkta görüşürüz o zaman, godoş. || Well then, see you in the dark, you pimp.
+nox: Işıkların sönecek. O zaman konuşuruz. || Your lights will go out. We'll talk then.
+d: Jeneratörü temizledim. Az yakar artık. Çorap için sağ ol, sağ teki delik ama olsun. || I cleaned the generator. It'll burn less now. Thanks for the socks, the right one's got a hole but never mind.
+d: Kablo yalan söylemez. İnsan söyler. O yüzden kabloyla anlaşıyorum. || A cable doesn't lie. People do. That's why I get along with cables.
+d: Dün gece voltaj bir saniye düştü. Tam o sırada biri koridordaydı. Tesadüf mü? Hassiktir oradan. || Last night the voltage dropped for a second. Somebody was in the corridor just then. Coincidence? My ass.
+dx: Ampuller beni görünce kısılıyor. Utanıyorlar. || The bulbs dim when they see me. They're shy.
+dx: Kaç volt eder bir insan? Az. Çok az. || How many volts is a person worth? Few. Very few.
+acc: Oğlum topraklama yapmadan silah doğrultma, hehe... şaka... şaka lan, indir, lan indir! || Son, never point a gun without earthing it, heh... joke... it's a joke, man, put it down, put it down!
+accx: Devre tamamlandı. || Circuit complete.
+
+@yunus|Yunus|Yunus|Konuşmuyor|He does not speak|m2
+in: (Genç adam konuşmuyor. Titreyen elleriyle göğsünden bir defter çıkarıp deliğe tutuyor: "KONUŞAMIYORUM. ADIM YUNUS.") || (The young man doesn't speak. With trembling hands he pulls a notebook from his chest and holds it to the hole: "I CAN'T TALK. MY NAME IS YUNUS.")
+q: Nereden geldin? || Where did you come from?
+a: (Yazıyor: "SANATORYUM. HERKES ÖLDÜ. DOKTOR ÖLMEDİ. DOKTOR KÖTÜ.") || (He writes: "SANATORIUM. EVERYONE DIED. DOCTOR DIDN'T DIE. DOCTOR BAD.")
+x: (Yazıyor. Kalem kâğıda hiç değmiyor ama yazı orada: "İÇERİDEN.") || (He writes. The pen never touches the paper, yet the word is there: "FROM INSIDE.")
+q: Neden konuşamıyorsun? || Why can't you talk?
+a: (Boğazındaki eski ameliyat izini gösteriyor. Sonra yazıyor: "DOĞUŞTAN SAYILIR. BOŞ VER. ÜŞÜYORUM LAN.") || (He points to an old surgical scar on his throat. Then writes: "SINCE BIRTH, MORE OR LESS. FORGET IT. I'M FREEZING, MAN.")
+x: (Ağzını açıyor. İçeriden rüzgâr sesi geliyor. Kapatıyor. Gülümsüyor.) || (He opens his mouth. The sound of wind comes out. He closes it. He smiles.)
+q: Bana kendin hakkında bir şey yaz. || Write me something about yourself.
+a: (Uzun uzun yazıyor: "SATRANÇTA İYİYİM. SÜTLAÇ SEVERİM. ÖLMEK İSTEMİYORUM." Son satırın altını iki kere çiziyor.) || (He writes for a long time: "I'M GOOD AT CHESS. I LIKE RICE PUDDING. I DON'T WANT TO DIE." He underlines the last line twice.)
+x: (Sayfayı çeviriyor. Bütün sayfalarda aynı cümle var: "ADIM YUNUS. ADIM YUNUS. ADIM YUNUS.") || (He turns the page. The same sentence is on every page: "MY NAME IS YUNUS. MY NAME IS YUNUS. MY NAME IS YUNUS.")
+yes: (Elini kalbine koyuyor. Gözleri doluyor.) || (He puts his hand on his heart. His eyes fill.)
+no: (Defteri kapının altından itiyor. Son sayfada: "OLSUN.") || (He pushes the notebook under the door. On the last page: "NEVER MIND.")
+nox: (Kıpırdamıyor. Sabaha kadar orada duracak gibi.) || (He doesn't move. As if he'll stand there till morning.)
+d: (Yazmış: "SOBANIN YANINDAKİ GÜLDÜĞÜNDE GÖZLERİ GÜLMÜYOR. BELKİ SADECE MUTSUZDUR.") || (He's written: "WHEN THE ONE BY THE STOVE LAUGHS, THE EYES DON'T. MAYBE JUST UNHAPPY.")
+d: (Ekmek içinden satranç taşı yapmış. Şahı sana uzatıyor.) || (He has made chess pieces out of bread. He offers you the king.)
+d: (Yazmış: "SESSİZ OLUNCA İNSANLAR YANINDA HER ŞEYİ KONUŞUYOR. BU EVDE BİRİ KENDİ KENDİNE SAYI SAYIYOR.") || (He's written: "WHEN YOU'RE SILENT PEOPLE SAY ANYTHING NEAR YOU. SOMEONE IN THIS HOUSE COUNTS TO THEMSELVES.")
+dx: (Defter boş. Bütün sayfalar yırtılmış. Ağzı çiğniyor.) || (The notebook is empty. All the pages are torn out. His mouth is chewing.)
+dx: (Yazmış: "SENİN ADIN DA YUNUS OLABİLİR.") || (He's written: "YOUR NAME COULD BE YUNUS TOO.")
+acc: (Dizlerinin üstüne çöküyor. Defteri kaldırıyor: "SÜTLAÇ". Ağlıyor.) || (He falls to his knees. He holds up the notebook: "RICE PUDDING". He is crying.)
+accx: (Defteri kaldırıyor. Çoktan yazılmış: "ATEŞ ETTİN.") || (He holds up the notebook. It's already written: "YOU FIRED.")
+
+@cemil|Cemil|Cemil|"Eğreti avcısı"|"Eğreti hunter"|m1
+in: Aç! Çabuk! Dört tanesini devirdim bugün, dört! Baltam kırıldı ama ellerim duruyor! || Open! Quick! I took down four of them today, four! My axe broke but I've still got my hands!
+q: Eğreti olduklarını nasıl anladın? || How did you know they were Eğreti?
+a: Bakışlarından! Bağırıyorlardı "yapma" diye! İnsan bağırır mı öyle? Bağırmaz! Eğreti onlar, hepsi Eğreti! || From the way they looked! They were screaming "don't"! Does a human scream like that? No! They're Eğreti, all of them, Eğreti!
+q: Üstündeki kan kimin? || Whose blood is that on you?
+a: Kan mı? Kar suyu o. Kırmızı kar suyu. Onların içinden kar çıkar, bilmiyor musun? Bazen kırmızı çıkıyor. Hile yapıyorlar! || Blood? That's snowmelt. Red snowmelt. Snow comes out of them, don't you know? Sometimes it comes out red. They cheat!
+q: İçeride kimseye dokunmayacaksın. || You won't touch anyone inside.
+a: Tabii, tabii. İnsanlara dokunmam. Kaç kişi var? Hepsine şöyle bir bakarım, tamam. || Sure, sure. I don't touch humans. How many are there? I'll just take a little look at them all, okay.
+yes: Akıllı adamsın! Sen uyu. Bu gece ben bakarım. || You're a smart man! You sleep. I'll take care of things tonight.
+no: Sen de onlardansın! Biliyordum lan! Kapının arkasından bile kokuyorsun! || You're one of them! I knew it! I can smell you even through the door!
+d: Şşt. Biri kesin Eğreti. İkisi de olabilir. Hepsi de olabilir. Sen? || Psst. One's an Eğreti for sure. Could be two. Could be all of them. You?
+acc: Yanlış adama tutuyorsun! Ben temizim! Ben temizleyenim ulan! || You're pointing at the wrong man! I'm clean! I'm the one who cleans, dammit!
+
+@yusuf|Yusuf|Yusuf|Kardeşin|Your brother|m0
+in: ... Ağabey. || ... Brother.
+in: Benim. Yusuf. Kapı hâlâ aynı kapı. Çentikler duruyor, boyumuzu ölçtüğümüz. || It's me. Yusuf. It's still the same door. The notches are there, where we measured how tall we were.
+q: Sen öldün. On bir yıl önce. || You died. Eleven years ago.
+a: Öldüm mü? Ben sadece kapının açılmasını bekliyordum. Uzun sürdü. || Did I die? I was only waiting for the door to open. It took a long time.
+q: O gece seni duydum, Yusuf. Kapıyı duydum. || I heard you that night, Yusuf. I heard the knocking.
+a: Biliyorum. Ayak sesini duydum içeride. Kapının arkasında durdun. Rüzgâr sandın. ... Rüzgâr sanmadın. || I know. I heard your footsteps inside. You stood behind the door. You thought it was the wind. ... You didn't think it was the wind.
+q: Ne istiyorsun benden? || What do you want from me?
+a: Hiç. Bir kere aç, yeter. İstersen içeri gireyim, istersen sen çık. Dışarısı o kadar kötü değil, alışıyorsun. || Nothing. Just open it once. I can come in, or you can come out. It isn't so bad outside, you get used to it.
+yes: Kapı ne hafifmiş meğer. On bir yıl ağır sandım. || So the door was this light all along. For eleven years I thought it was heavy.
+no: Olsun, ağabey. ... Bu sefer en azından söyledin. || It's all right, brother. ... This time at least you said it.
