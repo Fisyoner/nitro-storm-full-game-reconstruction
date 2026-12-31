@@ -42,7 +42,7 @@ export const PROPS = {
   guardpost: [...desk(2.5, 5, 180, [['classic_laptop', 0, 0], ['clipboard', 0.7, 0.1, 15]]), ['modern_arm_chair_01', 2.5, 6.4, 180], ['worn_metal_rack', 5.3, 2, -90], ['worn_metal_rack', 5.3, 3.2, -90], ['drawer_cabinet', 0.4, 2.4, 90]],
   c1: [['hand_truck', 3.4, 9.5, -90], ['cardboard_box_01', 3.6, 10.4, 10], ['utility_box_02', 3.7, 19, -90], ['korean_fire_extinguisher_01', 0.35, 13, 90], ['old_military_crate', 0.6, 28.4, 90], ['power_box_01', 0.1, 5.5, 90, 1.4, 1, 1]],
   obs1: [...desk(5.3, 1.2, -90, [['classic_laptop', 0, 0], ['vintage_spacecraft_instrument', 0.7, -0.1]]), ['SchoolChair_01', 4.1, 1.2, 90], ['worn_metal_rack', 0.4, 5.2, 90], ['drawer_cabinet', 2.4, 0.4, 0], ['wall_clock', 3, 5.88, 180, 2.4, 1, 1]],
-  ch1: [['old_military_crate', 4.5, 3, 25], ['old_military_crate', 7.5, 9, -10], ['barrel_03', 5, 8.2, 0], ['barrel_03', 5.7, 8.6, 40], ['utility_box_02', 9, 2.4, 90], ['industrial_storage_cart', 9.6, 7.2, 70], ['propane_tank', 3, 10.8, 0]],
+  ch1: [['old_military_crate', 4.5, 3, 25], ['old_military_crate', 7.5, 9, -10], ['barrel_03', 5, 8.2, 0], ['barrel_03', 5.7, 8.6, 40], ['utility_box_02', 9, 2.4, 90], ['industrial_storage_cart', 9.6, 7.2, 70], ['propane_tank', 3, 10.8, 0], ['barrel_03', 12.4, 6, 15]],
   gallery: [['industrial_storage_cart', 5, 3, 90], ['old_military_crate', 8, 8, 0], ['utility_box_02', 11, 2.2, 0], ['steel_frame_shelves_03', 13, 8.5, 90], ['barrel_03', 6.2, 9.6, 0], ['barrel_03', 16, 5, 0], ['old_military_compressor', 17, 13.6, 0], ['steel_frame_shelves_03', 9.6, 4.6, 0], ['old_military_crate', 15, 3, 80]],
   ch3: [['vintage_spacecraft_instrument', 9.6, 1.6, -90, 1.1], ['utility_box_01', 9.6, 1.6, -90], ['utility_box_01', 0.4, 7.2, 90]],
   obs3: [...desk(1.4, 1.2, 0, [['classic_laptop', 0, 0], ['vintage_spacecraft_instrument', -0.7, -0.1]]), ['modern_arm_chair_01', 1.4, 2.4, 180], ['drawer_cabinet', 7.5, 3, -90], ['steel_frame_shelves_03', 5, 7.5, 180]],
@@ -68,7 +68,7 @@ export const PROPS = {
 };
 // Interactables. type: hold | item | doc | tape | use | throwable | vent. hold = must be held down.
 const I = [
-  ['lampLever', 'hold', 'obs1', 5.3, 1.2, 1.0], ['coreA', 'item', 'ch1', 12.4, 6, 1.0], ['tray', 'use', 'obs1', 2.4, 0.7, 1.2],
+  ['lampLever', 'hold', 'obs1', 5.3, 1.2, 1.0], ['coreA', 'item', 'ch1', 12.4, 6, 0.93], ['tray', 'use', 'obs1', 2.4, 0.7, 1.2],
   ['decoy', 'use', 'c1', 3.8, 14.2, 1.3], ['fork1', 'item', 'gallery', 9.6, 4.9, 1.0], ['fork2', 'item', 'gallery', 18, 2, 0.9], ['fork3', 'item', 'gallery', 13.3, 9.2, 1.0], ['analyzer', 'use', 'lab', 8, 3.3, 1.1],
   ['seat', 'use', 'ch3', 5, 4, 0.8], ['release', 'hold', 'ch3', 9.5, 1.6, 1.2], ['refuse', 'use', 'ch3', 0.3, 5.6, 1.4],
   ['breakerA', 'hold', 'gen', 1.4, 4.2, 1.2], ['breakerB', 'hold', 'gen', 11, 0.7, 1.2], ['cardL2', 'item', 'medbay', 4.4, 2, 0.75],

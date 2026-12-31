@@ -1,7 +1,7 @@
 // Host-authoritative game simulation. Runs in the browser (solo / host) and in Node (tests).
 import { Nav } from './nav.js';
 import { ROOMS, DOORS, DOOR, ITEMS, ITEM, DARK, EVIDENCE, CAMS, PATROLS, roomAt } from './layout.js';
-import { L, GLYPH } from './text.js';
+import { L, GLYPH } from './text.js'; import { VOICE } from './voice-dur.js'; import { LINES, LEAD } from './scenes.js';
 const hyp = Math.hypot, dist = (a, b) => hyp(a.x - b.x, a.z - b.z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), angd = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 export const STEPS = ['wake', 'out', 'exp1', 'exp1b', 'explore', 'gallery', 'analyze', 'chair', 'chair2', 'chair3', 'breach', 'power', 'security', 'rebel', 'admin', 'vorn', 'final', 'fcollapse', 'fdirector', 'ftogether', 'alone', 'end'];
 export const CHAPTER = { wake: 0, out: 0, exp1: 0, exp1b: 0, explore: 1, gallery: 1, analyze: 1, chair: 1, chair2: 1, chair3: 1, breach: 2, power: 2, security: 3, rebel: 3, admin: 4, vorn: 4, final: 5, fcollapse: 5, fdirector: 5, ftogether: 5 };
@@ -19,6 +19,8 @@ export function stepPlayer(nav, p, inp, dt) {
   p.vx = (p.vx || 0) + (vx * k - (p.vx || 0)) * Math.min(1, dt * 11); p.vz = (p.vz || 0) + (vz * k - (p.vz || 0)) * Math.min(1, dt * 11);
   const ox = p.x, oz = p.z; nav.move(p, p.vx * dt, p.vz * dt); p.spd = hyp(p.x - ox, p.z - oz) / Math.max(dt, 1e-4); p.mv = p.spd > 0.25 ? (p.run ? 3 : p.crouch ? 1 : 2) : 0;
 }
+// a line lasts as long as its recording, or as long as its subtitle needs to be read
+export const lineTime = (k, gap = 0.35) => Math.max((VOICE[k] ?? 0) + gap, 0.9 + L[k][2].length / 21, k === 'glyphs' ? 6.5 : 0);
 const newPlayer = (x, z) => ({ x, z, yaw: Math.PI, pitch: 0, hp: 100, stam: 1, bat: 1, light: false, crouch: false, run: false, mv: 0, spd: 0, downed: 0, dead: false, warm: 0, cold: 0, hold: null, seated: false, act: '', actT: 0, lonely: 0 });
 export class Sim {
   constructor({ coop = false, save = null, seed = Date.now() } = {}) {
@@ -33,23 +35,27 @@ export class Sim {
   rnd() { this.r = (this.r * 1664525 + 1013904223) >>> 0; return this.r / 4294967296; }
   emit(e, o = {}) { this.out.push({ e, ...o }); } snd(n, p, o = {}) { this.emit('snd', { n, x: p?.x, z: p?.z, ...o }); }
   touch() { this.S.v++; }
-  say(...keys) { for (const k of keys) this.talk.push(typeof k === 'string' ? { k } : k); } get talking() { return this.talk.length > 0 || this.talkT > 0; }
-  sayNow(k, o) { if (this.talk.some((t) => t.k === k)) return; this.talk.unshift({ k, ...o }); }
+  say(...keys) { for (const k of keys) this.talk.push(typeof k === 'string' ? { k } : k); } get talking() { return this.talk.length > 0 || this.talkT > 0; } get staged() { return !!this.S.cine || this.talk.some((t) => t.cine); }
+  // a cinematic: queued like speech; the world holds still until it ends or everyone skips it
+  cine(id, keys = LINES[id], now) { this.S.wait = 1; this.touch(); if (now) { this.talk = []; this.talkT = 0; } this.talk.push({ cine: id, lead: LEAD[id] }, ...keys.map((k) => (typeof k === 'string' ? { k, c: 1 } : k)), { fin: id }); }
+  cineEnd() { const i = this.talk.findIndex((t) => t.fin); for (const t of this.talk.splice(0, i + 1)) if (t.ev) this.emit(t.ev); this.talkT = 0; this.S.cine = null; this.S.wait = 0; this.touch(); this.emit('hush'); }
+  sayNow(k, o) { if (this.staged || this.talk.some((t) => t.k === k)) return; this.talk.unshift({ k, ...o }); }
   // ---------- saves ----------
   save() { return JSON.parse(JSON.stringify({ S: this.S, P: this.P.map((p) => ({ x: p.x, z: p.z, yaw: p.yaw, hp: Math.max(35, p.hp), bat: p.bat })), coop: this.coop })); }
-  load(d) { this.S = JSON.parse(JSON.stringify(d.S)); this.S.ending = null; this.S.vote = null; d.P.forEach((p, i) => Object.assign(this.P[i], p, { hp: Math.max(60, p.hp), downed: 0, dead: false })); if (this.S.step === 'chair3') this.S.step = 'chair2'; if (['fcollapse', 'fdirector', 'ftogether'].includes(this.S.step)) { this.S.step = 'final'; this.S.seal.lift = 1; this.S.open.lift = 0; } this.spawn(); this.sync(); if (this.S.step === 'wake') this.enter('wake'); if (this.S.step === 'final') this.say('fin1'); }
+  load(d) { this.S = JSON.parse(JSON.stringify(d.S)); this.S.ending = null; this.S.vote = null; this.S.cine = null; this.S.wait = 0; d.P.forEach((p, i) => Object.assign(this.P[i], p, { hp: Math.max(60, p.hp), downed: 0, dead: false })); if (this.S.step === 'chair3') this.S.step = 'chair2'; if (['fcollapse', 'fdirector', 'ftogether'].includes(this.S.step)) { this.S.step = 'final'; this.S.seal.lift = 1; this.S.open.lift = 0; } this.spawn(); this.sync(); if (this.S.step === 'wake') this.enter('wake'); if (this.S.step === 'final') this.say('fin1'); }
   checkpoint() { this.emit('save', { data: this.save() }); }
   sync() { DOORS.forEach((d, i) => { this.nav.open[i] = !!this.S.open[d.id]; }); }
   // ---------- world state ----------
   lit(room) { if (room === 'ch1') return this.S.lever || at(this.S.step) < at('exp1'); if (DARK.includes(room) || !room) return false; if (this.S.flags.failing && ['c1', 'c2', 'core', 'gallery'].includes(room)) return false; return this.S.main; }
-  setDoor(id, o, quiet) { if (!!this.S.open[id] === !!o) return; this.S.open[id] = o ? 1 : 0; this.sync(); if (!o) this.clearDoor(DOOR[id]); this.touch(); if (!quiet) { this.snd('door', DOOR[id]); this.noise(DOOR[id], 4); } }
+  setDoor(id, o, quiet) { if (!!this.S.open[id] === !!o) return; this.S.open[id] = o ? 1 : 0; this.sync(); if (!o) this.clearDoor(DOOR[id]); this.touch(); if (!quiet) { this.snd(['lift', 'ch1', 'ch3', 'core'].includes(id) ? 'door_heavy' : o ? 'door_open' : 'door_close', DOOR[id]); this.noise(DOOR[id], 4); } }
   // nobody may be left standing inside a closing door: step them to the side they were on
   clearDoor(d) { for (const q of [...this.P, ...this.E]) { const a = d.axis === 'x' ? q.x - d.x : q.z - d.z, b = d.axis === 'x' ? q.z - d.z : q.x - d.x; if (Math.abs(a) < 1 && Math.abs(b) < 0.75) { const t = (b < 0 ? -1 : 1) * 0.8; if (d.axis === 'x') q.z = d.z + t; else q.x = d.x + t; q.path = null; const i = this.P.indexOf(q); if (i >= 0) this.emit('tele', { i, x: q.x, z: q.z }); } } }
   unseal(id, open = true) { if (this.S.seal[id]) { this.S.seal[id] = 0; this.snd('unlock', DOOR[id]); this.touch(); } if (open) this.setDoor(id, 1); }
   seal(id) { this.setDoor(id, 0); this.S.seal[id] = 1; this.touch(); }
   canOpen(id) { const d = DOOR[id]; if (this.S.seal[id]) return 'sealed'; if (/^L\d/.test(d.lock) && !this.S.cards.includes(d.lock)) return d.lock; if ((d.lock === 'code' || d.lock === 'glyph') && !this.S.flags['door_' + id]) return d.lock; return ''; }
   gal(p) { const g = ROOMS.gallery; return p.x > g.x - 3 && p.x < g.x + g.w && p.z > g.z && p.z < g.z + g.d; }
-  noise(p, r, src) { for (const e of this.E) { if (e.k === 'skein' && dist(e, p) < r * 1.35 && e.st !== 'stun' && !(e.calm > 0 && !src) && (src || this.S.flags.failing || this.gal(p))) { e.tx = p.x; e.tz = p.z; e.st = 'hunt'; e.t = 6; if (dist(e, p) < 7) e.t = 8; this.snd('skein_alert', e); } if (e.k === 'guard' && src && dist(e, p) < r && e.st === 'patrol') { e.st = 'search'; e.tx = p.x; e.tz = p.z; e.t = 7; } } }
+  noise(p, r, src) { for (const e of this.E) { if (e.k === 'skein' && dist(e, p) < r * 1.35 && e.st !== 'stun' && !(e.calm > 0 && !src) && (src || this.S.flags.failing || this.gal(p))) { e.tx = p.x; e.tz = p.z; e.st = 'hunt'; e.t = 6; if (dist(e, p) < 7) e.t = 8; this.snd('skein_alert', e); } if (e.k === 'guard' && src && dist(e, p) < r && e.st === 'patrol') { e.st = 'search'; e.tx = p.x; e.tz = p.z; e.t = 7; this.bark(e, 'g_hear'); } } }
+  bark(e, k) { if ((this.bk || 0) > this.time) return; this.bk = this.time + 4; this.emit('bark', { k, x: e.x, z: e.z }); }
   alive() { return this.P.filter((p) => !p.dead && !p.downed); }
   ev() { return this.S.docs.filter((d) => EVIDENCE.includes(d)).length; }
   // ---------- story ----------
@@ -70,27 +76,29 @@ export class Sim {
     if (CHAPTER[step] !== undefined && (step === 'wake' || CHAPTER[step] !== prev)) this.emit('chapter', { n: CHAPTER[step] });
     const keepE = ['exp1b', 'analyze', 'chair2', 'chair3', 'power', 'fcollapse', 'final', 'vorn', 'ftogether', 'explore'].includes(step); if (!keepE) this.spawn();
     ({
-      wake: () => this.say('wake1', 'wake2', 'wake3', 'wake4'), out: () => { this.unseal('cellA'); this.unseal('cellB'); this.say('out1'); },
-      exp1: () => { this.setDoor('ch1', 0); this.say('exp1a', 'exp1b', 'exp1c'); }, exp1b: () => this.sayNow('got1'),
-      explore: () => { S.cards.push('L1'); this.say('exp1d', 'exp1e'); }, gallery: () => { this.unseal('gallery', false); this.say('sor1', 'sor2', 'sor3', 'gal1'); },
-      analyze: () => this.sayNow('gal3'), chair: () => { this.unseal('ch3', false); this.say('sor4', 'sor5'); }, chair2: () => { this.setDoor('ch3', 0); this.S.seal.ch3 = 1; this.say('ch1', 'ch2', 'ch3'); },
+      wake: () => this.cine('wake'), out: () => { this.unseal('cellA'); this.unseal('cellB'); this.say('out1'); },
+      exp1: () => { this.setDoor('ch1', 0); this.cine('exp1', undefined, true); this.say('exp1c'); }, exp1b: () => this.sayNow('got1'),
+      explore: () => { S.cards.push('L1'); this.say('exp1d', 'exp1e'); }, gallery: () => { this.unseal('gallery', false); this.cine('sorel', undefined, true); this.say('gal1'); },
+      analyze: () => this.sayNow('gal3'), chair: () => { this.unseal('ch3', false); this.say('sor4', 'sor5'); }, chair2: () => { this.setDoor('ch3', 0); this.S.seal.ch3 = 1; this.cine('chair'); },
       chair3: () => { S.timer = S.timerMax = 30; this.say('sit1', S.seated === 1 ? 'sitK' : 'sitD'); },
-      breach: () => { S.main = false; S.seated = undefined; this.P.forEach((p) => { p.seated = false; }); f.breach = 1; this.emit('breach'); this.unseal('ch3'); this.unseal('c2'); this.unseal('ch1'); this.unseal('obs3', false); this.say('br1', 'br2', 'br3'); },
-      power: () => { S.main = true; this.emit('poweron'); this.say('pow1', 'pow2', 'pow3'); }, security: () => this.say('sec1'), rebel: () => this.say('reb1'),
-      admin: () => this.say('adm1', 'adm2'), vorn: () => this.say('v1', 'v2', 'v3', 'v4', 'v5'), final: () => { this.say('fin1', 'fin2'); },
+      breach: () => { S.main = false; S.seated = undefined; this.P.forEach((p) => { p.seated = false; }); f.breach = 1; this.unseal('ch3'); this.unseal('c2'); this.unseal('ch1'); this.unseal('obs3', false); this.cine('breach', [...(f.refused ? ['ref1', 'ref2'] : []), { ev: 'breach' }, 'br1', 'br2'], true); this.say('br3'); },
+      power: () => { S.main = true; this.emit('poweron'); this.cine('power', undefined, true); }, security: () => this.say('sec1'), rebel: () => this.say('reb1'),
+      admin: () => this.say('adm1', 'adm2'), vorn: () => this.cine('vorn', undefined, true), final: () => { this.cine('final'); this.say('fin2'); },
       fcollapse: () => { f.failing = 1; S.timer = S.timerMax = 55; this.say('fc1', 'fc2'); this.setDoor('gallery', 1); const t = this.ent('tenant'), c = this.ent('colleague'), k = this.ent('skein'); if (t) { t.x = 33; t.z = 64; } if (c) { c.x = 24; c.z = 37; } if (k) { k.x = 33; k.z = 42; k.st = 'patrol'; } this.emit('alarm', { on: 1 }); },
       fdirector: () => this.say('fd1'), ftogether: () => { S.timer = S.timerMax = 45; f.failing = 1; this.say('ft1'); const t = this.ent('tenant'), c = this.ent('colleague'); if (t) { t.x = 17; t.z = 61; t.st = 'roam'; } if (c) { c.x = 33; c.z = 42; } this.emit('alarm', { on: 1 }); },
-      alone: () => { const i = S.ending.dead ? 0 : 1, p = this.P[i]; Object.assign(p, { x: 104, z: 64, yaw: 0, downed: 0, seated: false, dead: false, light: false, crouch: false }); S.home = []; this.emit('tele', { i, x: 104, z: 64, yaw: 0 }); this.say('e_a0'); },
+      alone: () => { const i = S.ending.dead ? 0 : 1, p = this.P[i]; Object.assign(p, { x: 104, z: 64, yaw: 0, downed: 0, seated: false, dead: false, light: false, crouch: false }); S.home = []; this.emit('tele', { i, x: 104, z: 64, yaw: 0 }); this.cine(S.ending.chair ? 'alone' : 'alone2', undefined, true); },
     })[step]?.();
     this.touch();
   }
   ent(k) { return this.E.find((e) => e.k === k); }
-  end(id, dead) { if (this.S.ending) return; this.S.ending = { id, dead: dead ?? null, ev: this.ev(), tapes: this.S.tapes.length }; this.talk = []; this.talkT = 0; this.E = []; this.emit('ending', this.S.ending); if (id === 'alone') this.enter('alone'); else this.enter('end'); }
+  end(id, dead) { if (this.S.ending) return; this.S.ending = { id, dead: dead ?? null, ev: this.ev(), tapes: this.S.tapes.length, chair: this.S.step === 'chair3' }; this.S.cine = null; this.talk = []; this.talkT = 0; this.E = []; this.emit('ending', this.S.ending); if (id === 'alone') this.enter('alone'); else this.enter('end'); }
   endNow() { if (this.S.step === 'alone') this.enter('end'); }
   both(room) { return this.P.every((p) => p.dead || roomAt(p.x, p.z) === room); } any(room) { return this.P.some((p) => !p.dead && roomAt(p.x, p.z) === room); }
   holding(id) { return this.P.findIndex((p) => p.hold === id && !p.downed && !p.dead && reach(p, ITEM[id])); }
   story(dt) {
     const S = this.S, f = S.flags; S.t += dt;
+    if (this.talkT > 0) this.talkT -= dt; else if (this.talk.length) { const n = this.talk.shift(); if (n.cine) { S.cine = { id: n.cine, skip: 0 }; this.P.forEach((p) => { p.hold = null; p.mv = 0; p.spd = 0; }); this.talkT = n.lead; this.touch(); } else if (n.fin) { S.cine = null; S.wait = 0; this.touch(); } else if (n.ev) this.emit(n.ev); else { const d = lineTime(n.k, n.c ? 0.55 : 0.35); this.talkT = d; this.emit('line', { k: n.k, d, a: n.a }); } }
+    if (S.cine) return;
     const dual = (a, b, need) => { const on = this.holding(a) >= 0 && this.holding(b) >= 0; S.dual = clamp((S.dual || 0) + (on ? dt : -dt * 2), 0, need); if (on && Math.floor(S.dual * 2) !== this._d) { this._d = Math.floor(S.dual * 2); this.snd('charge', ITEM[a]); } if (S.dual >= need) { S.dual = 0; return true; } return false; };
     switch (S.step) {
       case 'wake': if (!this.talking) this.go('out'); break;
@@ -114,12 +122,12 @@ export class Sim {
     }
     if (S.step === 'exp1' || S.step === 'exp1b') { const on = this.holding('lampLever') >= 0 && !S.trip; if (on !== S.lever) { S.lever = on; this.snd('lever', ITEM.lampLever); this.touch(); } S.heat = clamp(S.heat + (on ? dt / 20 : -dt / 6), 0, 1); if (S.heat >= 1 && !S.trip) { S.trip = 1; this.snd('spark', ITEM.lampLever); if (this.npc) this.sayNow('hot'); } if (S.trip && S.heat < 0.35) S.trip = 0; }
     for (const k of Object.keys(S.vents)) { S.vents[k] -= dt; if (S.vents[k] <= -25) { delete S.vents[k]; this.touch(); } }
-    if (this.talkT > 0) this.talkT -= dt; else if (this.talk.length) { const n = this.talk.shift(), txt = L[n.k][1]; const d = 1.3 + txt.length * 0.056; this.talkT = d; this.emit('line', { k: n.k, d, a: n.a }); }
   }
   end2() { this.say('e_a9'); this.S.step = 'end'; this.touch(); this.emit('credits', { d: 6 }); }
   // ---------- actions ----------
   act(i, m) {
     const S = this.S, f = S.flags, p = this.P[i]; if (!p || (p.dead && m.t !== 'hold')) return; if (S.ending && S.step !== 'alone') return;
+    if (m.t === 'skip') { if (S.cine) { S.cine.skip |= 1 << i; this.touch(); if (S.cine.skip === 3 || this.npc) this.cineEnd(); } return; } if (S.cine || (this.staged && m.t === 'use')) return;
     if (m.t === 'key') { if ((m.id === 'keyA' || m.id === 'keyB') && reach(p, ITEM[m.id])) { if (m.opt === 'yes') { if (S.step === 'final' && this.ev() >= 3 && (f.sorel === 'ally' || f.cells === 'free')) this.propose(i, 'director'); } else this.keyTry(i); } return; }
     if (m.t === 'hold') { if (!m.id || p.downed) p.hold = null; else if (m.id === 'revive' || (ITEM[m.id]?.type === 'hold' && reach(p, ITEM[m.id]))) p.hold = m.id; return; }
     if (p.downed) return;
@@ -156,7 +164,7 @@ export class Sim {
       case 'analyzer': if (S.step === 'analyze') { this.snd('charge', it); this.go('chair'); } break;
       case 'decoy': if (!(this.dec > 0)) { this.dec = 10; const q = { x: 42, z: opt === 'near' ? 17 : 25 }; const pl = this.P.find((p) => roomAt(p.x, p.z) === 'gallery'); if (pl) { q.x = pl.x > 34 ? 26 : 42; q.z = pl.z > 21 ? 16.5 : 25.5; } this.snd('decoy', q); this.noise(q, 40); } break;
       case 'seat': if (S.step === 'chair2') { if (!opt) return this.emit('ask', { i, q: 'seat' }); if (opt === 'friend' && !this.npc) return; const w = opt === 'friend' ? this.ni : i, c = this.ent('chair'), p = this.P[w]; S.seated = w; p.seated = true; p.x = c.x; p.z = c.z; p.yaw = c.yaw; this.emit('tele', { i: w, x: p.x, z: p.z, yaw: p.yaw }); f.sat = w === i ? 'self' : 'friend'; this.enter('chair3'); } break;
-      case 'refuse': if (S.step === 'chair2') { f.refused = 1; this.say('ref1', 'ref2'); this.go('breach'); } break;
+      case 'refuse': if (S.step === 'chair2') { f.refused = 1; this.go('breach'); } break;
       case 'cctv': this.emit('cctv', { i }); if (opt === 'off' && S.cams) { S.cams = false; this.touch(); this.snd('poweroff', it); } break;
       case 'cellRelease': if (S.step === 'security' && !f.cells) { if (!opt) return this.emit('ask', { i, q: 'cells' }); f.cells = opt; this.touch(); if (opt === 'free') { this.unseal('cell3'); this.unseal('cell4'); this.say('free1'); } else this.say('keep1'); } break;
       case 'vorn': if (S.step === 'vorn' && !f.vorn) { if (this.talking && !opt) return; if (!opt) return this.emit('ask', { i, q: 'vorn' }); if (opt === 'kill' && !(inv.pistol && inv.ammo)) return; f.vorn = opt; const v = this.ent('vorn'); if (opt === 'kill') { inv.ammo--; v.st = 'dead'; this.snd('shot', v); this.say('vKill'); } else if (opt === 'free') { v.st = 'leave'; this.say('vFree'); } else this.say('vLock'); this.touch(); } break;
@@ -170,7 +178,7 @@ export class Sim {
   hurt(p, d) { if (p.downed || p.dead || p.god || this.S.ending) return; const n = this.P.indexOf(p); d *= this.diff ?? 1; if (this.npc && n === this.ni) d *= 0.3; p.hp -= d; p.calm = 8; this.emit('hurt', { i: n, d }); this.snd('hurt', p); if (p.hp <= 0) { p.hp = 0; p.downed = 90; p.hold = null; this.emit('down', { i: n }); if (this.npc) this.sayNow(n === this.ni ? 'kdown' : 'down'); } }
   // ---------- tick ----------
   tick(dt) {
-    this.time += dt; if (this.S.step === 'end') { this.story(dt); return; } this.story(dt); if (this.S.ending) return;
+    this.time += dt; if (this.S.step === 'end') { this.story(dt); return; } this.story(dt); if (this.S.ending || this.S.cine) return;
     if (this.later) { this.later = this.later.filter((l) => { l.t -= dt; if (l.t <= 0) { l.f(); return false; } return true; }); } if (this.dec > 0) this.dec -= dt;
     this.P.forEach((p, i) => {
       if (p.dead) return; if (p.actT > 0) { p.actT -= dt; if (p.actT <= 0) p.act = ''; }
@@ -239,9 +247,9 @@ export class Sim {
     if (e.st === 'dead') { e.spd = 0; return; } e.cd -= dt; if (e.act && e.cd < 0.9) e.act = ''; const pass = (k) => !['seal', 'code', 'glyph'].includes(DOORS[k].lock); let see = null, sd = 99;
     for (const p of this.alive()) { const d = dist(p, e), lim = (this.lit(roomAt(p.x, p.z)) || p.light ? 13 : 5) * (p.crouch ? 0.6 : 1); if (d < lim && (Math.abs(angd(Math.atan2(e.x - p.x, e.z - p.z), e.yaw)) < 0.95 || d < 1.6) && this.nav.los(e.x, e.z, p.x, p.z) && d < sd) { see = p; sd = d; } }
     if (see) { e.sus = (e.sus || 0) + dt * (sd < 5 ? 2.4 : 1); e.tx = see.x; e.tz = see.z; } else e.sus = Math.max(0, (e.sus || 0) - dt * 0.4);
-    if (see && e.sus > 0.9 && e.st !== 'chase') { e.st = 'chase'; e.t = 6; this.snd('guard_alert', e); for (const g of this.E) if (g.k === 'guard' && g !== e && g.st === 'patrol' && dist(g, e) < 14) { g.st = 'search'; g.tx = see.x; g.tz = see.z; g.t = 7; } }
+    if (see && e.sus > 0.9 && e.st !== 'chase') { e.st = 'chase'; e.t = 6; this.bark(e, 'g_see' + (1 + Math.floor(this.rnd() * 3))); for (const g of this.E) if (g.k === 'guard' && g !== e && g.st === 'patrol' && dist(g, e) < 14) { g.st = 'search'; g.tx = see.x; g.tz = see.z; g.t = 7; } }
     if (e.st === 'chase') { if (see) { e.t = 6; if (sd < 9) { e.spd = 0; e.path = null; this.face(e, see, dt); e.act = 'aim'; if (e.cd <= 0) { e.cd = 1.7; this.snd('shot', e); this.emit('muzzle', { x: e.x, z: e.z, yaw: e.yaw }); if (this.rnd() < (see.mv === 3 ? 0.25 : sd > 5 ? 0.4 : 0.55)) this.hurt(see, 9); } } else this.to(e, see.x, see.z, 3.3, dt, pass); } else { e.t -= dt; e.act = ''; if (this.to(e, e.tx, e.tz, 3.1, dt, pass) < 1 || e.t <= 0) { e.st = 'search'; e.t = 5; } } }
-    else if (e.st === 'search') { e.t -= dt; e.act = 'aim'; if (this.to(e, e.tx, e.tz, 1.9, dt, pass) < 1.2) e.yaw += dt * 1.2; if (e.t <= 0) { e.st = 'patrol'; e.act = ''; } }
+    else if (e.st === 'search') { e.t -= dt; e.act = 'aim'; if (this.to(e, e.tx, e.tz, 1.9, dt, pass) < 1.2) e.yaw += dt * 1.2; if (e.t <= 0) { e.st = 'patrol'; e.act = ''; this.bark(e, 'g_lost'); } }
     else { const r = PATROLS[e.route]; if (this.to(e, r[e.wp][0], r[e.wp][1], 1.35, dt, pass) < 0.8) { e.t += dt; if (e.t > 2) { e.t = 0; e.wp = (e.wp + 1) % r.length; } } }
   }
   vorn(e, dt) { if (e.st === 'leave') { if (this.to(e, 33, 50, 1.4, dt, () => true) < 1) e.x = -60; } else if (e.st !== 'dead') { const p = this.pick(e, (q, d) => -d); if (p && dist(p, e) < 8) this.face(e, p, dt); } }

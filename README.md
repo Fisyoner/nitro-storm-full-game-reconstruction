@@ -1,6 +1,6 @@
 # nitro-storm-full-game-reconstruction
 
-**SUBJECT ZERO-TWO**: a first-person 3D horror game for one player or two online. Two friends are test subjects in the Marrow Institute, Site Kelder, under the Arctic permafrost. Six chapters, four endings, English and Turkish. Runs in desktop and mobile browsers.
+**SUBJECT ZERO-TWO**: a first-person 3D horror game for one player or two online. Two friends are test subjects in the Marrow Institute, Site Kelder, under the Arctic permafrost. Six chapters, thirteen real-time cutscenes, four endings. English voices, Turkish subtitles; menus in Turkish or English. Runs in desktop and mobile browsers.
 
 The setting, organisation, creatures, script and sound are original. The game does not use SCP Foundation names, designs or text.
 
@@ -33,12 +33,13 @@ Co-op goes through `server/index.js`, a WebSocket relay that also serves the bui
 | | Keyboard and mouse | Gamepad | Phone |
 |---|---|---|---|
 | Move / look | WASD / mouse | sticks | left stick / drag the right side |
-| Use, hold | E or right mouse | A | + |
-| Sprint / crouch | Shift / C or Ctrl | LB / B | push the stick past its edge / down arrow |
+| Use, hold | E or right mouse | A | KULLAN button |
+| Sprint / crouch | Shift / C or Ctrl | LB / B | KOŞ / ÇÖMEL buttons |
 | Torch, battery | F, R | X, d-pad down | buttons |
 | Shoot, throw a can, heal | left mouse, G, H | RT, RB, d-pad up | buttons |
 | Tell your friend to wait or follow | X | d-pad left | speech button |
 | Belongings | Tab or I | Y | bag button |
+| Skip a cutscene | Space | B | Geç button |
 
 ## Tests
 
@@ -50,6 +51,10 @@ export NODE_PATH=$(npm root -g)                           # needs a global Playw
 node tools/playthrough.mjs <collapse|director|together|alone> [en|tr] [god 1|0] [easy|normal|hard]
 node tools/coop.mjs                                       # two browsers through the real server
 node tools/mobile.mjs                                     # phone layout and touch
+node tools/controls.mjs                                   # presses every key and touch button
+node tools/flow.mjs <solo|director|alone>                 # saves, settings, subtitles, co-op endings
+node tools/mix.mjs                                        # measures the live audio mix for clipping
+node tools/cinema.mjs med                                 # renders every cutscene shot to contact sheets
 ```
 
 ## Where things are
@@ -57,6 +62,8 @@ node tools/mobile.mjs                                     # phone layout and tou
 - `src/sim.js`: all game rules, creatures and story. No rendering, so the browser, co-op host and tests share it.
 - `src/layout.js`, `src/text.js`: the map, and every line in both languages.
 - `src/gfx/`, `src/audio.js`, `src/input.js`, `src/ui.js`, `src/main.js`: the client.
+- `src/scenes.js`, `src/cine.js`: cutscene shot lists and the camera director.
+- `tools/build-audio.py`, `tools/build-voice.py`: sound bank and voices.
 - `tools/build-props.mjs`, `tools/build-chars.mjs`: asset preparation.
 
 See [CREDITS.md](CREDITS.md) for asset sources and licences.

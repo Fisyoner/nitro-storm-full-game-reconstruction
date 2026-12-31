@@ -1,7 +1,7 @@
 // Serves the built game and relays online co-op rooms. One process, no database.
 import http from 'node:http'; import os from 'node:os'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { randomBytes, randomInt } from 'node:crypto'; import zlib from 'node:zlib'; import { WebSocketServer } from 'ws';
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist'), PORT = +process.env.PORT || 8080, ORIGIN = process.env.ALLOWED_ORIGIN || '';
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.hdr': 'application/octet-stream', '.bin': 'application/octet-stream', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.hdr': 'application/octet-stream', '.bin': 'application/octet-stream', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const PUB = path.resolve(DIST, '../public'); const gz = new Map();
 const server = http.createServer((q, r) => {
   let p; try { p = decodeURIComponent(new URL(q.url, 'http://x').pathname); } catch { r.writeHead(400).end(); return; }
