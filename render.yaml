@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: subject-zero-two
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

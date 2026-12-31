@@ -1,1 +1,55 @@
 # nitro-storm-full-game-reconstruction
+
+**SUBJECT ZERO-TWO**: a first-person 3D horror game for one player or two online. Two friends are test subjects in the Marrow Institute, Site Kelder, under the Arctic permafrost. Six chapters, four endings, English and Turkish. Runs in desktop and mobile browsers.
+
+The setting, organisation, creatures, script and sound are original. The game does not use SCP Foundation names, designs or text.
+
+## Run it
+
+```bash
+npm install
+npm run build
+npm start          # http://localhost:8080
+```
+
+Development: run `npm start` for the co-op server and `npm run dev` for the client.
+
+## Online co-op
+
+Co-op goes through `server/index.js`, a WebSocket relay that also serves the built game. To play over the internet, host it somewhere that supports Node or Docker (`Dockerfile` and `render.yaml` are included). A static host such as GitHub Pages can only run singleplayer.
+
+- **Online Co-op > Create Room** gives a five-character code and an invite link.
+- One player's browser runs the world and the other follows it. If that player drops, the partner takes over and AI plays the missing friend until they rejoin.
+- `VITE_SERVER=wss://host/ws` at build time, or `?server=wss://host/ws`, points the client at another server. `ALLOWED_ORIGIN` on the server limits who may connect.
+
+## Controls
+
+| | Keyboard and mouse | Gamepad | Phone |
+|---|---|---|---|
+| Move / look | WASD / mouse | sticks | left stick / drag the right side |
+| Use, hold | E or right mouse | A | + |
+| Sprint / crouch | Shift / C or Ctrl | LB / B | push the stick past its edge / down arrow |
+| Torch, battery | F, R | X, d-pad down | buttons |
+| Shoot, throw a can, heal | left mouse, G, H | RT, RB, d-pad up | buttons |
+| Tell your friend to wait or follow | X | d-pad left | speech button |
+| Belongings | Tab or I | Y | bag button |
+
+## Tests
+
+```bash
+npm test                                                  # rules, map, story, server
+npm run build
+export NODE_PATH=$(npm root -g)                           # needs a global Playwright
+node tools/playthrough.mjs <collapse|director|together|alone> [en|tr] [god 1|0] [easy|normal|hard]
+node tools/coop.mjs                                       # two browsers through the real server
+node tools/mobile.mjs                                     # phone layout and touch
+```
+
+## Where things are
+
+- `src/sim.js`: all game rules, creatures and story. No rendering, so the browser, co-op host and tests share it.
+- `src/layout.js`, `src/text.js`: the map, and every line in both languages.
+- `src/gfx/`, `src/audio.js`, `src/input.js`, `src/ui.js`, `src/main.js`: the client.
+- `tools/build-props.mjs`, `tools/build-chars.mjs`: asset preparation.
+
+See [CREDITS.md](CREDITS.md) for asset sources and licences.
