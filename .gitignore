@@ -3,3 +3,6 @@ dist/
 *.log
 test-output/
 page
+android/build
+android/*.keystore
+out

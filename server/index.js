@@ -1,13 +1,14 @@
 // Serves the built game and relays online co-op rooms. One process, no database.
-import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { randomBytes, randomInt } from 'node:crypto'; import zlib from 'node:zlib'; import { WebSocketServer } from 'ws';
+import http from 'node:http'; import os from 'node:os'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { randomBytes, randomInt } from 'node:crypto'; import zlib from 'node:zlib'; import { WebSocketServer } from 'ws';
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist'), PORT = +process.env.PORT || 8080, ORIGIN = process.env.ALLOWED_ORIGIN || '';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.hdr': 'application/octet-stream', '.bin': 'application/octet-stream', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const gz = new Map();
+const PUB = path.resolve(DIST, '../public'); const gz = new Map();
 const server = http.createServer((q, r) => {
   let p; try { p = decodeURIComponent(new URL(q.url, 'http://x').pathname); } catch { r.writeHead(400).end(); return; }
   if (p === '/health') { r.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ ok: true, rooms: rooms.size })); return; }
   if (q.method !== 'GET' && q.method !== 'HEAD') { r.writeHead(405).end(); return; }
   let f = path.join(DIST, p === '/' ? 'index.html' : p); if (!f.startsWith(DIST + path.sep)) { r.writeHead(403).end(); return; }
+  if (p.startsWith('/assets/') && !fs.existsSync(f)) f = path.join(PUB, path.relative(DIST, f));
   fs.stat(f, (e, st) => {
     if (e || !st.isFile()) { r.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
     const ext = path.extname(f), h = { 'content-type': MIME[ext] || 'application/octet-stream', 'cache-control': p.startsWith('/build/') ? 'public, max-age=31536000, immutable' : ext === '.html' ? 'no-cache' : 'public, max-age=86400', 'x-content-type-options': 'nosniff' };
@@ -36,4 +37,4 @@ wss.on('connection', (ws) => {
   ws.on('close', () => leave(false));
 });
 setInterval(() => { for (const w of wss.clients) { if (!w.alive) { w.terminate(); continue; } w.alive = false; w.ping(); } for (const [c, r] of rooms) if (!r.slots.some((s) => s?.ws) && Date.now() - r.idle > KEEP) rooms.delete(c); }, 15000).unref();
-server.listen(PORT, () => console.log(`SUBJECT ZERO-TWO server on http://localhost:${PORT}`));
+server.listen(PORT, () => { console.log(`SUBJECT ZERO-TWO server on http://localhost:${PORT}`); for (const l of Object.values(os.networkInterfaces())) for (const a of l || []) if (a.family === 'IPv4' && !a.internal) console.log(`  same Wi-Fi: http://${a.address}:${PORT}`); });

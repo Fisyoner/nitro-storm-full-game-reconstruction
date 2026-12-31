@@ -14,6 +14,12 @@ npm start          # http://localhost:8080
 
 Development: run `npm start` for the co-op server and `npm run dev` for the client.
 
+From the ZIP: install [Node.js](https://nodejs.org), then double-click `start.bat` (Windows) or run `./start.sh` (Mac, Linux). No build is needed.
+
+## Android
+
+`android/build.sh` makes `out/SubjectZeroTwo.apk` (Android 7 or later) and `tools/zip.sh` makes the ZIP. Singleplayer works offline. For co-op, start the server on a computer on the same Wi-Fi and type the address it prints into **Online Co-op > Server address** on each phone, or use the address of a hosted server. Updates must be signed with the same keystore.
+
 ## Online co-op
 
 Co-op goes through `server/index.js`, a WebSocket relay that also serves the built game. To play over the internet, host it somewhere that supports Node or Docker (`Dockerfile` and `render.yaml` are included). A static host such as GitHub Pages can only run singleplayer.

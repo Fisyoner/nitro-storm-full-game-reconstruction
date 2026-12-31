@@ -1,7 +1,9 @@
 // Client side of the relay: lobby, messages, ping and automatic reconnection.
+// "192.168.1.5", "192.168.1.5:8080", "https://game.example.com" -> { ws, http } or null
+export function address(t) { const m = /^(?:(https?|wss?):\/\/)?([\w.-]+)(?::(\d+))?\/?$/i.exec((t || '').trim()); if (!m) return null; const [, sch, host, port] = m, lan = /^[\d.]+$/.test(host) || host === 'localhost' || host.endsWith('.local'), tls = sch ? /^(https|wss)$/i.test(sch) : !lan && !port, at = host + (port ? ':' + port : lan ? ':8080' : ''); return { ws: `${tls ? 'wss' : 'ws'}://${at}/ws`, http: `${tls ? 'https' : 'http'}://${at}/` }; }
 export class Net {
   constructor(on) { this.on = on; this.ws = null; this.code = ''; this.token = ''; this.want = false; this.ping = 0; this.you = 0; this.auth = 0; this.peerOn = false; }
-  url() { const q = new URLSearchParams(location.search).get('server'), s = q || import.meta.env?.VITE_SERVER; if (s && /^wss?:\/\//.test(s)) return s; return `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`; }
+  url() { if (this.server) return address(this.server).ws; const q = new URLSearchParams(location.search).get('server'), s = q || import.meta.env?.VITE_SERVER; if (s && /^wss?:\/\//.test(s)) return s; return `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`; }
   open(first) {
     return new Promise((ok, no) => {
       let done = false; const ws = this.ws = new WebSocket(this.url()); const to = setTimeout(() => ws.close(), 7000);

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# out/SubjectZeroTwo.zip: ready to run (start.bat / start.sh) plus full source. Assets are stored once, in public/.
+set -euo pipefail; cd "$(dirname "$0")/.."; N=SubjectZeroTwo; D=$(mktemp -d); npx vite build >/dev/null; git ls-files -z --cached --others --exclude-standard | xargs -0 cp --parents -t "$D" ; mkdir -p "$D/node_modules" "$D/dist"; cp -r node_modules/ws "$D/node_modules/"; cp -r dist/index.html dist/build "$D/dist/"; mkdir -p out; rm -f out/$N.zip; mv "$D" "$D.d"; mkdir "$D"; mv "$D.d" "$D/$N"; (cd "$D" && zip -qr - $N) > out/$N.zip; rm -rf "$D"; ls -la out/$N.zip
