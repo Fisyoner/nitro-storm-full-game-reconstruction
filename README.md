@@ -37,6 +37,7 @@ Co-op goes through `server/index.js`, a WebSocket relay that also serves the bui
 ## Tests
 
 ```bash
+node tools/pack.mjs                                       # optional: singleplayer page in page/, few files
 npm test                                                  # rules, map, story, server
 npm run build
 export NODE_PATH=$(npm root -g)                           # needs a global Playwright

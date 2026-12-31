@@ -5,7 +5,7 @@ import { ROOMS, DOORS, PROPS, ITEMS, DARK, CAMS, DOOR_W, roomAt } from '../layou
 export const BASE = import.meta.env?.BASE_URL || '/'; const A = BASE + 'assets/', DH = 2.25, IN = 0.13;
 // theme: wall, floor, ceiling = [texture, tint, metres per tile, saturation, roughness scale]
 const TH = {
-  cell: { w: ['peeling_painted_wall', 0xa9b0b2, 2.4, 0.22, 1], f: ['concrete_floor_worn_001', 0xb9b4aa, 2.4, 0.5, 0.75], c: ['concrete_wall_008', 0x8c8c88, 3, 0.4, 1], lamp: [0xfff0d8, 7] },
+  cell: { w: ['peeling_painted_wall', 0xa9b0b2, 2.4, 0.22, 1], f: ['concrete_floor_worn_001', 0xb9b4aa, 2.4, 0.5, 0.75], c: ['concrete_wall_008', 0x8c8c88, 3, 0.4, 1], lamp: [0xfff0d8, 13] },
   wash: { w: ['interior_tiles', 0xc4d0ce, 1.6, 0.15, 0.6], f: ['dirty_tiles', 0xaaa8a0, 1.6, 0.25, 0.6], c: ['concrete_wall_008', 0x8c8c88, 3, 0.4, 1], lamp: [0xe6fff4, 7] },
   hall: { w: ['concrete_slab_wall', 0xb4b6b2, 2.6, 0.5, 1], f: ['concrete_floor_worn_001', 0xa8a8a4, 3, 0.6, 0.55], c: ['concrete_wall_004', 0x7e807c, 3, 0.4, 1], lamp: [0xfff4e2, 8] },
   lab: { w: ['grey_plaster_03', 0xc8d2d2, 3, 0.1, 0.8], f: ['interior_tiles', 0xb4bcbc, 2, 0.12, 0.45], c: ['concrete_wall_004', 0xa0a4a2, 3, 0.3, 1], lamp: [0xeaf6ff, 10] },
