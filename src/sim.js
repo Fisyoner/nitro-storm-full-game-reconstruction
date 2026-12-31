@@ -48,7 +48,8 @@ export class Sim {
   unseal(id, open = true) { if (this.S.seal[id]) { this.S.seal[id] = 0; this.snd('unlock', DOOR[id]); this.touch(); } if (open) this.setDoor(id, 1); }
   seal(id) { this.setDoor(id, 0); this.S.seal[id] = 1; this.touch(); }
   canOpen(id) { const d = DOOR[id]; if (this.S.seal[id]) return 'sealed'; if (/^L\d/.test(d.lock) && !this.S.cards.includes(d.lock)) return d.lock; if ((d.lock === 'code' || d.lock === 'glyph') && !this.S.flags['door_' + id]) return d.lock; return ''; }
-  noise(p, r, src) { for (const e of this.E) { if (e.k === 'skein' && dist(e, p) < r * 1.35 && e.st !== 'stun') { e.tx = p.x; e.tz = p.z; e.st = 'hunt'; e.t = 6; if (dist(e, p) < 7) e.t = 8; this.snd('skein_alert', e); } if (e.k === 'guard' && src && dist(e, p) < r && e.st === 'patrol') { e.st = 'search'; e.tx = p.x; e.tz = p.z; e.t = 7; } } }
+  gal(p) { const g = ROOMS.gallery; return p.x > g.x - 3 && p.x < g.x + g.w && p.z > g.z && p.z < g.z + g.d; }
+  noise(p, r, src) { for (const e of this.E) { if (e.k === 'skein' && dist(e, p) < r * 1.35 && e.st !== 'stun' && !(e.calm > 0 && !src) && (src || this.S.flags.failing || this.gal(p))) { e.tx = p.x; e.tz = p.z; e.st = 'hunt'; e.t = 6; if (dist(e, p) < 7) e.t = 8; this.snd('skein_alert', e); } if (e.k === 'guard' && src && dist(e, p) < r && e.st === 'patrol') { e.st = 'search'; e.tx = p.x; e.tz = p.z; e.t = 7; } } }
   alive() { return this.P.filter((p) => !p.dead && !p.downed); }
   ev() { return this.S.docs.filter((d) => EVIDENCE.includes(d)).length; }
   // ---------- story ----------
@@ -166,7 +167,7 @@ export class Sim {
   }
   talkSorel(i, opt) { const S = this.S, f = S.flags; if (S.step === 'explore') return this.go('gallery'); if (at(S.step) >= at('power') && at(S.step) <= at('final') && !f.sorel) { if (this.talking) return; if (this.ev() < 2) return this.say('sor6', 'sorW'); if (!opt) return this.emit('ask', { i, q: 'sorel' }); f.sorel = opt === 'give' ? 'ally' : 'refused'; this.say('sor7', opt === 'give' ? 'sorY' : 'sorN'); this.touch(); } }
   keyTry(i) { const S = this.S; if (S.step !== 'final') return; if (this.ev() >= 3 && (S.flags.sorel === 'ally' || S.flags.cells === 'free')) this.emit('ask', { i, q: 'director' }); else if (!this.talking) this.say('fd0'); }
-  hurt(p, d) { if (p.downed || p.dead || p.god || this.S.ending) return; const n = this.P.indexOf(p); if (this.npc && n === this.ni) d *= 0.5; p.hp -= d; this.emit('hurt', { i: n, d }); this.snd('hurt', p); if (p.hp <= 0) { p.hp = 0; p.downed = 50; p.hold = null; this.emit('down', { i: n }); if (this.npc) this.sayNow(n === this.ni ? 'kdown' : 'down'); } }
+  hurt(p, d) { if (p.downed || p.dead || p.god || this.S.ending) return; const n = this.P.indexOf(p); d *= this.diff ?? 1; if (this.npc && n === this.ni) d *= 0.3; p.hp -= d; p.calm = 8; this.emit('hurt', { i: n, d }); this.snd('hurt', p); if (p.hp <= 0) { p.hp = 0; p.downed = 90; p.hold = null; this.emit('down', { i: n }); if (this.npc) this.sayNow(n === this.ni ? 'kdown' : 'down'); } }
   // ---------- tick ----------
   tick(dt) {
     this.time += dt; if (this.S.step === 'end') { this.story(dt); return; } this.story(dt); if (this.S.ending) return;
@@ -175,9 +176,9 @@ export class Sim {
       if (p.dead) return; if (p.actT > 0) { p.actT -= dt; if (p.actT <= 0) p.act = ''; }
       if (p.light) { p.bat = Math.max(0, p.bat - dt / 420); if (!p.bat) p.light = false; }
       p.warm = clamp(p.warm + (p.mv === 3 ? dt / 5 : p.mv === 2 ? (p.warm < 0.4 ? dt / 12 : -dt / 14) : -dt / 9), 0, 1);
-      if (p.mv > 1 && !p.downed) { p.nt = (p.nt || 0) + dt; if (p.nt > 0.45) { p.nt = 0; this.noise(p, p.mv === 3 ? 13 : 6, p.mv === 3); } }
-      if (p.downed) {
-        const o = this.P[1 - i], help = o && !o.downed && !o.dead && o.hold === 'revive' && dist(o, p) < 1.9; p.rev = clamp((p.rev || 0) + (help ? dt / 3 : -dt), 0, 1); if (!help) p.downed -= dt;
+      if (p.mv > 1 && !p.downed) { p.nt = (p.nt || 0) + dt; if (p.nt > 0.45) { p.nt = 0; this.noise(p, p.mv === 3 ? 13 : this.npc && i === this.ni ? 2.5 : 4.5, p.mv === 3); } }
+      if (!p.downed && !p.dead && (p.calm = (p.calm || 0) - dt) < 0 && p.hp < 60) p.hp = Math.min(60, p.hp + dt * 3);
+      if (p.downed) {        const o = this.P[1 - i], help = o && !o.downed && !o.dead && o.hold === 'revive' && dist(o, p) < 1.9; p.rev = clamp((p.rev || 0) + (help ? dt / 3 : -dt), 0, 1); if (!help) p.downed -= dt;
         if (p.rev >= 1) { p.downed = 0; p.rev = 0; p.hp = 40; o.hold = null; this.emit('up', { i }); this.snd('med', p); if (this.npc && i === this.ni) this.sayNow('thanks'); }
         else if (p.downed <= 0) { p.downed = 0; p.dead = true; if (o.downed || o.dead || (this.npc && i !== this.ni)) return this.gameover(); this.end('alone', i); }
       }
@@ -209,23 +210,23 @@ export class Sim {
     if (e.st === 'flee') { e.t -= dt; if (e.t <= 0) e.st = 'roam'; const q = inCh ? { x: 42, z: 4.4 } : [{ x: 4, z: 54 }, { x: 18, z: 57 }, { x: 4, z: 31 }].sort((a, b) => dist(b, this.P[0]) - dist(a, this.P[0]))[0]; if (!lit) this.to(e, q.x, q.z, 3.6, dt, (d) => this.dark(d)); return; }
     if (lit || beam || e.stun > 0) { e.spd = 0; e.frozen = 1; return; } e.frozen = 0;
     const t = this.pick(e, (p, d) => (this.lit(roomAt(p.x, p.z)) || d > 22 ? -1e9 : -d)); if (!t) { if (!inCh) { e.t -= dt; if (e.t <= 0 || !e.wx) { const o = ['cold', 'tunnel', 'interlock', 'archive', 'gen', 'c2'].filter((r) => !this.lit(r)), r = ROOMS[o[Math.floor(this.rnd() * o.length)]]; e.wx = r.x + r.w * (0.3 + this.rnd() * 0.4); e.wz = r.z + r.d * (0.3 + this.rnd() * 0.4); e.t = 14; } this.to(e, e.wx, e.wz, 1.1, dt, (d) => this.dark(d)); } else e.spd = 0; return; }
-    const d = this.to(e, t.x, t.z, d2(e, t) < 5 ? 2.9 : 1.9, dt, (k) => this.dark(k)); if (d < 1.3 && e.cd <= 0 && this.nav.los(e.x, e.z, t.x, t.z)) { this.strike(e, t, 38, 2.4); e.st = 'flee'; e.t = 5; }
+    const d = this.to(e, t.x, t.z, d2(e, t) < 5 ? 2.9 : 1.9, dt, (k) => this.dark(k)); if (d < 1.3 && e.cd <= 0 && this.nav.los(e.x, e.z, t.x, t.z)) { this.strike(e, t, 32, 3); e.st = 'flee'; e.t = 5; }
   }
   // The Skein: blind; walks to sound.
   skein(e, dt) {
     e.cd -= dt; if (e.act && e.cd < 1) e.act = ''; e.stun = (e.stun || 0) - dt; if (e.stun > 0) { e.spd = 0; return; } const loose = this.S.flags.failing || this.S.open.gallery; const pass = () => false;
-    if (at(this.S.step) < at('gallery')) return; const near = this.pick(e, (p, d) => (d < 1.5 && (p.mv > 0 || d < 0.9) ? -d : -1e9)); if (near && e.cd <= 0 && this.nav.los(e.x, e.z, near.x, near.z)) { this.strike(e, near, 42, 2.6); e.st = 'patrol'; e.t = 4; return; } if (e.cd > 1) { e.spd = 0; return; }
+    if (at(this.S.step) < at('gallery')) return; const near = this.pick(e, (p, d) => (d < 1.5 && (p.mv > 0 || d < 0.9) ? -d : -1e9)); if (near && e.cd <= 0 && this.nav.los(e.x, e.z, near.x, near.z)) { this.strike(e, near, 34, 3.2); const g = ROOMS.gallery; e.st = 'patrol'; e.t = 7; e.calm = 7; if (roomAt(e.x, e.z) === 'gallery') { e.wx = near.x > g.x + g.w / 2 ? g.x + 1.5 : g.x + g.w - 1.5; e.wz = near.z > g.z + g.d / 2 ? g.z + 1.5 : g.z + g.d - 1.5; } return; } e.calm = (e.calm || 0) - dt; if (e.cd > 1) { e.spd = 0; return; }
     if (e.st === 'hunt') { e.t -= dt; const d = this.to(e, e.tx, e.tz, 3.9, dt, pass); if (d < 1 || e.t <= 0) { e.st = 'listen'; e.t = 3.5; e.spd = 0; } }
     else if (e.st === 'listen') { e.spd = 0; e.t -= dt; e.yaw += Math.sin(this.time * 2) * dt; if (e.t <= 0) e.st = 'patrol'; }
     else { e.t -= dt; if (!e.wx || e.t <= 0) { const r = ROOMS[this.S.flags.failing ? ['admin', 'c2', 'core'][Math.floor(this.rnd() * 3)] : 'gallery']; e.wx = r.x + 1 + this.rnd() * (r.w - 2); e.wz = r.z + 1 + this.rnd() * (r.d - 2); e.t = 9; } if (this.to(e, e.wx, e.wz, 1.25, dt, pass) < 0.6) e.wx = 0; }
   }
   // The Colleague: never runs, never stops, follows body heat. Steam repels him; his presence freezes.
   colleague(e, dt) {
-    e.cd -= dt; e.stun = (e.stun || 0) - dt; if (e.act && e.cd < 1.5) e.act = ''; for (const p of this.P) { const d = dist(p, e); p.cold = clamp((p.cold || 0) + (d < 5 && !p.dead && this.nav.los(e.x, e.z, p.x, p.z) ? dt / 3 : -dt / 2), 0, 1); if (d < 7 && !this.S.flags.cold1 && this.nav.los(e.x, e.z, p.x, p.z)) { this.S.flags.cold1 = 1; if (this.npc) this.say('cold1'); } }
+    e.cd -= dt; e.stun = (e.stun || 0) - dt; if (e.act && e.cd < 5) e.act = ''; for (const p of this.P) { const d = dist(p, e); p.cold = clamp((p.cold || 0) + (d < 5 && !p.dead && this.nav.los(e.x, e.z, p.x, p.z) ? dt / 3 : -dt / 2), 0, 1); if (d < 7 && !this.S.flags.cold1 && this.nav.los(e.x, e.z, p.x, p.z)) { this.S.flags.cold1 = 1; if (this.npc) this.say('cold1'); } }
     if (e.stun > 0 || e.cd > 1.5) { e.spd = 0; return; } const pass = (k) => !this.canOpen(DOORS[k].id) || DOORS[k].lock === '';
     const v = Object.entries(this.S.vents).find(([k, t]) => t > 0 && dist(ITEM[k], e) < 9); if (v) { const s = ITEM[v[0]], a = Math.atan2(e.x - s.x, e.z - s.z); this.nav.move(e, Math.sin(a) * dt * 1.1, Math.cos(a) * dt * 1.1); e.yaw = a + Math.PI; e.path = null; e.spd = 0.6; return; }
     const t = this.pick(e, (p, d) => (d > 34 ? -1e9 : p.warm * 14 - d * 0.6 + (e.tg === this.P.indexOf(p) ? 2 : 0))); if (!t || (t.warm < 0.12 && dist(t, e) > 6)) { e.t -= dt; if (e.t <= 0 || !e.wx) { const r = ROOMS[['c2', 'gen', 'c1', 'c2', 'tunnel'][Math.floor(this.rnd() * 5)]]; e.wx = r.x + r.w / 2; e.wz = r.z + r.d / 2; e.t = 20; } if (this.to(e, e.wx, e.wz, 0.95, dt, pass) < 1) e.t = 0; return; }
-    e.tg = this.P.indexOf(t); if (this.to(e, t.x, t.z, 1.55, dt, pass) < 1.25 && e.cd <= 0 && this.nav.los(e.x, e.z, t.x, t.z)) this.strike(e, t, 45, 3.6);
+    e.tg = this.P.indexOf(t); if (this.to(e, t.x, t.z, 1.45, dt, pass) < 1.1 && e.cd <= 0 && this.nav.los(e.x, e.z, t.x, t.z)) this.strike(e, t, 32, 6.5);
   }
   // The Empty Chair: comes for whoever is alone.
   chair(e, dt) {
@@ -239,7 +240,7 @@ export class Sim {
     for (const p of this.alive()) { const d = dist(p, e), lim = (this.lit(roomAt(p.x, p.z)) || p.light ? 13 : 5) * (p.crouch ? 0.6 : 1); if (d < lim && (Math.abs(angd(Math.atan2(e.x - p.x, e.z - p.z), e.yaw)) < 0.95 || d < 1.6) && this.nav.los(e.x, e.z, p.x, p.z) && d < sd) { see = p; sd = d; } }
     if (see) { e.sus = (e.sus || 0) + dt * (sd < 5 ? 2.4 : 1); e.tx = see.x; e.tz = see.z; } else e.sus = Math.max(0, (e.sus || 0) - dt * 0.4);
     if (see && e.sus > 0.9 && e.st !== 'chase') { e.st = 'chase'; e.t = 6; this.snd('guard_alert', e); for (const g of this.E) if (g.k === 'guard' && g !== e && g.st === 'patrol' && dist(g, e) < 14) { g.st = 'search'; g.tx = see.x; g.tz = see.z; g.t = 7; } }
-    if (e.st === 'chase') { if (see) { e.t = 6; if (sd < 9) { e.spd = 0; e.path = null; this.face(e, see, dt); e.act = 'aim'; if (e.cd <= 0) { e.cd = 1.5; this.snd('shot', e); this.emit('muzzle', { x: e.x, z: e.z, yaw: e.yaw }); if (this.rnd() < (see.mv === 3 ? 0.35 : 0.6)) this.hurt(see, 11); } } else this.to(e, see.x, see.z, 3.3, dt, pass); } else { e.t -= dt; e.act = ''; if (this.to(e, e.tx, e.tz, 3.1, dt, pass) < 1 || e.t <= 0) { e.st = 'search'; e.t = 5; } } }
+    if (e.st === 'chase') { if (see) { e.t = 6; if (sd < 9) { e.spd = 0; e.path = null; this.face(e, see, dt); e.act = 'aim'; if (e.cd <= 0) { e.cd = 1.7; this.snd('shot', e); this.emit('muzzle', { x: e.x, z: e.z, yaw: e.yaw }); if (this.rnd() < (see.mv === 3 ? 0.25 : sd > 5 ? 0.4 : 0.55)) this.hurt(see, 9); } } else this.to(e, see.x, see.z, 3.3, dt, pass); } else { e.t -= dt; e.act = ''; if (this.to(e, e.tx, e.tz, 3.1, dt, pass) < 1 || e.t <= 0) { e.st = 'search'; e.t = 5; } } }
     else if (e.st === 'search') { e.t -= dt; e.act = 'aim'; if (this.to(e, e.tx, e.tz, 1.9, dt, pass) < 1.2) e.yaw += dt * 1.2; if (e.t <= 0) { e.st = 'patrol'; e.act = ''; } }
     else { const r = PATROLS[e.route]; if (this.to(e, r[e.wp][0], r[e.wp][1], 1.35, dt, pass) < 0.8) { e.t += dt; if (e.t > 2) { e.t = 0; e.wp = (e.wp + 1) % r.length; } } }
   }
