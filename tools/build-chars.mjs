@@ -10,7 +10,8 @@ import fs from 'node:fs';
 await MeshoptSimplifier.ready;
 const [, , rigDir, clipDir] = process.argv;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
-const CHARS = { deniz: '25', kaya: '19', sorel: '21', vorn: '23', colleague: '27', tenant: '30', skein: '29' };
+// the human cast is built by build-heads.mjs
+const CHARS = { colleague: '27', tenant: '30', skein: '29' };
 await Promise.all(Object.entries(CHARS).map(async ([name, f]) => {
   const doc = await io.read(`${rigDir}/${f}.glb`);
   doc.getRoot().listAnimations().forEach((a) => a.dispose());

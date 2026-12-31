@@ -4,6 +4,7 @@
 |---|---|---|
 | 66 scanned props, PBR textures, HDRIs (`public/assets/props`, `public/assets/tex`) | [Poly Haven](https://polyhaven.com) | CC0 |
 | Characters, creatures and animation clips (`public/assets/chars`) | Generated, rigged and retargeted with PicoBerry | CC BY 4.0, as marked in the PicoBerry library |
+| Heads, faces, hair and facial shapes of the human cast (`tools/build-heads.mjs`) | Built from [MakeHuman](http://www.makehumancommunity.org) data by Data Collection AB, Joel Palmius and Jonas Hauquier | CC0 |
 | Barlow and Barlow Condensed | Jeremy Tribby | SIL OFL 1.1 |
 | three.js | three.js authors | MIT |
 | ws | ws authors | MIT |
