@@ -1,0 +1,7 @@
+// Inspection stage used by tools/pose.mjs; never active in normal play.
+import * as T from 'three';
+export function debug(world, cast, renderer) {
+  const sc = new T.Scene(), cam = new T.PerspectiveCamera(28, 1500 / 620, 0.01, 90); sc.environment = world.env; sc.background = new T.Color(0x39414a); sc.add(new T.HemisphereLight(0xffffff, 0x888888, 2)); const d = new T.DirectionalLight(0xffffff, 2); d.position.set(3, 6, 6); sc.add(d); let cur = [];
+  const show = () => { renderer.setPixelRatio(1); renderer.setSize(1500, 620, false); renderer.setRenderTarget(null); renderer.render(sc, cam); }; const wipe = () => { cur.forEach((g) => sc.remove(g)); cur = []; };
+  return { poses(l) { wipe(); l.forEach(([n, s], i) => { const a = cast.make(n); sc.add(a.g); cur.push(a.g); const x = (i - (l.length - 1) / 2) * 1.45; for (let k = 0; k < 34; k++) a.update(1 / 20, { x, z: 0, yaw: Math.PI + 0.6, ...s }); }); cam.position.set(0, 1.3, 13.5); cam.lookAt(0, 1.05, 0); show(); }, props() { wipe(); const p = [['vintage_flashlight', world.models.vintage_flashlight], ['pistol', world.pistol]]; p.forEach(([, m], i) => { for (let v = 0; v < 3; v++) { const g = world.inst('', m), r = new T.Group(); g.rotation.set(v === 1 ? Math.PI / 2 : 0, v === 2 ? Math.PI / 2 : 0, 0); r.add(g, new T.AxesHelper(0.12)); r.position.set((i * 3 + v - 2.5) * 0.36, 0, 0); sc.add(r); cur.push(r); } }); cam.position.set(0, 0.05, 2); cam.lookAt(0, 0.05, 0); show(); } };
+}

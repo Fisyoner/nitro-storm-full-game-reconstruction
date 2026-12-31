@@ -14,6 +14,8 @@
     "test": "node --test tests/unit/*.test.js"
   },
   "dependencies": {
+    "@fontsource/barlow": "^6.0.2",
+    "@fontsource/barlow-condensed": "^6.0.2",
     "three": "^0.188.0",
     "ws": "^8.23.4"
   },
