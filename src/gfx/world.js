@@ -15,7 +15,7 @@ const TH = {
   tech: { w: ['rusty_metal_grid', 0x9a9c96, 2.8, 0.55, 1], f: ['metal_plate', 0x9c9c94, 2, 0.6, 0.8], c: ['concrete_slab_wall', 0x6a6a66, 3, 0.4, 1], lamp: [0xffdfb0, 13] },
   cold: { w: ['corrugated_iron_02', 0xa8bcc6, 2.6, 0.4, 0.7], f: ['snow_02', 0x8ea4b0, 3, 0.4, 0.8], c: ['corrugated_iron_02', 0x7e8c94, 2.6, 0.4, 1], lamp: [0xcfe8ff, 7] },
   admin: { w: ['grey_plaster_03', 0xa89a88, 2.8, 0.7, 0.9], f: ['laminate_floor_02', 0x7a5a44, 2.2, 0.8, 0.5], c: ['concrete_wall_004', 0xb0a898, 3, 0.5, 1], lamp: [0xffd9a4, 8] },
-  home: { w: ['grey_plaster_03', 0x94989c, 2.8, 0.4, 1], f: ['laminate_floor_02', 0x6e6258, 2.2, 0.5, 0.8], c: ['grey_plaster_03', 0x8a8a8a, 3, 0.3, 1], lamp: [0xb8cbe6, 2.6] },
+  home: { w: ['grey_plaster_03', 0x94989c, 2.8, 0.4, 1], f: ['laminate_floor_02', 0x6e6258, 2.2, 0.5, 0.8], c: ['grey_plaster_03', 0x8a8a8a, 3, 0.3, 1], lamp: [0xc2cfe2, 5] },
   snow: { f: ['snow_02', 0xdfe8f2, 5, 0.6, 1], lamp: [0xffffff, 0] },
 };
 const RED = new T.Color(0xff4422);
