@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/redmilite_cross",
+  "textures": {
+    "cross": "minecraft:block/dandelion"
+  }
+}
