@@ -1,5 +1,6 @@
 // Turn-by-turn navigation over a computed route (absolute metres).
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+export const nm = (s) => (s || '').split('|').find((t) => t.trim()) || '';
 export const fmtD = (m) => (m >= 9950 ? Math.round(m / 1000) + ' km' : m >= 950 ? (m / 1000).toFixed(1).replace('.', ',') + ' km' : m >= 100 ? Math.round(m / 50) * 50 + ' m' : Math.max(10, Math.round(m / 10) * 10) + ' m');
 export const fmtT = (s) => { s = Math.round(s / 60); return s >= 60 ? Math.floor(s / 60) + ' sa ' + (s % 60) + ' dk' : Math.max(1, s) + ' dk'; };
 export class Path { // polyline with arc length, curvature and nearest-point tracking
@@ -17,7 +18,7 @@ export class Nav {
   set(r) { this.r = r; this.path = new Path(r.pts); this.man = maneuvers(this.path, r.steps); this.mi = 0; this.d = 0; this.off = 0; this.offT = 0; this.told = {}; this.avg = r.dist / Math.max(1, r.time); this.ver = (this.ver || 0) + 1; }
   clear() { this.r = null; this.path = null; this.ver = (this.ver || 0) + 1; }
   update(dt, x, z) { if (!this.r) return; const q = this.path.near(x, z, this.off > 120); this.d = q.d; this.off = q.off; while (this.mi < this.man.length - 1 && this.man[this.mi].at < this.d - 4) { this.mi++; this.told = {}; } const m = this.man[this.mi], g = m.at - this.d; this.cur = { m, g, left: this.path.len - this.d, time: (this.path.len - this.d) / this.avg, next: this.man[this.mi + 1] };
-    for (const k of [1000, 300, 60]) if (g < k && g > k * .45 && !this.told[k]) { for (const j of [1000, 300, 60]) if (j >= k) this.told[j] = 1; this.say((k > 60 ? fmtD(g) + ' sonra ' : '') + m.text.toLocaleLowerCase('tr') + (m.name && m.ic !== 'f' ? ', ' + m.name.split('|')[0] : '')); break; }
+    for (const k of [1000, 300, 60]) if (g < k && g > k * .45 && !this.told[k]) { for (const j of [1000, 300, 60]) if (j >= k) this.told[j] = 1; this.say((k > 60 ? fmtD(g) + ' sonra ' : '') + m.text.toLocaleLowerCase('tr') + (nm(m.name) && m.ic !== 'f' ? ', ' + nm(m.name) : '')); break; }
     if (this.path.len - this.d < 22) { this.say('Hedefinize ulaştınız'); this.arrived = this.dest; this.clear(); return; }
     this.offT = this.off > 40 ? this.offT + dt : 0; if (this.offT > 3 && !this.busy) { this.offT = -6; this.say('Rota yeniden hesaplanıyor'); this.go({ x, z }, this.dest, this.opt); } }
 }
