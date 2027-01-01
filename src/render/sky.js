@@ -29,6 +29,7 @@ void main(){ vec3 d=normalize(vD); vec3 c=L(vec3(d.x,max(d.y,-.02),d.z)); float 
   if(d.y>.006){ float t=1.9/(d.y+.045); vec2 p=d.xz*t*2.1; float a=cl(p,0.); float fade=smoothstep(.006,.11,d.y); 
     if(a>.001){ vec2 sd=normalize(sun.xz+1e-4)*(1.-max(sun.y,0.))*1.1; float sh=0.;for(int i=1;i<=4;i++)sh+=cl(p+sd*float(i)*.55,1.)*.25; float a2=1.-exp(-a*(2.2+den*2.6)); float lit=exp(-sh*1.9*den-a*.9*den); float pw=1.-exp(-a*5.); vec3 amb=L(vec3(d.x*.3,.75,d.z*.3))*1.05+L(vec3(d.x,.15,d.z))*.35; float hg=mix(.55,2.6,pow(max(mu,0.),7.)); float ov=smoothstep(.6,1.,cov); vec3 sc=sunC*.055*(1.-ov*.92); vec3 cc=sc*lit*(hg+.65)*mix(.7,1.,pw)+amb*(mix(1.25,.62,a*den*.9)); cc*=mix(1.,.86+.3*texture(uNoise,(p+cOff)/9.).r,ov); cc+=flash*vec3(.8,.85,1.2)*(.6+a); c=mix(c,cc,a2*fade); } }
   if(envOnly>.5&&d.y<0.){ vec3 up=L(vec3(0.,1.,0.))*.6+L(vec3(d.x,.2,d.z))*.5; vec3 g=(up*.9+sunC*max(sun.y,0.)*.32*(1.-smoothstep(.5,.9,cov)))*vec3(.17,.155,.13)*(1.-.5*uWet); c=mix(c,g,smoothstep(0.,-.06,d.y)); }
+  if(envOnly>.5){ float an=atan(d.x,d.z)/6.2831853+.5; float hz=.035+.10*texture(uNoise,vec2(an*3.,.31)).r+.09*step(.62,texture(uNoise,vec2(floor(an*64.)/64.*5.,.77)).g); float k=(1.-smoothstep(hz-.012,hz+.012,d.y))*smoothstep(-.03,.0,d.y); vec3 up=L(vec3(0.,1.,0.)); c=mix(c,(up*.35+sunC*max(sun.y,0.)*.07)*vec3(.20,.20,.17),k*.9); }
   if(envOnly>.5)c=mix(vec3(dot(c,vec3(.25,.5,.25))),c,.62)*1.12; o=vec4(min(c,vec3(3000.)),1.);}`;
 export class Sky {
   constructor(r, scene, q) {

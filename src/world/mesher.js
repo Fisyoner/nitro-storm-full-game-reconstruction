@@ -241,13 +241,13 @@ export class Mesher {
     out.road = RG.out(); if (lod === 0) { out.surf = surf.out(); out.walls = walls.out(); }
 
     // ---------------------------------------------------------------- buildings
-    const BG = new Geo({ bd: [4, Float32Array] }), mosques = new Buf(Float32Array, 64), feet = [], fp = new Buf(Float32Array, 1024); let real = 0;
+    const BG = new Geo({ bd: [4, Float32Array] }), mosques = new Buf(Float32Array, 64), feet = [], fp = new Buf(Float32Array, 1024), ow = new Buf(Float32Array, 1024); let real = 0;
     if (B) {
       const ids = B.grid.get((cx % 16) + (cz % 16) * 16) || [], bx = tx * TILE - ox, bz = tz * TILE - oz, dens = ids.length; real = dens;
       for (const id of ids) {
         let poly, mos, h, area, long = 0;
         if (id >= 0) { const q = B.rect, x = q.x[id] + bx, z = q.z[id] + bz, w = q.w[id] / 4, l = q.l[id] / 4, a = (q.a[id] / 255) * Math.PI, c = Math.cos(a), s = Math.sin(a); poly = [[-w, -l], [w, -l], [w, l], [-w, l]].map(([u, v]) => [x + u * c - v * s, z + u * s + v * c]); mos = q.mosque[id]; h = q.h[id] / 2; area = 4 * w * l; feet.push([x, z, Math.hypot(w, l)]); poly.r = [x, z, w, l, a]; }
-        else { const q = B.poly, i = -1 - id, x = q.x[i] + bx, z = q.z[i] + bz; poly = []; area = 0; let R = 0; for (let k = q.off[i]; k < q.off[i + 1]; k++) { const u = q.px[k] / 5, v = q.pz[k] / 5; poly.push([x + u, z + v]); R = Math.max(R, Math.hypot(u, v)); } for (let k = 0; k < poly.length; k++) { const [a, b] = poly[k], [c, d] = poly[(k + 1) % poly.length]; area += a * d - c * b; } area = Math.abs(area / 2); mos = q.mosque[i]; h = q.h[i] / 2; feet.push([x, z, R]); poly.r = [x, z, R, R, 0]; }
+        else { const q = B.poly, i = -1 - id, x = q.x[i] + bx, z = q.z[i] + bz; poly = []; area = 0; let R = 0; for (let k = q.off[i]; k < q.off[i + 1]; k++) { const u = q.px[k] / 5, v = q.pz[k] / 5; poly.push([x + u, z + v]); R = Math.max(R, Math.hypot(u, v)); } for (let k = 0; k < poly.length; k++) { const [a, b] = poly[k], [c, d] = poly[(k + 1) % poly.length]; area += a * d - c * b; } area = Math.abs(area / 2); mos = q.mosque[i]; h = q.h[i] / 2; feet.push([x, z, R]); poly.r = [x, z, R, R, 0]; poly.ol = 1; }
         // skip footprints that the (slightly widened) road surface would cut
         let bad = false; if (lod === 0) for (const [x, z] of poly) if (rdAt(x, z) < -1.5) { bad = true; break; } if (bad) continue;
         const sd = hash(Math.round(poly.r[0] * 3 + ox), Math.round(poly.r[1] * 3 + oz), 11);
@@ -266,7 +266,7 @@ export class Mesher {
     }
     function building(poly, h, area, sd, lod) {
       let g = 1e9, gt = -1e9; for (const [x, z] of poly) { const y = hAt(clamp(x, 0, CHUNK), clamp(z, 0, CHUNK)); g = Math.min(g, y); gt = Math.max(gt, y); } const y0 = g - 1.5, yb = (g + gt) / 2 + .1, fl = Math.max(1, Math.round(h / 3.05)), y1 = yb + h;
-      const r = poly.r; fp.p(r[0], r[1], r[2], r[3], r[4], y1); const kind = area > 1400 ? 2 : fl >= 3 ? 1 : 0, N = poly.length, ds = (k = 1) => { for (let i = 0; i < k; i++) BG.ex.bd.p(sd, fl, kind, 0); }, dr = (k, t) => { for (let i = 0; i < k; i++) BG.ex.bd.p(sd, fl, kind, t); };
+      const r = poly.r; if (poly.ol && poly.length > 3) { for (let k = 0; k < poly.length; k++) { const A = poly[k], C = poly[(k + 1) % poly.length]; ow.p(A[0], A[1], C[0], C[1], y1 - 200, y1); } } else fp.p(r[0], r[1], r[2], r[3], r[4], y1); const kind = area > 1400 ? 2 : fl >= 3 ? 1 : 0, N = poly.length, ds = (k = 1) => { for (let i = 0; i < k; i++) BG.ex.bd.p(sd, fl, kind, 0); }, dr = (k, t) => { for (let i = 0; i < k; i++) BG.ex.bd.p(sd, fl, kind, t); };
       // ensure outward winding
       let ar = 0; for (let i = 0; i < N; i++) { const a = poly[i], b = poly[(i + 1) % N]; ar += a[0] * b[1] - b[0] * a[1]; } if (ar < 0) poly.reverse();
       for (let i = 0; i < N; i++) { const a = poly[i], b = poly[(i + 1) % N], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .2) continue; const nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L; const q = BG.v(a[0], y0, a[1], nx, 0, nz, 0, y0 - yb); BG.v(b[0], y0, b[1], nx, 0, nz, L, y0 - yb); BG.v(b[0], y1, b[1], nx, 0, nz, L, h); BG.v(a[0], y1, a[1], nx, 0, nz, 0, h); dr(4, 8 * Math.min(4000, Math.round(L * 10))); BG.quad(q, q + 3, q + 2, q + 1);
@@ -283,7 +283,7 @@ export class Mesher {
         if (lod === 0 && fl > 2 && area > 90) { const [x, z] = r; rbox(x, yr + 1.3, z, 1.8, 1.3, 2.2, Math.cos(r[4]), Math.sin(r[4])); if (sd > .4) for (let q = 0; q < 3; q++) rbox(x + (q - 1) * 2.4, yr + .9, z + 3.6, .8, .07, .5, 1, 0, 4); } }
       function rbox(x, y, z, hx, hy, hz, dx, dz, t = 3) { const px = -dz, pz = dx, V = (a, b, d, nx, ny, nz) => BG.v(x + dx * a * hx + px * d * hz, y + b * hy, z + dz * a * hx + pz * d * hz, nx, ny, nz, 0, 0); const F = (A, B2, C, D, ...n) => { const i = V(...A, ...n); V(...B2, ...n); V(...C, ...n); V(...D, ...n); BG.quad(i, i + 1, i + 2, i + 3); dr(4, t); }; F([1, -1, 1], [1, -1, -1], [1, 1, -1], [1, 1, 1], dx, 0, dz); F([-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1], -dx, 0, -dz); F([-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1], px, 0, pz); F([1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1], -px, 0, -pz); F([-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1], 0, 1, 0); }
     }
-    out.build = BG.out(); if (lod === 0) out.foot = fp.out(); if (mosques.n) out.mosques = mosques.out();
+    out.build = BG.out(); if (lod === 0) { out.foot = fp.out(); out.edges = ow.out(); } if (mosques.n) out.mosques = mosques.out();
 
     // ---------------------------------------------------------------- vegetation  (x,y,z,scale,species,rnd)
     const V = new Buf(Float32Array, 4096), lon0 = (ox - 909312) / 1e6, coast = 0;

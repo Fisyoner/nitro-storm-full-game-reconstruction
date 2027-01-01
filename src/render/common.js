@@ -69,6 +69,7 @@ export function extend(mat, key, h, extra = {}) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GL_COMMON}\nvarying vec3 vW; varying vec3 vWN;\n${h.fpars || ''}`)
       .replace('#include <map_fragment>', `#include <map_fragment>\n${h.color || ''}`).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${h.rough || ''}`).replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${h.metal || ''}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${h.normal || ''}`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${h.emis || ''}`)
+      .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>\n${h.phys || ''}`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n{vec3 wnn=inverseTransformDirection(normal,viewMatrix);reflectedLight.indirectDiffuse+=lampLight(vW,wnn)*BRDF_Lambert(material.diffuseColor);}\n${h.spec || ''}`)
       .replace('#include <dithering_fragment>', `#include <dithering_fragment>\n${h.end || ''}`);
   };
