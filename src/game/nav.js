@@ -14,11 +14,12 @@ export class Nav {
   constructor(world) { this.w = world; this.r = null; this.say = () => {}; this.busy = false; }
   get on() { return !!this.r; }
   async go(from, dest, opt = {}) { // dest {x,z,n}
-    this.busy = true; try { const r = await this.w.route([from.x, from.z], [dest.x, dest.z], opt); if (!r) return null; this.dest = dest; this.opt = opt; this.set(r); return r; } finally { this.busy = false; } }
+    this.busy = true; try { const r = await this.w.route([from.x, from.z], [dest.x, dest.z], { ...opt, fine: 9000 }); if (!r) return null; this.dest = dest; this.opt = opt; this.set(r); return r; } finally { this.busy = false; } }
   set(r) { this.r = r; this.path = new Path(r.pts); this.man = maneuvers(this.path, r.steps); this.mi = 0; this.d = 0; this.off = 0; this.offT = 0; this.told = {}; this.avg = r.dist / Math.max(1, r.time); this.ver = (this.ver || 0) + 1; }
   clear() { this.r = null; this.path = null; this.ver = (this.ver || 0) + 1; }
   update(dt, x, z) { if (!this.r) return; const q = this.path.near(x, z, this.off > 120); this.d = q.d; this.off = q.off; while (this.mi < this.man.length - 1 && this.man[this.mi].at < this.d - 4) { this.mi++; this.told = {}; } const m = this.man[this.mi], g = m.at - this.d; this.cur = { m, g, left: this.path.len - this.d, time: (this.path.len - this.d) / this.avg, next: this.man[this.mi + 1] };
     for (const k of [1000, 300, 60]) if (g < k && g > k * .45 && !this.told[k]) { for (const j of [1000, 300, 60]) if (j >= k) this.told[j] = 1; this.say((k > 60 ? fmtD(g) + ' sonra ' : '') + m.text.toLocaleLowerCase('tr') + (nm(m.name) && m.ic !== 'f' ? ', ' + nm(m.name) : '')); break; }
     if (this.path.len - this.d < 22) { this.say('Hedefinize ulaştınız'); this.arrived = this.dest; this.clear(); return; }
+    if (this.r.fine < this.path.len - 5 && this.d > this.r.fine - 4000 && !this.fb) { this.fb = true; const r = this.r, d = this.d; this.w.refine(r, Math.max(0, r.fine - 50), r.fine + 9000).then((q) => { if (this.r !== r) return; const o = { said: this.told, at: this.man[this.mi]?.text, arr: this.avg }; this.set(q); this.path.near(x, z, true); this.d = this.path.near(x, z, true).d; while (this.mi < this.man.length - 1 && this.man[this.mi].at < this.d - 4) this.mi++; this.told = o.said; this.avg = o.arr; }, () => {}).finally(() => (this.fb = false)); }
     this.offT = this.off > 40 ? this.offT + dt : 0; if (this.offT > 3 && !this.busy) { this.offT = -6; this.say('Rota yeniden hesaplanıyor'); this.go({ x, z }, this.dest, this.opt); } }
 }
