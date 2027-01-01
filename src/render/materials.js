@@ -74,7 +74,7 @@ export async function buildMaterials(q) {
     color: /* glsl */`
       vec2 P=vW.xz+uOrg,D=vW.xz; float u=vR.x,v=vR.y,hw=v0.x,au=abs(u); float ck=v0.y; bool link=ck>15.5; float cls=floor(mod(ck+.5,16.)); float lanes=abs(v0.z); bool ow=v0.z<0.; float fl=v0.w+.5; bool lamp=mod(floor(fl),2.)>.5,tun=fl>1.9; float dj=min(v1.x,v1.y); float dist=length(vW-uEye);
       vec4 nz=texture(uNoise,P/61.),nb=texture(uNoise,P/411.); vec3 wn=normalize(vWN);
-      vec3 c1=texture(tAd,D/3.2).rgb,c2=texture(tA2,D/5.12+.21).rgb; float mixk=smoothstep(.42,.6,nb.r+nz.g*.15); vec3 base=mix(c1*1.02,c2*.95,mixk);
+      vec3 c1=texture(tAd,D/3.2).rgb,c2=texture(tA2,D/5.12+.21).rgb; { vec3 mA=textureLod(tA2,D/5.12,8.).rgb; c2=max(mix(c2,mA,.35),mA*.74); mA=textureLod(tAd,D/3.2,8.).rgb; c1=max(c1,mA*.66); } float mixk=smoothstep(.42,.6,nb.r+nz.g*.15); vec3 base=mix(c1*1.02,c2*.95,mixk);
       float l=dot(base,vec3(.33)); base=mix(base,vec3(l),.55); float age=cls<1.5?.15:cls<4.5?.5:.95; base*=mix(.80,1.24,age*.6+.4*nb.g)*mix(.9,1.12,nz.r); base=mix(vec3(.088),base,smoothstep(420.,120.,dist)*.85+.15);
       // wheel-path polish and oil lines
       float sh=cls<.5?1.9:cls<1.5?1.5:cls<2.5?1.:cls<3.5?.6:.25; if(link)sh=.8; float use=hw-sh; float lw=(2.*use)/max(1.,lanes); float lf=abs(fract((u+use)/lw)-.5)*lw; float inl=step(au,use); float tr=inl*(smoothstep(.55,.15,abs(lf-.78))); base*=1.-.14*tr*(.6+.6*nz.g); base*=1.-.10*inl*smoothstep(.5,.1,lf);
@@ -127,7 +127,7 @@ export async function buildMaterials(q) {
           #endif
           E=warm*lit*(.28+.5*h11(wid*41.)); 
           if(door){glass=s3>.5?vec3(.20,.10,.05):vec3(.10,.11,.12);E*=0.;} 
-          float gl=in_*(1.-fr); gR=mix(gR,door?.5:.06,gl); col=mix(col,glass,gl); float mull=shop?0.:band(fu,0.,.035)*step(.6,hs.x)*in_; vec3 fcol=s3>.3?vec3(.80):vec3(.16,.13,.11); if(kind>1.5||shop)fcol=vec3(.12,.125,.13); col=mix(col,fcol,max(fr,mull)*step(sdw,.06)); gR=mix(gR,.4,max(fr,mull)*in_); gE+=E*gl*(1.-mull)*uNight*.55*(shop?1.7:1.); gE+=E*gl*(shop?.08:.02)*(1.-uNight)*vis;
+          float gl=in_*(1.-fr); gR=mix(gR,door?.5:.06,gl); col=mix(col,glass,gl); float mull=shop?0.:band(fu,0.,.035)*step(.6,hs.x)*in_; vec3 fcol=s3>.3?vec3(.80):vec3(.16,.13,.11); if(kind>1.5||shop)fcol=vec3(.12,.125,.13); col=mix(col,fcol,max(fr,mull)*step(sdw,.06)); gR=mix(gR,.4,max(fr,mull)*in_); gE+=E*gl*(1.-mull)*uNight*.55*(shop?.62:1.); gE+=E*gl*(shop?.08:.02)*(1.-uNight)*vis;
           float dpn=smoothstep(.10,.0,abs(sdw))*vis*step(dist,90.); gN=normalize(gN+(abs(a.x)>abs(a.y)?T*sign(w.x):vec3(0.,sign(w.y),0.))*-.0*dpn);
           if(shop&&fy>2.42){ float bid=floor(h11(wid*7.7)*32.); vec2 q=vec2(.5-fu/bw,(fy-2.42)/(fh-2.42)); vec3 sg=texture(tSh,vec2((mod(bid,2.)+clamp(q.x,.01,.99))*.5,1.-(floor(bid*.5)+1.-clamp(q.y,.03,.97))/16.)).rgb; col=mix(col,sg*.8,step(.02,q.x)*step(q.x,.98)); gR=.4; gE+=sg*uNight*step(h11(wid*3.1),.8)*(hr<23.||hr>23.9?1.:.3)*.9; }
         }

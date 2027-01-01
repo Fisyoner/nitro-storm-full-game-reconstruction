@@ -1,7 +1,7 @@
 // Shared uniforms, noise, cascaded sun shadow + light-map hooks used by every material.
 import * as THREE from 'three';
 export const U = {
-  uTime: { value: 0 }, uWet: { value: 0 }, uPud: { value: 0 }, uSnow: { value: 0 }, uSnowLine: { value: 9000 }, uNight: { value: 0 }, uHour: { value: 12 }, uDry: { value: .5 }, uSpring: { value: .5 }, uAutumn: { value: 0 }, uWinter: { value: 0 },
+  uTime: { value: 0 }, uWet: { value: 0 }, uPud: { value: 0 }, uSnow: { value: 0 }, uSnowLine: { value: 9000 }, uNight: { value: 0 }, uCity: { value: 0 }, uHour: { value: 12 }, uDry: { value: .5 }, uSpring: { value: .5 }, uAutumn: { value: 0 }, uWinter: { value: 0 },
   uOrg: { value: new THREE.Vector2() }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uEye: { value: new THREE.Vector3() }, uWind: { value: new THREE.Vector2(.6, .3) },
   uNoise: { value: null }, uRefl: { value: null }, uReflOn: { value: 0 }, uReflY: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) },
   uLM: { value: null }, uLMc: { value: new THREE.Vector4(0, 0, 1 / 256, 0) }, uHole: { value: new THREE.Vector4(1, 1, -1, -1) }, uCabin: { value: 0 }, uLightning: { value: 0 },

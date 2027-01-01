@@ -1,0 +1,7 @@
+import { open, suite } from './lib.mjs';
+// a hyper car at full speed must not outrun the map: real-time pace, straight motorway
+suite('Yüksek hız: harita araca yetişir', async () => {
+  const S = await open('at=32.2,40.78&scale=.3', { size: { width: 480, height: 300 } });
+  const r = await S.ev(async () => { T.stub(); G.drive(); G.traffic.on = false; G.traffic.density = 0; const { Path } = await import('/src/game/nav.js'), q = await G.W.route(fwd(32.2, 40.78), fwd(32.6, 40.25), { fine: 1e9, snap: 0 }), p = new Path(q.pts), o = p.at(5, {}); await G.moveTo({ x: o.x, z: o.z, y: await G.roadY(o.x, o.z), yaw: 0 }); const V = 110, s = { holes: 0, under: 0, n: 0, len: Math.round(p.len) }; let t0 = performance.now(), d = 5; while (d < Math.min(p.len - 50, 5000)) { await new Promise((r) => setTimeout(r, 16)); const t = performance.now(), dt = Math.min(.1, (t - t0) / 1e3); t0 = t; d += V * dt; p.at(d, o); G.W.setCenter(o.x, o.z, false, o.tx * V, o.tz * V); G.W.update(dt, t / 1e3); s.n++; if (!G.W.ready0(o.x, o.z)) s.holes++; if (!G.W.chunks.get([...G.W.chunks.keys()].find((k) => { const c = G.W.chunks.get(k); return c.cx === Math.floor(o.x / 512) && c.cz === Math.floor(o.z / 512); }))?.hgt) s.under++; } return s; });
+  S.ok('400 km/sa hızda aracın altı hep yüklü', r.len > 4000 && r.under === 0, r); S.ok('çevre karolarının en az %97\'si zamanında', r.holes / r.n < .03, (r.holes / r.n).toFixed(3)); await S.done();
+});
