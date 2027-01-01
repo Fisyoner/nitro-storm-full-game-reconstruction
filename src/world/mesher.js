@@ -19,7 +19,8 @@ class Geo { // pos3 nrm3(i8) uv2 + extra float attributes
   v(x, y, z, nx, ny, nz, u, v) { this.pos.p(x, y, z); this.nrm.p(nx * 127, ny * 127, nz * 127, 0); this.uv.p(u, v); return this.nv - 1; }
   tri(a, b, c) { this.idx.p(a, b, c); }
   quad(a, b, c, d) { this.idx.p(a, b, c, a, c, d); }
-  out() { if (!this.idx.n) return null; const o = { pos: this.pos.out(), nrm: this.nrm.out(), uv: this.uv.out(), idx: this.nv < 65536 ? Uint16Array.from(this.idx.a.subarray(0, this.idx.n)) : this.idx.out(), ex: {} }; for (const k in this.ex) o.ex[k] = [this.ex[k].out(), this.sz[k][0], !!this.sz[k][2]]; return o; }
+  wind() { const P = this.pos.a, N = this.nrm.a, I = this.idx.a; for (let i = 0; i < this.idx.n; i += 3) { const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3, n = I[i] * 4, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2]; if ((uy * vz - uz * vy) * N[n] + (uz * vx - ux * vz) * N[n + 1] + (ux * vy - uy * vx) * N[n + 2] < 0) { const t = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = t; } } }
+  out() { if (!this.idx.n) return null; this.wind(); const o = { pos: this.pos.out(), nrm: this.nrm.out(), uv: this.uv.out(), idx: this.nv < 65536 ? Uint16Array.from(this.idx.a.subarray(0, this.idx.n)) : this.idx.out(), ex: {} }; for (const k in this.ex) o.ex[k] = [this.ex[k].out(), this.sz[k][0], !!this.sz[k][2]]; return o; }
 }
 
 export class TileCache {
@@ -119,7 +120,7 @@ export class Mesher {
     const ox = cx * CHUNK, oz = cz * CHUNK, M = 140, T = await this.tiles(ox - M, oz - M, ox + CHUNK + M, oz + CHUNK + M);
     const tx = Math.floor(ox / TILE), tz = Math.floor(oz / TILE), me = T.get(tx + '_' + tz);
     const B = lod < 2 ? await this.c.get('b', tx, tz) : null;
-    const base = Mesher.patch(T, ox - 64, oz - 64, ox + CHUNK + 64, oz + CHUNK + 64), lc = (x, z) => Mesher.lcAt(T, Math.floor((x + ox) / 64), Math.floor((z + oz) / 64));
+    const baseA = Mesher.patch(T, ox - 64, oz - 64, ox + CHUNK + 64, oz + CHUNK + 64), base = (x, z) => baseA(x + ox, z + oz), lc = (x, z) => Mesher.lcAt(T, Math.floor((x + ox) / 64), Math.floor((z + oz) / 64));
     const fine = lod === 0, near = Mesher.edges(T, ox - 90, oz - 90, ox + CHUNK + 90, oz + CHUNK + 90, ox, oz, lod === 0 ? 8 : lod === 1 ? 7 : 4, fine);
     const own = near.filter((e) => { const r = e.r, mx = (r.x[e.i] + r.x[e.i + 1]) / 2 + r.tx * TILE - ox, mz = (r.z[e.i] + r.z[e.i + 1]) / 2 + r.tz * TILE - oz; return mx >= 0 && mx < CHUNK && mz >= 0 && mz < CHUNK; });
     const out = { cx, cz, lod };
@@ -161,7 +162,7 @@ export class Mesher {
       for (const [dx, dz] of [[-20, -20], [20, -20], [-20, 20], [20, 20]]) { const c = lc(x + jx + dx, z + jz + dz); a[c === 0 ? 6 : c === 1 ? 3 : c === 2 ? 2 : c === 3 || c === 11 ? 5 : c === 4 ? 4 : c === 5 || c === 8 || c === 10 ? 0 : c === 6 ? 1 : c === 9 ? 2 : 4] += .25; }
       for (let q = 0; q < 4; q++) { w0[o * 4 + q] = a[q] * 255; w1[o * 4 + q] = q < 3 ? a[4 + q] * 255 : 255 * (1 - smooth(0, 7, rd[o])); }
     }
-    for (let k = 0; k < G; k++) for (let i = 0; i < G; i++) { const a = k * n + i, b = a + 1, c = a + n, d = c + 1; if (hole[a] + hole[b] + hole[c] + hole[d]) { if (hole[a] + hole[b] + hole[c] + hole[d] >= 1) continue; } if ((i + k) & 1) ti.p(a, c, b, b, c, d); else ti.p(a, c, d, a, d, b); }
+    for (let k = 0; k < G; k++) for (let i = 0; i < G; i++) { const a = k * n + i, b = a + 1, c = a + n, d = c + 1; if (hole[a] + hole[b] + hole[c] + hole[d]) { if (hole[a] + hole[b] + hole[c] + hole[d] >= 1) continue; } if ((i + k) & 1) ti.p(a, c, b, b, c, d); else ti.p(a, c, d, a, d, b); } // counter-clockwise seen from above
     let sv = n * n;
     const grow = (A, m) => { const B2 = new A.constructor((n * n + 8 * G) * m); B2.set(A.subarray(0, n * n * m)); return B2; }; const T_ = [grow(tp, 3), grow(tn, 4), grow(w0, 4), grow(w1, 4)];
     { let [a, b, c, d] = T_; const s2 = (o, o2, flip) => { const q = sv; for (const v of [o, o2]) { a[sv * 3] = a[v * 3]; a[sv * 3 + 1] = a[v * 3 + 1] - (lod ? 30 : 10); a[sv * 3 + 2] = a[v * 3 + 2]; for (let m = 0; m < 4; m++) { b[sv * 4 + m] = b[v * 4 + m]; c[sv * 4 + m] = c[v * 4 + m]; d[sv * 4 + m] = d[v * 4 + m]; } sv++; } flip ? ti.p(o, o2, q, o2, q + 1, q) : ti.p(o, q, o2, o2, q, q + 1); };
@@ -268,7 +269,7 @@ export class Mesher {
       const r = poly.r; fp.p(r[0], r[1], r[2], r[3], r[4], y1); const kind = area > 1400 ? 2 : fl >= 3 ? 1 : 0, N = poly.length, ds = (k = 1) => { for (let i = 0; i < k; i++) BG.ex.bd.p(sd, fl, kind, 0); }, dr = (k, t) => { for (let i = 0; i < k; i++) BG.ex.bd.p(sd, fl, kind, t); };
       // ensure outward winding
       let ar = 0; for (let i = 0; i < N; i++) { const a = poly[i], b = poly[(i + 1) % N]; ar += a[0] * b[1] - b[0] * a[1]; } if (ar < 0) poly.reverse();
-      for (let i = 0; i < N; i++) { const a = poly[i], b = poly[(i + 1) % N], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .2) continue; const nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L; const q = BG.v(a[0], y0, a[1], nx, 0, nz, 0, y0 - yb); BG.v(b[0], y0, b[1], nx, 0, nz, L, y0 - yb); BG.v(b[0], y1, b[1], nx, 0, nz, L, h); BG.v(a[0], y1, a[1], nx, 0, nz, 0, h); ds(4); BG.quad(q, q + 3, q + 2, q + 1);
+      for (let i = 0; i < N; i++) { const a = poly[i], b = poly[(i + 1) % N], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .2) continue; const nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L; const q = BG.v(a[0], y0, a[1], nx, 0, nz, 0, y0 - yb); BG.v(b[0], y0, b[1], nx, 0, nz, L, y0 - yb); BG.v(b[0], y1, b[1], nx, 0, nz, L, h); BG.v(a[0], y1, a[1], nx, 0, nz, 0, h); dr(4, 8 * Math.min(4000, Math.round(L * 10))); BG.quad(q, q + 3, q + 2, q + 1);
         // real balconies on apartment fronts
         if (lod === 0 && kind === 1 && L > 9 && hash(i, Math.round(sd * 1e6), 9) < .55) { const nb = L > 17 ? 2 : 1, bw = Math.min(3.4, L / nb - 3); for (let b2 = 0; b2 < nb; b2++) { const t = (b2 + .5) / nb, mx = a[0] + (b[0] - a[0]) * t, mz = a[1] + (b[1] - a[1]) * t, dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L; for (let f = 1; f < fl; f++) bal(mx + nx * .62, yb + f * 3.05, mz + nz * .62, bw / 2, dx, dz, nx, nz); } } }
       function bal(x, y, z, hw, dx, dz, nx, nz) { const c = (u, v, h) => [x + dx * u * hw + nx * v * .62, y + h, z + dz * u * hw + nz * v * .62]; const f = (A, B2, C, D, a, b, c2) => { const q = BG.v(...A, a, b, c2, 0, 0); BG.v(...B2, a, b, c2, 1, 0); BG.v(...C, a, b, c2, 1, 1); BG.v(...D, a, b, c2, 0, 1); dr(4, 3); BG.quad(q, q + 1, q + 2, q + 3); }; f(c(-1, 1, -.15), c(-1, 1, .95), c(1, 1, .95), c(1, 1, -.15), nx, 0, nz); f(c(1, 1, -.15), c(1, 1, .95), c(1, -1, .95), c(1, -1, -.15), dx, 0, dz); f(c(-1, -1, -.15), c(-1, -1, .95), c(-1, 1, .95), c(-1, 1, -.15), -dx, 0, -dz); f(c(-1, -1, 0), c(-1, 1, 0), c(1, 1, 0), c(1, -1, 0), 0, 1, 0); f(c(-1, 1, -.15), c(-1, -1, -.15), c(1, -1, -.15), c(1, 1, -.15), 0, -1, 0); }
@@ -291,7 +292,7 @@ export class Mesher {
         const ux = Math.round((gx_ * step + ox) / step), uz = Math.round((gz * step + oz) / step), a = hash(ux, uz, 31), x = (gx_ + a) * step, z = (gz + hash(ux, uz, 32)) * step; if (x >= CHUNK || z >= CHUNK) continue; const c = lc(x + (a - .5) * 50, z + (hash(ux, uz, 33) - .5) * 50), q = hash(ux, uz, 34);
         const cl = vnoise((x + ox) / 90, (z + oz) / 90, 5), den = c === 1 ? .55 + cl * .4 : c === 6 ? .05 + cl * .07 : c === 5 ? .03 + cl * .06 : c === 2 ? .012 : c === 9 ? .5 : c === 10 ? .3 : c === 3 ? .1 : c === 4 ? .006 : 0; if (q > den * (lod ? 1.2 : 1)) continue;
         if (rdAt(x, z) < 3.2) continue; let hit = false; for (const f of feet) if (Math.abs(f[0] - x) < f[2] + 1.6 && Math.abs(f[1] - z) < f[2] + 1.6) { hit = true; break; } if (hit) continue; const y = hAt(x, z); if (y < .6) continue; const r = hash(ux, uz, 35), alt = y;
-        let sp, sc; if (c === 1) { const con = smooth(500, 1300, alt) * .75 + .15; if (r < con) { sp = alt > 1000 ? (r * 7 % 1 < .5 ? 0 : 1) : 1; sc = 9 + hash(ux, uz, 36) * 10; } else { sp = 2 + Math.floor(hash(ux, uz, 37) * 3); sc = 6 + hash(ux, uz, 36) * 7; } } else if (c === 6 || c === 5) { sp = r < .5 ? 7 : 4; sc = r < .5 ? 1.2 + r * 2 : 2.5 + r * 3; } else if (c === 9) { sp = 4; sc = 3.4 + r * 1.2; } else { sp = [2, 3, 4, 6, 1][Math.floor(r * 5)]; sc = 5 + hash(ux, uz, 36) * 5; }
+        let sp, sc; if (c === 1) { const con = smooth(500, 1300, alt) * .75 + .15; if (r < con) { sp = alt > 1000 ? (r * 7 % 1 < .5 ? 0 : 1) : 1; sc = 9 + hash(ux, uz, 36) * 10; } else { sp = 2 + Math.floor(hash(ux, uz, 37) * 3); sc = 6 + hash(ux, uz, 36) * 7; } } else if (c === 6 || c === 5) { sp = r < .16 ? 7 : 2 + Math.floor(r * 17) % 3; sc = r < .16 ? 1.1 + r * 3 : 2.2 + r * 3.4; } else if (c === 9) { sp = 4; sc = 3.4 + r * 1.2; } else { sp = [2, 3, 4, 6, 1][Math.floor(r * 5)]; sc = 5 + hash(ux, uz, 36) * 5; }
         V.p(x, y - .1, z, sc * (lod ? 1.15 : 1), sp, hash(ux, uz, 38)); if (lod === 0 && rdAt(x, z) < 26 && sp !== 7) colliders.p(x, z, .12 + sc * .018, y + sc * .6);
       }
       // roadside avenue trees in towns
