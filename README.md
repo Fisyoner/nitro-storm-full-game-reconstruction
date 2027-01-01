@@ -1,4 +1,4 @@
-# Türkiye Sürüş Simülatörü
+# Anadolu Sürüş – Türkiye Sürüş Simülatörü
 
 Gerçek harita verisiyle kurulmuş, tarayıcıda çalışan açık dünya sürüş oyunu. Zorunlu görev ve kilitli içerik yoktur. Bir araç seç, Türkiye'nin istediğin yerine git ve sür.
 

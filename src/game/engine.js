@@ -3,10 +3,10 @@ import * as THREE from 'three';
 import { U, makeNoise, patchChunks } from '../render/common.js';
 import { buildMaterials } from '../render/materials.js'; import { buildProps } from '../render/props.js'; import { Sky } from '../render/sky.js'; import { Post } from '../render/post.js'; import { World } from '../world/world.js';
 export const QUALITY = {
-  dusuk: { n: 'Düşük', scale: .7, rings: [1, 2, 4], far: 1, cascades: 1, shadow: 1024, env: 64, msaa: 0, ao: 0, volume: 0, mblur: 0, bloom: 4, refl: 0, interior: 0, aniso: 2, terrain: 0, workers: 1, lmap: 384, grass: 0, traffic: 10, mirrors: 0, maxPR: 1 },
-  orta: { n: 'Orta', scale: .85, rings: [1, 3, 6], far: 2, cascades: 2, shadow: 1024, env: 128, msaa: 0, ao: 0, volume: 0, mblur: 1, bloom: 5, refl: .25, interior: 0, aniso: 4, terrain: 1, workers: 2, lmap: 512, grass: .4, traffic: 18, mirrors: 1, maxPR: 1.25 },
-  yuksek: { n: 'Yüksek', scale: 1, rings: [1, 3, 8], far: 3, cascades: 3, shadow: 2048, env: 256, msaa: 0, ao: 1, volume: 10, mblur: 1, bloom: 6, refl: .5, interior: 1, aniso: 8, terrain: 1, workers: 2, lmap: 640, grass: .8, traffic: 28, mirrors: 1, maxPR: 1.5 },
-  ultra: { n: 'Ultra', scale: 1, rings: [2, 4, 9], far: 4, cascades: 3, shadow: 2048, env: 256, msaa: 4, ao: 1, volume: 18, mblur: 1, bloom: 6, refl: .75, interior: 1, aniso: 16, terrain: 2, workers: 3, lmap: 768, grass: 1, traffic: 40, mirrors: 1, maxPR: 2 },
+  dusuk: { n: 'Düşük', scale: .7, rings: [1, 2, 4], far: 1, cascades: 1, shadow: 1024, env: 64, msaa: 0, ao: 0, volume: 0, mblur: 0, bloom: 4, refl: 0, interior: 0, aniso: 2, terrain: 0, workers: 1, lmap: 384, grass: 0, traffic: 16, mirrors: 0, maxPR: 1 },
+  orta: { n: 'Orta', scale: .85, rings: [1, 3, 6], far: 2, cascades: 2, shadow: 1024, env: 128, msaa: 0, ao: 0, volume: 0, mblur: 1, bloom: 5, refl: .25, interior: 0, aniso: 4, terrain: 1, workers: 2, lmap: 512, grass: .4, traffic: 28, mirrors: 1, maxPR: 1.25 },
+  yuksek: { n: 'Yüksek', scale: 1, rings: [1, 3, 8], far: 3, cascades: 3, shadow: 2048, env: 256, msaa: 0, ao: 1, volume: 10, mblur: 1, bloom: 6, refl: .5, interior: 1, aniso: 8, terrain: 1, workers: 2, lmap: 640, grass: .8, traffic: 42, mirrors: 1, maxPR: 1.5 },
+  ultra: { n: 'Ultra', scale: 1, rings: [2, 4, 9], far: 4, cascades: 3, shadow: 2048, env: 256, msaa: 4, ao: 1, volume: 18, mblur: 1, bloom: 6, refl: .75, interior: 1, aniso: 16, terrain: 2, workers: 3, lmap: 768, grass: 1, traffic: 60, mirrors: 1, maxPR: 2 },
 };
 import { Spans } from '../world/spans.js'; export { LR } from '../render/layers.js'; import { LR } from '../render/layers.js';
 export class Engine {

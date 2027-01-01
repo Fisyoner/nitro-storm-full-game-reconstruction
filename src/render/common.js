@@ -22,7 +22,7 @@ float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return f
 vec2 h22(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
 float aastep(float e,float x){float w=max(fwidth(x)*.75,1e-5);return smoothstep(e-w,e+w,x);}
 float band(float x,float c,float hw){float w=fwidth(x)*.75+1e-5;return smoothstep(-hw-w,-hw+w,x-c)*(1.-smoothstep(hw-w,hw+w,x-c))*min(1.,hw*2./(w*1.2));}
-vec3 lampLight(vec3 wp,vec3 n){vec2 q=(wp.xz-uLMc.xy)*uLMc.z;if(max(abs(q.x),abs(q.y))>.98)return vec3(0.);vec4 t=texture(uLM,q*.5+.5);float s=max(max(t.r,t.g),t.b);if(s<1e-4)return vec3(0.);float y0=t.a/s+uLMc.w;float dy=wp.y-y0;return t.rgb*smoothstep(13.,3.,abs(dy-1.))*(.3+.7*max(n.y,0.)+.35*(1.-abs(n.y)));}
+vec3 lampLight(vec3 wp,vec3 n){vec2 q=(wp.xz-uLMc.xy)*uLMc.z;if(max(abs(q.x),abs(q.y))>.98)return vec3(0.);vec4 t=texture(uLM,q*.5+.5);float s=max(max(t.r,t.g),t.b);if(s<1e-4)return vec3(0.);float y0=t.a/s+uLMc.w;float dy=wp.y-y0;return t.rgb*smoothstep(13.,3.,abs(dy-1.))*(.16+.84*max(n.y,0.)+.2*(1.-abs(n.y)));}
 `;
 const C = THREE.ShaderChunk; let patched = false;
 // three directional lights form one sun with three shadow cascades
