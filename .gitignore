@@ -3,3 +3,5 @@ dist
 tests/e2e/shots
 __pycache__
 test-results/
+android/build/
+android/*.jks

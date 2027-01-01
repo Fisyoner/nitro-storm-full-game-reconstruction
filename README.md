@@ -79,3 +79,14 @@ npm run test:e2e -- surus yaris   # yalnızca seçilen takımlar
 - Yükseklik: AWS Terrain Tiles (Terrarium)
 - Dokular ve gökyüzü: Poly Haven (CC0)
 - Cami modeli: PicoBerry (CC BY 4.0)
+
+## Android (APK)
+
+`android/derle.sh` oyunu ve bütün haritayı tek bir APK'ya koyar (yaklaşık 200 MB, Android 8.0+, internet gerektirmez). Uygulama, paketteki dosyaları yalnızca telefonun kendi içinden erişilen küçük bir sunucuyla WebView'e verir.
+
+```bash
+sudo apt install aapt apksigner zipalign dalvik-exchange   # ayrıca Node ve JDK
+npm install && android/derle.sh                            # → android/build/anadolu-surus.apk
+```
+
+İmza anahtarı `android/anahtar.jks` ilk derlemede oluşur ve depoya konmaz. Saklayın: başka anahtarla imzalanan sürüm eskisinin üzerine kurulamaz. Yeni sürümde `AndroidManifest.xml` içindeki `versionCode` artırılmalıdır.
