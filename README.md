@@ -23,7 +23,7 @@ Telefonda oynamak için bilgisayarda `npm run build && npm start` çalıştır, 
 | Yollar | Yaklaşık 800 bin km: otoyol, devlet yolu, sokak, köy yolu, köprü, tünel |
 | Binalar | Yaklaşık 4,25 milyon gerçek bina izi |
 | Arazi | Gerçek yükseklik modeli ve arazi örtüsü |
-| Araçlar | 71 markadan 483 araç ve donanım; oyun içinden yenisi eklenebilir |
+| Araçlar | 75 markadan 491 model, 795 araç ve donanım; her model için Blender'da üretilmiş gövde; oyun içinden yenisi eklenebilir |
 | Yarışlar | Sokak, otoyol, pist, drift, zamana karşı ve dağ türlerinde 14 isteğe bağlı parkur |
 
 - **Sürüş:** manuel, otomatik, yarı otomatik ve sıralı şanzıman; debriyaj ve stop etme; P/R/N/D; ABS, ESP ve çekiş kontrolü; süspansiyon, lastik ve ağırlık transferi; hasar ve yakıt.
@@ -50,7 +50,7 @@ Tuşların tümü **Ayarlar → Kontroller** bölümünden değiştirilebilir. O
 
 ## Bilinen sınırlar
 
-- Araç gövdeleri ve iç mekânlar ölçülere göre üretilen **temsili** modellerdir; gerçek araçların birebir kopyası değildir. Marka logosu kullanılmaz. Teknik değerler yuvarlanmıştır.
+- Araç gövdeleri Blender'da gerçek ölçülere, gövde tipine ve döneme göre betikle üretilen **temsili** modellerdir (iç mekânlar oyunda üretilir); gerçek araçların birebir kopyası değildir. Marka logosu kullanılmaz. Teknik değerler yuvarlanmıştır.
 - Dünyadaki bütün araçlar yoktur. Katalog genişletilebilir, ama eksiktir.
 - Bina izi olmayan yerleşimlerde sokak boyu yapılar yordamsal olarak doldurulur. Cepheler her yerde temsilidir.
 - Yol verisindeki eksik ve hatalar oyuna da yansır. Karmaşık kavşakların birkaç noktasında şeritler arasında yarım metreye varan basamaklar kalmıştır.
@@ -60,10 +60,23 @@ Tuşların tümü **Ayarlar → Kontroller** bölümünden değiştirilebilir. O
 ## Testler
 
 ```bash
-npm test                          # birim testleri: veri, fizik, trafik, rota, ağ örgüsü
+npm test                          # birim testleri: veri, araç modelleri, fizik, trafik, rota, ağ örgüsü
 npm run test:e2e                  # tarayıcıda uçtan uca testler (Playwright ve Chromium gerekir)
 npm run test:e2e -- surus yaris   # yalnızca seçilen takımlar
 ```
+
+## Araç modelleri (Blender)
+
+Gövdeler, farlar, ızgaralar ve jantlar `tools/blender/cars` içindeki Blender betikleriyle üretilir ve `public/assets/cars` altına paketlenir. Yalnızca modelleri veya kataloğu değiştirirken gerekir:
+
+```bash
+pip install bpy                                              # Python modülü olarak Blender
+node tools/blender/cars/list.mjs list.json                   # katalogdaki gövdeler
+python tools/blender/cars/export.py list.json raw 0/1        # modelle (0/4 … 3/4 ile dört parçaya bölünebilir)
+node tools/blender/cars/pack.mjs raw list.json               # sadeleştir, sıkıştır, paketle
+```
+
+Tek bir modele özgü oran ve yüz ayarları `models.py` içindedir.
 
 ## Yapı
 
@@ -82,7 +95,7 @@ npm run test:e2e -- surus yaris   # yalnızca seçilen takımlar
 
 ## Android (APK)
 
-`android/derle.sh` oyunu ve bütün haritayı tek bir APK'ya koyar (yaklaşık 200 MB, Android 8.0+, internet gerektirmez). Uygulama, paketteki dosyaları yalnızca telefonun kendi içinden erişilen küçük bir sunucuyla WebView'e verir.
+`android/derle.sh` oyunu ve bütün haritayı tek bir APK'ya koyar (yaklaşık 250 MB, Android 8.0+, internet gerektirmez). Uygulama, paketteki dosyaları yalnızca telefonun kendi içinden erişilen küçük bir sunucuyla WebView'e verir.
 
 ```bash
 sudo apt install aapt apksigner zipalign dalvik-exchange   # ayrıca Node ve JDK

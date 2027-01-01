@@ -301,8 +301,199 @@ Daewoo;Lanos;T100;1997-2002;sedan;round;424,168,143,252;1.5:86/130/1050/F/5M/B4/
 Daewoo;Nexia;I;1994-2008;sedan;round;448,166,139,252;1.5:75/123/970/F/5M/B4/163/12.5
 Isuzu;D-Max;III;2019-;pickup;mod;527,187,179,313;1.9 D 4x4:163/360/2000/4/6A/D4/180/12.7
 SsangYong;Torres;I;2022-;suv;box;470,189,171,268;1.5 T-GDI:163/280/1520/F/6A/B4/191/10.5
+Renault;Fluence;I;2009-2016;sedan;round;462,181,148,270;1.5 dCi:110/240/1290/F/6M/D4/185/11.9|1.6 16V:110/151/1225/F/5M/B4/185/11.7
+Renault;Clio Symbol;I;1999-2008;sedan;round;415,164,144,247;1.5 dCi:65/160/995/F/5M/D4/162/15.5|1.4 16V:98/127/985/F/5M/B4/185/11
+Renault;Megane;II Sedan;2003-2009;sedan;round;450,178,146,269;1.5 dCi:105/240/1250/F/6M/D4/185/11.5|1.6 16V:112/151/1200/F/5M/B4/194/10.9
+Renault;Megane;III;2008-2016;hatch;round;430,181,147,264;1.5 dCi EDC:110/240/1290/F/6S/D4/190/12.1|R.S. 265:265/360/1387/F/6M/B4/254/6
+Renault;Captur;II;2019-;suv;mod;423,180,158,264;1.3 TCe EDC:140/260/1273/F/7S/B4/196/9.6|1.0 TCe:90/160/1184/F/6M/B3/168/14
+Renault;Kadjar;I;2015-2022;suv;mod;449,184,161,265;1.5 dCi EDC:115/260/1410/F/7S/D4/189/11.7|1.3 TCe:140/240/1380/F/7S/B4/203/9.6
+Renault;Arkana;I;2021-;suv;mod;457,182,158,272;1.3 TCe EDC:140/260/1336/F/7S/B4/205/9.8|E-Tech 145:145/205/1435/F/4A/H4/172/10.8
+Renault;Kangoo;II;2008-2021;van;mod;421,183,180,270;1.5 dCi:90/200/1380/F/5M/D4/160/16
+Renault;4;L;1961-1992;classic;box;367,149,155,245;1.1 GTL:34/74/720/F/4M/B4/120/38
+Renault;Taliant;I;2021-;sedan;mod;440,185,150,265;1.0 Turbo X-Tronic:90/142/1137/F/CC/B3/173/13.5
+Dacia;Logan;I;2004-2012;sedan;box;425,174,153,263;1.5 dCi:85/200/1040/F/5M/D4/171/12.6|1.6:87/128/975/F/5M/B4/175/11.5
+Dacia;Jogger;I;2022-;wagon;mod;455,178,163,290;1.0 TCe:110/200/1205/F/6M/B3/183/11.2|Hybrid 140:140/205/1385/F/4A/H4/174/10.1
+Dacia;Lodgy;I;2012-2022;van;mod;450,175,168,281;1.5 dCi:110/240/1243/F/6M/D4/175/11.6
+Fiat;Linea;323;2007-2016;sedan;round;456,173,149,260;1.3 Multijet:90/200/1215/F/5M/D4/170/13.8|1.4 T-Jet:120/206/1275/F/5M/B4/195/9.2
+Fiat;Albea;I;2002-2012;sedan;round;419,170,149,244;1.3 Multijet:70/180/1095/F/5M/D4/162/15|1.4 Fire:77/115/1055/F/5M/B4/162/14
+Fiat;Tempra;159;1990-1999;sedan;box;435,170,144,254;1.6 SX:86/130/1070/F/5M/B4/172/13|2.0 i.e.:113/160/1180/F/5M/B4/190/10.5
+Fiat;Tipo;160;1988-1995;hatch;box;396,170,144,254;1.6 SX:86/130/1005/F/5M/B4/172/12.5|2.0 16V:146/180/1185/F/5M/B4/207/8.4
+Fiat;Palio;178;1996-2012;hatch;round;373,162,144,236;1.2 Fire:60/102/870/F/5M/B4/155/15|1.3 Multijet:70/180/980/F/5M/D4/162/14.3
+Fiat;Punto;199;2005-2018;hatch;round;403,169,149,251;1.3 Multijet:90/200/1090/F/5M/D4/175/12.7|Abarth 1.4:155/230/1185/F/6M/B4/208/8.2
+Fiat;Panda;319;2012-;hatch;round;365,164,155,230;1.2:69/102/940/F/5M/B4/164/14.2|Cross 4x4:90/145/1090/4/6M/B2/167/12
+Fiat;Fiorino;225;2007-;van;round;396,172,172,251;1.3 Multijet:95/200/1165/F/5M/D4/170/12.2
+Fiat;Ducato;250;2006-;van;mod;541,205,225,345;2.3 Multijet:140/350/1940/F/6M/D4/157/14
+Fiat;600e;I;2023-;suv;mod;417,178,152,256;54 kWh:156/260/1520/F/1E/E/150/9
+Volkswagen;Passat;B5;1996-2005;sedan;round;470,175,146,270;1.9 TDI:130/310/1390/F/6M/D4/208/9.9|1.8T:150/210/1320/F/5M/B4/221/8.7
+Volkswagen;Passat;B6;2005-2010;sedan;round;477,182,147,271;2.0 TDI:140/320/1470/F/6S/D4/209/9.8|1.4 TSI:122/200/1388/F/6M/B4/203/10.5
+Volkswagen;Passat;B7;2010-2014;sedan;mod;477,182,147,271;1.6 TDI:105/250/1450/F/7S/D4/195/12.2|1.4 TSI:122/200/1400/F/7S/B4/203/10.3
+Volkswagen;Golf;Mk4;1997-2006;hatch;round;415,174,144,251;1.6 16V:105/148/1160/F/5M/B4/192/10.9|1.9 TDI:100/240/1240/F/5M/D4/188/11.3|R32:241/320/1477/4/6M/B6/247/6.6
+Volkswagen;Golf;Mk5;2003-2008;hatch;round;420,176,149,258;1.9 TDI:105/250/1280/F/5M/D4/187/11.3|GTI:200/280/1336/F/6S/B4/235/7.2
+Volkswagen;Golf;Mk1;1974-1983;hatch;box;371,161,139,240;1.1:50/80/790/F/4M/B4/140/17.5|GTI:110/140/810/F/5M/B4/183/9
+Volkswagen;Taigo;I;2021-;suv;mod;427,176,149,257;1.0 TSI:110/200/1215/F/7S/B3/191/10.9|1.5 TSI:150/250/1260/F/7S/B4/212/8.3
+Volkswagen;T-Cross;I;2019-;suv;mod;411,176,158,255;1.0 TSI:110/200/1250/F/7S/B3/190/10.8
+Volkswagen;Touareg;III;2018-;suv;mod;488,198,170,290;3.0 TDI:286/600/2070/4/8A/D6/235/6.1|R eHybrid:462/700/2533/4/8A/H6/250/5.1
+Volkswagen;Arteon;I;2017-2024;sedan;mod;486,187,145,284;2.0 TDI:190/400/1643/F/7S/D4/239/7.9|R:320/420/1789/4/7S/B4/250/4.9
+Volkswagen;Caddy;Mk5;2020-;van;mod;450,186,180,276;2.0 TDI:122/320/1560/F/7S/D4/186/11.4
+Volkswagen;ID. Buzz;I;2022-;van;mod;471,199,193,299;Pro:204/310/2471/R/1E/E/145/10.2
+Volkswagen;Scirocco;III;2008-2017;coupe;round;426,181,140,258;1.4 TSI:160/240/1373/F/7S/B4/218/8|R:265/350/1439/F/6S/B4/250/5.8
+Audi;A3;8P;2003-2012;hatch;round;424,177,142,258;1.6 TDI:105/250/1320/F/7S/D4/194/11.4|S3:265/350/1455/4/6S/B4/250/5.5
+Audi;A4;B8;2008-2015;sedan;mod;470,183,143,281;2.0 TDI:143/320/1460/F/CC/D4/210/9.4|S4:333/440/1685/4/7S/B6/250/5
+Audi;A5 Sportback;F5;2016-2024;sedan;mod;473,184,139,282;40 TDI:190/400/1535/F/7S/D4/235/7.9|RS5:450/600/1720/4/8A/B6/250/3.9
+Audi;A7;C8;2018-2025;sedan;mod;497,191,142,293;45 TDI:231/500/1880/4/8A/D6/250/6.5|RS7:600/800/2065/4/8A/B8/250/3.6
+Audi;A8;D5;2017-;sedan;mod;517,195,147,300;50 TDI:286/600/1975/4/8A/D6/250/5.9|S8:571/800/2230/4/8A/B8/250/3.8
+Audi;Q3;F3;2018-2025;suv;mod;449,186,162,268;35 TFSI:150/250/1460/F/7S/B4/207/9.2|RS Q3:400/480/1715/4/7S/B5/250/4.5
+Audi;Q5;FY;2017-2024;suv;mod;466,189,166,282;40 TDI quattro:204/400/1845/4/7S/D4/222/8.1|SQ5 TDI:347/700/2010/4/8A/D6/250/5.1
+Audi;Q8;4M8;2018-;suv;mod;499,200,171,300;50 TDI:286/600/2145/4/8A/D6/245/6.3|RS Q8:600/800/2315/4/8A/B8/250/3.8
+BMW;1 Serisi;F20;2011-2019;hatch;mod;432,177,142,269;116d:116/270/1375/R/8A/D4/200/10.3|M140i:340/500/1475/R/8A/B6/250/4.6
+BMW;1 Serisi;F40;2019-2024;hatch;mod;432,180,143,267;118i:136/220/1365/F/7S/B3/213/8.5|M135i xDrive:306/450/1525/4/8A/B4/250/4.8
+BMW;3 Serisi;E90;2005-2011;sedan;round;452,182,142,276;320d:177/350/1415/R/6M/D4/230/8|335i:306/400/1535/R/6A/B6/250/5.8
+BMW;5 Serisi;E60;2003-2010;sedan;round;484,185,147,289;520d:177/350/1480/R/6A/D4/226/8.4|M5:507/520/1755/R/7S/B10/250/4.7
+BMW;5 Serisi;F10;2010-2017;sedan;mod;490,186,146,297;520i:184/270/1595/R/8A/B4/226/7.9|535d:313/630/1735/R/8A/D6/250/5.5
+BMW;7 Serisi;G70;2022-;sedan;mod;539,195,154,322;740d xDrive:300/670/2180/4/8A/D6/250/5.9|i7 xDrive60:544/745/2640/4/1E/E/240/4.7
+BMW;X1;U11;2022-;suv;mod;450,185,164,269;sDrive18i:136/230/1575/F/7S/B3/208/9.2|M35i:300/400/1695/4/7S/B4/250/5.4
+BMW;X3;G01;2017-2024;suv;mod;471,189,168,286;xDrive20d:190/400/1825/4/8A/D4/213/8|M Competition:510/650/2045/4/8A/B6/250/3.8
+BMW;X6;G06;2019-;suv;mod;494,200,170,298;xDrive40d:340/700/2260/4/8A/D6/245/5.5|M Competition:625/750/2370/4/8A/B8/250/3.8
+BMW;iX;I20;2021-2025;suv;mod;495,197,170,300;xDrive50:523/765/2585/4/1E/E/200/4.6
+BMW;Z4;E89;2009-2016;convertible;round;424,179,129,250;sDrive20i:184/270/1470/R/8A/B4/232/6.9|sDrive35is:340/450/1525/R/7S/B6/250/4.8
+Mercedes-Benz;C-Serisi;W204;2007-2014;sedan;round;459,177,145,276;C 180:156/250/1485/R/7A/B4/223/8.5|C 63 AMG:457/600/1730/R/7A/B8/250/4.5
+Mercedes-Benz;C-Serisi;W202;1993-2000;sedan;round;449,172,142,269;C 180:122/170/1350/R/5M/B4/193/12|C 36 AMG:280/385/1560/R/4A/B6/250/6.7
+Mercedes-Benz;E-Serisi;W211;2002-2009;sedan;round;482,182,145,285;E 220 CDI:170/400/1635/R/5A/D4/227/8.4|E 55 AMG:476/700/1835/R/5A/B8/250/4.7
+Mercedes-Benz;E-Serisi;W212;2009-2016;sedan;mod;488,185,147,287;E 250 CDI:204/500/1735/R/7A/D4/242/7.5|E 63 AMG:557/720/1840/R/7A/B8/250/4.2
+Mercedes-Benz;E-Serisi;W214;2023-;sedan;mod;495,188,147,296;E 220 d:197/440/1915/R/9A/D4/238/7.6|E 53 Hybrid 4MATIC:585/750/2390/4/9A/H6/250/4
+Mercedes-Benz;S-Serisi;W140;1991-1998;sedan;round;511,189,149,304;S 320:231/315/1890/R/5A/B6/225/8.9|S 600:394/570/2190/R/5A/B12/250/6.6
+Mercedes-Benz;CLS;C257;2018-2023;sedan;mod;499,189,144,294;400 d 4MATIC:340/700/1935/4/9A/D6/250/5|53 AMG:435/520/1905/4/9A/B6/250/4.5
+Mercedes-Benz;GLA;H247;2020-;suv;mod;441,183,161,273;200:163/250/1485/F/7S/B4/210/8.7|45 S AMG:421/500/1780/4/8S/B4/270/4.3
+Mercedes-Benz;GLB;X247;2019-;suv;mod;463,183,166,283;200 d:150/320/1680/F/8S/D4/204/9
+Mercedes-Benz;GLC;X254;2022-;suv;mod;472,189,164,289;220 d 4MATIC:197/440/1925/4/9A/D4/219/8|63 S AMG:680/1020/2310/4/9A/H4/275/3.5
+Mercedes-Benz;GLE;V167;2019-;suv;mod;492,195,177,300;300 d 4MATIC:269/550/2165/4/9A/D4/230/6.8|63 S AMG:612/850/2370/4/9A/B8/280/3.8
+Mercedes-Benz;EQE;V295;2022-;sedan;mod;495,196,151,312;350+:292/565/2355/R/1E/E/210/6.4
+Mercedes-Benz;Sprinter;W907;2018-;van;mod;593,202,233,367;317 CDI:170/400/2200/R/9A/D4/160/13
+Mercedes-AMG;GT;C192;2023-;coupe;round;473,198,135,270;55 4MATIC+:476/700/1970/4/9A/B8/295/3.9|63 4MATIC+:585/800/1970/4/9A/B8/315/3.2
+Opel;Astra;G;1998-2009;hatch;round;411,171,143,261;1.6 16V:101/150/1110/F/5M/B4/188/11.5|OPC:200/250/1230/F/5M/B4/240/7.3
+Opel;Astra;H;2004-2014;hatch;round;425,175,146,261;1.3 CDTI:90/200/1230/F/6M/D4/172/13.9|1.6 16V:115/155/1165/F/5M/B4/191/11.7
+Opel;Corsa;D;2006-2014;hatch;round;400,174,149,251;1.3 CDTI:75/170/1160/F/5M/D4/163/14.5|OPC:192/230/1203/F/6M/B4/225/7.2
+Opel;Corsa;C;2000-2006;hatch;round;384,165,144,249;1.2 16V:75/110/930/F/5M/B4/170/13|1.3 CDTI:70/170/1040/F/5M/D4/163/14.5
+Opel;Insignia;A;2008-2017;sedan;mod;483,186,150,274;1.6 CDTI:136/320/1540/F/6A/D4/203/10.9|OPC:325/435/1810/4/6M/B6/250/6
+Opel;Insignia;B;2017-2022;sedan;mod;490,186,146,283;1.6 CDTI:136/320/1448/F/6A/D4/203/10.9|GSi:230/350/1645/4/9A/B4/237/7
+Opel;Mokka;B;2020-;suv;mod;415,179,153,256;1.2 Turbo:130/230/1220/F/8A/B3/200/9.2|Mokka-e:136/260/1523/F/1E/E/150/9
+Opel;Crossland;I;2017-2024;suv;mod;422,177,160,260;1.2 Turbo:130/230/1199/F/6A/B3/198/10.1
+Opel;Frontera;II;2024-;suv;mod;439,180,164,267;1.2 Hybrid:136/230/1325/F/6S/H3/190/9.1
+Ford;Focus;Mk1;1998-2004;hatch;round;415,170,143,262;1.6 16V:100/145/1100/F/5M/B4/185/10.9|RS:215/310/1278/F/5M/B4/232/6.7
+Ford;Focus;Mk2;2004-2011;hatch;round;434,184,150,264;1.6 TDCi:109/240/1300/F/5M/D4/188/10.9|RS:305/440/1467/F/6M/B5/263/5.9
+Ford;Focus;Mk3;2011-2018;hatch;mod;436,182,148,265;1.5 TDCi:120/270/1355/F/6S/D4/193/10.8|1.6 Ti-VCT:125/159/1270/F/6S/B4/193/11.7
+Ford;Mondeo;Mk4;2007-2014;sedan;round;485,189,150,285;2.0 TDCi:140/320/1525/F/6M/D4/210/9.5|2.5T:220/320/1535/F/6M/B5/245/7.5
+Ford;Escort;Mk5;1990-2000;hatch;round;404,169,140,252;1.6 16V:90/134/1045/F/5M/B4/177/12.2|RS Cosworth:227/304/1275/4/5M/B4/232/6.1
+Ford;Puma;II;2019-;suv;mod;419,181,154,259;1.0 EcoBoost:125/210/1280/F/7S/B3/191/9.6|ST:200/320/1358/F/6M/B3/220/6.7
+Ford;Kuga;III;2019-;suv;mod;461,188,166,271;1.5 EcoBoost:150/240/1564/F/6M/B3/195/9.7|2.5 PHEV:225/200/1844/F/CC/H4/201/9.2
+Ford;Courier;Mk1;2014-2023;van;mod;416,176,177,249;1.5 TDCi:100/215/1265/F/6M/D4/172/12.9
+Ford;Transit;V363;2014-;van;mod;553,206,255,330;2.0 EcoBlue:170/390/2150/F/6M/D4/150/14
+Ford;Mustang;S650;2023-;coupe;mod;481,192,140,272;GT 5.0:446/540/1828/R/10A/B8/250/4.9|Dark Horse:453/540/1836/R/6M/B8/263/5.2
+Ford;Bronco;VI;2021-;suv;box;481,193,185,295;2.7 EcoBoost:335/555/2150/4/10A/B6/160/6.7|Raptor:418/597/2610/4/10A/B6/180/5.8
+Peugeot;106;I;1991-2003;hatch;round;368,159,137,239;1.4:75/111/830/F/5M/B4/172/12|Rallye:103/132/865/F/5M/B4/190/9.6
+Peugeot;205;I;1983-1998;hatch;box;371,157,137,242;1.4:70/110/790/F/5M/B4/167/12.5|GTI 1.9:130/161/880/F/5M/B4/206/7.8
+Peugeot;207;I;2006-2014;hatch;round;403,175,147,254;1.4 HDi:68/160/1176/F/5M/D4/166/15.1|RC:175/240/1250/F/5M/B4/220/7.1
+Peugeot;301;I;2012-2022;sedan;round;444,175,147,265;1.6 HDi:92/230/1090/F/5M/D4/180/11.2|1.2 VTi:72/110/980/F/5M/B3/160/14.5
+Peugeot;307;I;2001-2008;hatch;round;421,175,151,261;1.6 HDi:109/240/1260/F/5M/D4/190/11.2|1.6 16V:110/147/1170/F/5M/B4/190/10.9
+Peugeot;2008;II;2019-;suv;mod;430,177,155,261;1.2 PureTech:130/230/1205/F/8A/B3/203/9.1|e-2008:136/260/1548/F/1E/E/150/9
+Peugeot;408;I;2022-;suv;mod;469,185,148,279;1.2 PureTech:130/230/1392/F/8A/B3/210/10.4|PHEV 225:225/360/1706/F/8A/H4/233/7.8
+Peugeot;5008;II;2017-2024;suv;mod;464,184,164,284;1.5 BlueHDi:130/300/1430/F/8A/D4/191/11.5
+Citroën;C4;II;2010-2018;hatch;mod;433,179,149,261;1.6 HDi:115/270/1275/F/6M/D4/190/11.2
+Citroën;C5 Aircross;I;2018-2025;suv;mod;450,184,165,273;1.5 BlueHDi:130/300/1430/F/8A/D4/189/10.4|PHEV 225:225/360/1725/F/8A/H4/225/8.9
+Citroën;Berlingo;III;2018-;van;mod;440,185,184,279;1.5 BlueHDi:130/300/1430/F/8A/D4/185/10.3
+Citroën;Saxo;I;1996-2003;hatch;round;372,160,137,239;1.4:75/111/805/F/5M/B4/175/12.2|VTS:118/145/935/F/5M/B4/205/8.7
+Toyota;Corolla;E170;2013-2019;sedan;mod;462,178,146,270;1.6:132/160/1240/F/CC/B4/185/11.1|1.4 D-4D:90/205/1280/F/6M/D4/180/12.5
+Toyota;Corolla;E100;1991-1998;sedan;round;427,168,138,246;1.6 XEi:114/145/1060/F/5M/B4/195/9.8
+Toyota;Yaris;XP210;2020-;hatch;mod;394,174,150,256;1.5 Hybrid:116/141/1085/F/CC/H3/175/9.7
+Toyota;Avensis;T250;2003-2008;sedan;round;463,176,148,270;1.6 VVT-i:110/150/1245/F/5M/B4/195/12|2.0 D-4D:126/300/1375/F/6M/D4/200/10.6
+Toyota;Prius;XW60;2022-;sedan;wedge;460,178,142,275;2.0 PHEV:223/190/1545/F/CC/H4/177/6.8
+Toyota;Land Cruiser;J70;1984-;suv;box;476,177,194,273;4.0 V6:231/360/2080/4/5M/B6/170/13
+Toyota;Corolla Cross;XG10;2022-;suv;mod;446,183,162,264;1.8 Hybrid:140/142/1385/F/CC/H4/170/9.9
+Lexus;RX;AL30;2022-;suv;mod;489,192,170,285;350h:250/316/1965/4/CC/H4/200/7.9|500h F Sport:371/551/2100/4/6A/H4/210/6.2
+Honda;Civic;FD6;2006-2011;sedan;round;454,175,143,270;1.6 i-VTEC:125/151/1190/F/5M/B4/200/10.8|Type R FD2:225/215/1252/F/6M/B4/240/5.9
+Honda;Accord;CL9;2002-2008;sedan;round;467,176,145,267;2.0 i-VTEC:155/190/1330/F/5M/B4/220/9.1|2.4 Type S:190/223/1390/F/6M/B4/227/7.9
+Honda;City;GN;2020-;sedan;mod;455,175,147,260;1.5 i-VTEC:121/145/1150/F/CC/B4/188/10.8
+Honda;CR-V;RS;2022-;suv;mod;471,187,168,270;2.0 e:HEV:184/335/1740/4/CC/H4/187/9.4
+Honda;Jazz;GR;2020-;hatch;mod;404,169,153,252;1.5 e:HEV:109/253/1180/F/CC/H4/175/9.4
+Nissan;Juke;F16;2019-;suv;mod;421,180,160,264;1.0 DIG-T:114/200/1207/F/7S/B3/180/11.1
+Nissan;X-Trail;T33;2022-;suv;mod;468,184,173,271;e-Power e-4orce:213/525/1847/4/1E/H3/180/7
+Nissan;Patrol;Y62;2010-2024;suv;box;517,200,194,308;5.6 V8:400/560/2750/4/7A/B8/210/6.6
+Mazda;6;GJ;2012-2024;sedan;mod;487,184,145,283;2.0 Skyactiv-G:165/213/1335/F/6A/B4/208/9.4|2.5T:250/434/1580/F/6A/B4/238/6.3
+Hyundai;i10;AC3;2019-;hatch;mod;367,168,148,243;1.2:84/118/935/F/5M/B4/171/12.6
+Hyundai;Getz;TB;2002-2011;hatch;round;383,167,149,246;1.4:97/125/1035/F/5M/B4/174/11.2|1.5 CRDi:88/215/1140/F/5M/D4/175/11.9
+Hyundai;Bayon;BC3;2021-;suv;mod;418,178,149,258;1.4 MPi:100/134/1070/F/6A/B4/174/13.1|1.0 T-GDi:100/172/1120/F/7S/B3/182/11.7
+Hyundai;Kona;SX2;2023-;suv;mod;435,183,158,266;1.6 T-GDi:198/265/1460/4/7S/B4/210/7.9|Elektrik:218/255/1773/F/1E/E/172/7.8
+Hyundai;Santa Fe;MX5;2023-;suv;mod;483,190,172,282;1.6 T Hibrit:215/367/1940/4/6A/H4/196/9.8
+Kia;Rio;YB;2017-2023;hatch;mod;407,173,145,258;1.2 MPi:84/122/1055/F/5M/B4/170/13.1|1.0 T-GDI:120/172/1155/F/7S/B3/190/10.2
+Kia;Stonic;YB;2017-;suv;mod;414,176,150,258;1.0 T-GDi:100/172/1185/F/7S/B3/179/11.4
+Kia;Cerato;BD;2018-2024;sedan;mod;464,180,144,270;1.6 MPi:128/155/1270/F/6A/B4/195/11.6
+Kia;Sorento;MQ4;2020-;suv;mod;481,190,170,282;1.6 T Hibrit:230/350/1854/4/6A/H4/193/9|2.2 CRDi:202/440/1892/4/8S/D4/205/9.2
+Kia;EV9;MV;2023-;suv;mod;501,198,176,310;GT-Line AWD:385/700/2664/4/1E/E/200/5.3
+Skoda;Octavia;Mk1;1996-2010;sedan;round;451,173,143,251;1.6:102/148/1185/F/5M/B4/190/11.5|RS:180/235/1390/F/5M/B4/235/7.9
+Skoda;Octavia;Mk2;2004-2013;sedan;round;457,177,146,258;1.9 TDI:105/250/1350/F/5M/D4/192/11.8|RS:200/280/1425/F/6M/B4/240/7.3
+Skoda;Octavia;Mk3;2013-2020;sedan;mod;467,181,146,269;1.6 TDI:115/250/1320/F/7S/D4/203/10.1|RS:245/370/1400/F/7S/B4/250/6.6
+Skoda;Kamiq;I;2019-;suv;mod;424,179,153,265;1.0 TSI:110/200/1237/F/7S/B3/192/10.3
+Skoda;Karoq;I;2017-;suv;mod;438,184,160,264;1.5 TSI:150/250/1378/F/7S/B4/203/8.9
+Skoda;Kodiaq;I;2016-2023;suv;mod;470,188,168,279;2.0 TDI 4x4:150/360/1751/4/7S/D4/194/10|RS:245/370/1722/4/7S/B4/234/6.6
+Seat;Leon;1P;2005-2012;hatch;round;432,177,146,258;1.9 TDI:105/250/1300/F/5M/D4/187/11.6|Cupra R:265/350/1375/F/6M/B4/250/6.2
+Seat;Ateca;I;2016-;suv;mod;438,184,162,264;1.5 TSI:150/250/1359/F/7S/B4/199/8.6
+Seat;Arona;I;2017-;suv;mod;415,178,154,257;1.0 TSI:110/200/1200/F/7S/B3/188/10.5
+Volvo;XC40;I;2018-;suv;mod;444,186,165,270;B3:163/265/1626/F/7S/B4/180/8.6|Recharge Twin:408/660/2188/4/1E/E/180/4.9
+Volvo;XC60;II;2017-;suv;mod;469,190,166,287;B5 AWD:250/350/1863/4/8A/B4/180/6.9|T8 Recharge:455/709/2157/4/8A/H4/180/4.9
+Volvo;S90;II;2016-;sedan;mod;496,188,144,294;B5:250/350/1738/F/8A/B4/180/6.9
+Alfa Romeo;Stelvio;949;2017-;suv;mod;469,190,167,282;2.2 D Q4:210/470/1745/4/8A/D4/215/6.6|Quadrifoglio:510/600/1905/4/8A/B6/283/3.8
+Alfa Romeo;159;939;2005-2011;sedan;round;466,183,142,270;1.9 JTDm:150/320/1480/F/6M/D4/212/9.4|3.2 V6 Q4:260/322/1740/4/6M/B6/244/7
+Alfa Romeo;Giulietta;940;2010-2020;hatch;round;435,180,147,263;1.6 JTDm:120/320/1310/F/6S/D4/195/10.2|Quadrifoglio Verde:240/340/1320/F/6S/B4/244/6
+Ferrari;Roma;F169;2020-2024;coupe;round;466,197,130,267;V8:620/760/1570/R/8S/B8/320/3.4
+Ferrari;Purosangue;F175;2023-;suv;mod;497,203,159,302;V12:725/716/2033/4/8S/B12/310/3.3
+Aston Martin;DBS Superleggera;I;2018-2023;coupe;round;471,197,128,281;5.2 V12:725/900/1845/R/8A/B12/340/3.4
+Aston Martin;DBX;I;2020-;suv;mod;504,200,168,306;V8:550/700/2245/4/9A/B8/291/4.5|707:707/900/2245/4/9S/B8/310/3.3
+Bentley;Bentayga;I;2016-;suv;mod;513,200,174,300;V8:550/770/2371/4/8A/B8/290/4.5
+Bentley;Flying Spur;III;2019-;sedan;mod;532,198,148,319;V8:550/770/2330/4/8S/B8/318/4.1
+Rolls-Royce;Cullinan;I;2018-;suv;box;534,200,184,330;V12:571/850/2660/4/8A/B12/250/5.2
+Rolls-Royce;Ghost;II;2020-;sedan;mod;555,198,157,330;V12:571/850/2490/4/8A/B12/250/4.8
+Maserati;Grecale;M182;2022-;suv;mod;485,198,166,290;Trofeo:530/620/2027/4/8A/B6/285/3.8
+Porsche;911;996;1997-2005;coupe;round;443,177,131,235;Carrera:300/350/1320/R/6M/B6/280/5.2|GT3:360/370/1350/R/6M/B6/302/4.8
+Porsche;911;991;2011-2019;coupe;round;449,181,130,245;Carrera S:400/440/1395/R/7S/B6/302/4.5|GT3 RS:520/470/1430/R/7S/B6/312/3.2
+Lotus;Emeya;I;2024-;sedan;wedge;514,201,146,307;R:918/985/2575/4/2E/E/256/2.8
+Jaguar;F-Pace;X761;2016-2025;suv;mod;473,194,166,287;D200:204/430/1822/4/8A/D4/210/8|SVR:550/700/2133/4/8A/B8/286/4
+Jaguar;XE;X760;2015-2024;sedan;mod;467,185,142,284;20d:180/430/1565/R/8A/D4/228/7.8
+Land Rover;Discovery Sport;L550;2014-;suv;mod;460,189,173,274;D200:204/430/1953/4/9A/D4/209/8.6
+Land Rover;Range Rover Sport;L461;2022-;suv;mod;495,205,182,300;D300:300/650/2315/4/8A/D6/218/6.6|SV:635/750/2560/4/8A/B8/290/3.8
+Jeep;Compass;MP;2017-2025;suv;mod;440,182,164,264;1.3 T4:150/270/1430/F/6S/B4/199/9.2|4xe:240/270/1935/4/6A/H4/200/7.3
+Jeep;Grand Cherokee;WK2;2011-2021;suv;mod;482,194,176,292;3.0 CRD:250/570/2330/4/8A/D6/202/8.2|Trackhawk:710/868/2433/4/8A/B8/290/3.7
+Jeep;Avenger;I;2023-;suv;mod;408,178,153,256;1.2 Turbo:100/205/1180/F/6M/B3/184/10.6|Elektrik:156/260/1536/F/1E/E/150/9
+Dodge;Challenger;III;2008-2023;coupe;mod;503,192,145,295;R/T 5.7:375/556/1845/R/8A/B8/250/5.5|SRT Hellcat:717/881/2018/R/8A/B8/320/3.9
+Dodge;Charger;LD;2011-2023;sedan;mod;504,191,148,305;R/T 5.7:370/536/1950/R/8A/B8/225/5.6|SRT Hellcat:717/881/2068/R/8A/B8/328/3.7
+Ford;Explorer;U625;2020-;suv;mod;505,200,178,302;3.0 PHEV:457/825/2466/4/10A/H6/230/6
+Chevrolet;Aveo;T300;2011-2018;sedan;round;440,174,152,253;1.3 D:95/210/1185/F/6M/D4/174/12.6|1.4:100/130/1100/F/5M/B4/177/12.8
+Chevrolet;Captiva;C100;2006-2018;suv;round;464,185,173,271;2.0 VCDi:150/320/1820/4/5A/D4/182/12.2
+Cadillac;Escalade;V;2021-;suv;box;538,206,195,307;6.2 V8:426/624/2635/4/10A/B8/200/6.2|V:692/885/2830/4/10A/B8/201/4.6
+Genesis;G70;IK;2017-;sedan;mod;469,185,140,284;2.0T:245/353/1680/R/8A/B4/235/6.6|3.3T:370/510/1745/4/8A/B6/250/4.7
+Smart;Fortwo;C453;2014-2024;hatch;round;270,166,156,187;1.0:71/91/880/R/5M/B3/151/14.4|Brabus:109/170/995/R/6S/B3/165/9.5
+MG;HS;I;2018-;suv;mod;457,188,166,272;1.5 Turbo:162/250/1489/F/7S/B4/190/9.9
+Chery;Tiggo 7 Pro;I;2020-;suv;mod;450,184,175,267;1.6 TGDI:183/275/1485/F/7S/B4/190/8.9
+BYD;Dolphin;I;2021-;hatch;mod;429,177,157,270;60 kWh:204/310/1658/F/1E/E/160/7
+BYD;Seal U;I;2023-;suv;mod;479,189,167,277;DM-i:218/300/1940/F/1A/H4/170/8.9
+Mitsubishi;ASX;I;2010-2023;suv;mod;437,181,164,267;1.6:117/154/1270/F/5M/B4/183/11.4
+Subaru;XV;GT;2017-2023;suv;mod;447,180,162,267;1.6i:114/150/1408/4/CC/B4/175/13.9|2.0 e-Boxer:150/194/1554/4/CC/H4/193/10.7
+Suzuki;S-Cross;III;2021-;suv;mod;430,179,159,260;1.4 Boosterjet:129/235/1250/4/6M/B4/195/10.2
+Lancia;Ypsilon;846;2011-2024;hatch;round;384,168,152,239;1.2:69/102/965/F/5M/B4/163/14.5
+Ford;Cortina;Mk2;1966-1970;classic;box;427,165,139,249;1600E:88/130/920/R/4M/B4/158/13
+Ford;Capri;I;1969-1986;classic;box;426,165,129,256;1600 GT:88/125/960/R/4M/B4/160/13.4|RS 3100:148/253/1050/R/4M/B6/198/7.5
+Opel;Kadett;C;1973-1979;classic;box;412,158,138,239;1.2:60/88/780/R/4M/B4/142/17|GT/E:105/153/900/R/5M/B4/184/10
+Opel;Manta;B;1975-1988;coupe;box;445,169,133,252;GT/E:110/162/1065/R/5M/B4/187/10
+Volvo;P1800;I;1961-1973;classic;round;440,170,128,245;1800S:96/140/1090/R/4M/B4/175/13
+Peugeot;504;I;1968-1983;classic;box;449,169,146,274;2.0 GL:93/160/1200/R/4M/B4/163/13.5
+Mercedes-Benz;W123;I;1976-1986;classic;box;473,179,144,280;200 D:60/113/1375/R/4M/D4/135/27|280 E:185/240/1455/R/4A/B6/200/9.9
+Mercedes-Benz;W115;I;1968-1976;classic;box;469,177,144,275;230:120/179/1350/R/4M/B6/175/13
+BMW;2002;I;1968-1976;classic;box;423,159,141,250;2002:100/157/990/R/4M/B4/173/10.9|Turbo:170/240/1080/R/4M/B4/211/6.9
+Datsun;240Z;S30;1969-1978;classic;round;414,163,128,230;2.4:151/198/1044/R/5M/B6/201/8
+Toyota;2000GT;I;1967-1970;classic;round;418,160,116,233;2.0:150/175/1120/R/5M/B6/220/8.6
+Skoda;105;742;1976-1990;classic;box;416,161,140,240;S:46/75/855/R/4M/B4/130/23
+Cadillac;Eldorado;1959;1959-1960;classic;wedge;571,206,138,330;6.4 V8:345/590/2300/R/3A/B8/190/11
 `;
-const COUNTRY = { Tofaş: 'Türkiye', Anadol: 'Türkiye', TOGG: 'Türkiye', Renault: 'Fransa', Peugeot: 'Fransa', Citroën: 'Fransa', Bugatti: 'Fransa', Dacia: 'Romanya', Fiat: 'İtalya', Abarth: 'İtalya', 'Alfa Romeo': 'İtalya', Lancia: 'İtalya', Ferrari: 'İtalya', Lamborghini: 'İtalya', Pagani: 'İtalya', Maserati: 'İtalya', Volkswagen: 'Almanya', Audi: 'Almanya', BMW: 'Almanya', 'Mercedes-Benz': 'Almanya', 'Mercedes-AMG': 'Almanya', Opel: 'Almanya', Porsche: 'Almanya', Trabant: 'Almanya', Ford: 'ABD', Chevrolet: 'ABD', Dodge: 'ABD', RAM: 'ABD', Jeep: 'ABD', Tesla: 'ABD', Lucid: 'ABD', Rivian: 'ABD', DeLorean: 'ABD', Toyota: 'Japonya', Lexus: 'Japonya', Honda: 'Japonya', Nissan: 'Japonya', Mazda: 'Japonya', Mitsubishi: 'Japonya', Subaru: 'Japonya', Suzuki: 'Japonya', Isuzu: 'Japonya', Hyundai: 'Güney Kore', Kia: 'Güney Kore', Daewoo: 'Güney Kore', SsangYong: 'Güney Kore', Skoda: 'Çekya', Seat: 'İspanya', Cupra: 'İspanya', Volvo: 'İsveç', Koenigsegg: 'İsveç', Saab: 'İsveç', McLaren: 'Birleşik Krallık', Lotus: 'Birleşik Krallık', 'Aston Martin': 'Birleşik Krallık', Jaguar: 'Birleşik Krallık', 'Land Rover': 'Birleşik Krallık', Mini: 'Birleşik Krallık', Bentley: 'Birleşik Krallık', 'Rolls-Royce': 'Birleşik Krallık', MG: 'Çin', BYD: 'Çin', Chery: 'Çin', NIO: 'Çin', Xiaomi: 'Çin', Zeekr: 'Çin', Rimac: 'Hırvatistan', Lada: 'Rusya', Tata: 'Hindistan', Mahindra: 'Hindistan', Holden: 'Avustralya' };
+const COUNTRY = { Tofaş: 'Türkiye', Anadol: 'Türkiye', TOGG: 'Türkiye', Renault: 'Fransa', Peugeot: 'Fransa', Citroën: 'Fransa', Bugatti: 'Fransa', Dacia: 'Romanya', Fiat: 'İtalya', Abarth: 'İtalya', 'Alfa Romeo': 'İtalya', Lancia: 'İtalya', Ferrari: 'İtalya', Lamborghini: 'İtalya', Pagani: 'İtalya', Maserati: 'İtalya', Volkswagen: 'Almanya', Audi: 'Almanya', BMW: 'Almanya', 'Mercedes-Benz': 'Almanya', 'Mercedes-AMG': 'Almanya', Opel: 'Almanya', Porsche: 'Almanya', Trabant: 'Almanya', Ford: 'ABD', Chevrolet: 'ABD', Dodge: 'ABD', RAM: 'ABD', Jeep: 'ABD', Tesla: 'ABD', Cadillac: 'ABD', Lucid: 'ABD', Rivian: 'ABD', DeLorean: 'ABD', Toyota: 'Japonya', Lexus: 'Japonya', Honda: 'Japonya', Nissan: 'Japonya', Mazda: 'Japonya', Mitsubishi: 'Japonya', Subaru: 'Japonya', Suzuki: 'Japonya', Isuzu: 'Japonya', Datsun: 'Japonya', Hyundai: 'Güney Kore', Kia: 'Güney Kore', Daewoo: 'Güney Kore', SsangYong: 'Güney Kore', Genesis: 'Güney Kore', Smart: 'Almanya', Skoda: 'Çekya', Seat: 'İspanya', Cupra: 'İspanya', Volvo: 'İsveç', Koenigsegg: 'İsveç', Saab: 'İsveç', McLaren: 'Birleşik Krallık', Lotus: 'Birleşik Krallık', 'Aston Martin': 'Birleşik Krallık', Jaguar: 'Birleşik Krallık', 'Land Rover': 'Birleşik Krallık', Mini: 'Birleşik Krallık', Bentley: 'Birleşik Krallık', 'Rolls-Royce': 'Birleşik Krallık', MG: 'Çin', BYD: 'Çin', Chery: 'Çin', NIO: 'Çin', Xiaomi: 'Çin', Zeekr: 'Çin', Rimac: 'Hırvatistan', Lada: 'Rusya', Tata: 'Hindistan', Mahindra: 'Hindistan', Holden: 'Avustralya' };
 export const BODY = { sedan: 'Sedan', hatch: 'Hatchback', suv: 'SUV', coupe: 'Spor / Coupe', super: 'Süper Spor', hyper: 'Hiper Otomobil', classic: 'Klasik', pickup: 'Pick-up', wagon: 'Station Wagon', van: 'Ticari / Van', convertible: 'Cabrio / Roadster' };
 export const FUEL = { B: 'Benzin', D: 'Dizel', E: 'Elektrik', H: 'Hibrit' }, DRIVE = { F: 'Önden çekiş', R: 'Arkadan itiş', 4: 'Dört çeker' };
 export function parseCars(raw, country = COUNTRY) {
@@ -310,6 +501,8 @@ export function parseCars(raw, country = COUNTRY) {
     for (const t of trims.split('|')) { const k = t.lastIndexOf(':'), name = t.slice(0, k), [hp, nm, kg, drive, g, f, vmax, acc] = t.slice(k + 1).split('/'); const tr = g === 'CC' ? 'C' : g.slice(-1), n = g === 'CC' ? 7 : parseInt(g); out.push({ id: `${brand} ${model} ${gen} ${name}`.toLowerCase().replace(/[^\p{L}\d]+/gu, '-'), brand, model, gen, years, y0, body, style, L, W, H, WB, trim: name, hp: +hp, nm: +nm, kg: +kg, drive, gears: n, gbox: tr, fuel: f[0], cyl: +f.slice(1) || 0, vmax: +vmax, acc: +acc, country: country[brand] || '—' }); } } return out;
 }
 export const CARS = parseCars(RAW);
+// trims that share one body share one model
+export const bodyKey = (c) => `${c.brand} ${c.model} ${c.gen}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z\d]+/g, '-').replace(/^-|-$/g, '');
 export const byId = new Map(CARS.map((c) => [c.id, c]));
 export const fold = (s) => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const idx = new Map(); const hay = (c) => { let h = idx.get(c); if (!h) idx.set(c, (h = fold(`${c.brand} ${c.model} ${c.gen} ${c.trim} ${c.years} ${BODY[c.body]} ${FUEL[c.fuel]} ${c.country}`))); return h; };
@@ -319,7 +512,7 @@ export function addCars(text) { const n = parseCars(text); for (const c of n) { 
 export function tuning(c) { // everything the physics / audio need, derived from published data
   const ev = c.fuel === 'E', dis = c.fuel === 'D', sport = ['super', 'hyper'].includes(c.body) || (c.hp / c.kg > .22), old = c.y0 < 1985;
   const red = ev ? 16000 : dis ? 4800 : old ? 5800 : c.cyl >= 10 ? 8600 : sport && c.cyl >= 6 ? 7600 : c.body === 'super' ? 8200 : c.hp / (c.nm || 1) > 1 ? 7800 : 6500;
-  const idle = ev ? 0 : dis ? 820 : c.cyl >= 8 ? 700 : 850, wr = clamp(c.H * .1 + c.L * .035 + (c.body === 'suv' || c.body === 'pickup' ? .035 : 0) + (old ? -.02 : .012), .27, .41);
+  const idle = ev ? 0 : dis ? 820 : c.cyl >= 8 ? 700 : 850, wr = clamp(c.H * .1 + c.L * .035 + (c.body === 'suv' || c.body === 'pickup' ? .035 : 0) + (old ? -.02 : .012) + (['super', 'hyper'].includes(c.body) ? .035 : 0), .27, .41);
   const top = c.vmax / 3.6, n = c.gears, last = ev ? null : n >= 6 ? .8 : 1; let ratios, fd; if (n === 1 && !ev) ratios = null; // ratio spread gives the published top speed near peak power in the right gear
   const rpmTop = red * (dis ? .92 : .95), wv = top / wr, tot = (rpmTop * Math.PI / 30) / wv; // overall ratio at vmax
   if (ev) { ratios = n === 2 ? [1.9, 1] : [1]; fd = tot; } else if (n === 1) { ratios = [1]; fd = tot; } else { const topGear = n >= 7 ? n - 2 : n >= 6 ? n - 1 : n, g1 = tot * (n <= 4 ? 3.35 : n === 5 ? 3.9 : 4.1) * (c.vmax > 300 ? .82 : 1) * (dis ? .98 : 1); ratios = []; const k = (g1 / tot) ** (1 / Math.max(1, topGear - 1)); let r = g1; for (let i = 1; i <= n; i++) { if (i > topGear) r = ratios[i - 2] * .82; else if (i > 1) { const t = (i - 1) / (topGear - 1); r = g1 * (tot / g1) ** (t ** .88); } ratios.push(r); } fd = n <= 4 ? 3.9 : 3.6; ratios = ratios.map((v) => v / fd); }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tr.anadolusurus.oyun" android:versionCode="1" android:versionName="1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tr.anadolusurus.oyun" android:versionCode="2" android:versionName="1.1">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
   <!-- needed only to reach the app's own loopback server; the game contacts no other host -->
   <uses-permission android:name="android.permission.INTERNET"/>
